@@ -3,7 +3,6 @@ import styled from 'styled-components';
 const StyledFormContainer = styled.div`
   width: 100%;
   max-width: 100vw;
-  height: 100%;
   max-height: 100vh;
   padding: 170px 170px;
   display: flex;
@@ -26,7 +25,7 @@ const Title = styled.h1`
 const FormContainer = ({ flexDirection, title, children }) => { 
     return (
         <StyledFormContainer flexDirection={flexDirection}>
-            <Title>{title}</Title>
+            {title && <Title>{title}</Title>}
             {children}
         </StyledFormContainer>
     );

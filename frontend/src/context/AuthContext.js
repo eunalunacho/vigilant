@@ -1,5 +1,5 @@
-import React, { createContext, useState } from 'react';
-import { useNavigate } from 'react-router-dom';  // useNavigate 훅 임포트
+import React, { createContext, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const AuthContext = createContext();
@@ -19,11 +19,59 @@ const AuthProvider = ({ children }) => {
 
   const [user, setUser] = useState({
     name: '',
-    jobType: '',
+    role: '',
     imageUrl: '',
   });
 
-  const navigate = useNavigate();  // useNavigate 훅 사용
+  const [userDevice, setUserDevice] = useState({
+    name: '',
+    battery: '',
+  }); // 기기 정보 상태 추가
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // 사용자 정보 가져오기
+    const fetchUserInfo = async () => {
+      try {
+        const response = await axios.get('http://localhost:8000/api/user/');
+        setUser({
+          name: response.data.name,
+          role: response.data.role,
+          imageUrl: response.data.imageUrl,
+        });
+      } catch (error) {
+        console.error('Error fetching user info:', error);
+        // 임시 데이터 설정
+        setUser({
+          name: 'Jane Doe',
+          role: 'manager',
+          imageUrl: '',
+        });
+      }
+    };
+
+    // 기기 정보 가져오기
+    const fetchUserDeviceInfo = async () => {
+      try {
+        const response = await axios.get('http://localhost:8000/api/devices/');
+        setUserDevice({
+          name: response.data.name,
+          battery: response.data.battery,
+        });
+      } catch (error) {
+        console.error('Error fetching device info:', error);
+        // 임시 데이터 설정
+        setUserDevice({
+          name: 'Device A',
+          battery: '100%',
+        });
+      }
+    };
+
+    fetchUserInfo();
+    fetchUserDeviceInfo();
+  }, []);
 
   const handleChange = (e) => {
     const { id, value } = e.target;
@@ -46,13 +94,12 @@ const AuthProvider = ({ children }) => {
           role: formData.role,
         });
         alert(response.data.message);
-        // 로그인 후 사용자 정보 설정
         setUser({
           name: response.data.name,
-          jobType: response.data.jobType,
+          role: response.data.role,
           imageUrl: response.data.imageUrl,
         });
-        navigate('/managerHome');  // 로그인 후 ManagerHome 페이지로 이동
+        navigate('/ManagerHome');
       } catch (error) {
         alert('Error: ' + error.response.data.error);
       }
@@ -64,14 +111,13 @@ const AuthProvider = ({ children }) => {
   const handleLogout = async () => {
     try {
       await axios.post('http://localhost:8000/api/logout/');
-      // 로그아웃 후 사용자 정보 초기화
       setUser({
         name: '',
-        jobType: '',
+        role: '',
         imageUrl: '',
       });
       alert('Logged out successfully');
-      navigate('/logIn');  // 로그아웃 후 로그인 페이지로 이동
+      navigate('/LogIn');
     } catch (error) {
       alert('Error: ' + error.response.data.error);
     }
@@ -83,6 +129,7 @@ const AuthProvider = ({ children }) => {
         formData,
         errors,
         user,
+        userDevice, 
         handleChange,
         handleRoleClick,
         handleSubmit,

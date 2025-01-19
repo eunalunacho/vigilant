@@ -1,35 +1,34 @@
 import styled from 'styled-components';
 
-const StyledSectionContainer = styled.div`
+const StyledContainer = styled.div`
   width: 100%;
   max-width: 100vw;
-  height: 100%;
   max-height: 100vh;
-  padding: 170px 170px;
+  padding: 60px 170px;
   display: flex;
   flex-direction: ${(props) => props.flexDirection || 'column'};
   align-items: center;
   justify-content: center;
-  gap: 60px 60px;
+  gap: 24px 24px;
   box-sizing: border-box;
 `;
 
 const Title = styled.h1`
-  width: 40%;
+  width: 100%;
   height: 100%;
   font-size: 32px;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   box-sizing: border-box;
 `;
 
-const FormContainer = ({ flexDirection, title, children }) => { 
+const SectionContainer = ({ flexDirection, title, children }) => { 
     return (
-        <StyledSectionContainer flexDirection={flexDirection}>
-            <Title>{title}</Title>
+        <StyledContainer flexDirection={flexDirection}>
+            {title && <Title>{title}</Title>}
             {children}
-        </StyledSectionContainer>
+        </StyledContainer>
     );
 }; 
 
-export default FormContainer;
+export default SectionContainer;

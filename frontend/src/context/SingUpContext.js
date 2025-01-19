@@ -77,7 +77,7 @@ const SignUpProvider = ({ children }) => {
       formData.role
     ) {
       try {
-        const response = await axios.post('http://your-django-api-url/register', {
+        const response = await axios.post('http://localhost:8000/users/register', {
           userName: formData.userName,
           birthDate: `${formData.birthYear}-${formData.birthMonth}-${formData.birthDay}`,
           phoneNumber: formData.phoneNumber,
@@ -92,6 +92,7 @@ const SignUpProvider = ({ children }) => {
     } else {
       setMessage('Please fill out all fields correctly.');
     }
+    console.log('Form submitted');
     setLoading(false);
   };
 
