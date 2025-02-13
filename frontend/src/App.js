@@ -13,6 +13,7 @@ import About from './pages/About';
 import ManagerProject from './pages/ManagerProject';
 import UserDevice from './pages/UserDevice';
 import CreateProject from './pages/CreateProject';
+import CreateSection from './pages/CreateSection'; 
 import { DeviceProvider } from './context/DeviceContext';
 
 const App = () => {
@@ -29,6 +30,7 @@ const App = () => {
               <Route path="/ManagerProject" element={<ManagerProject />} />
               <Route path="/UserDevice" element={<UserDevice />} />
               <Route path="/CreateProject" element={<CreateProject />} />
+              <Route path="/CreateSection" element={<CreateSection />} />
             </Routes>
           </DeviceProvider>
         </ProjectProvider>

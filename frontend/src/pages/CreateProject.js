@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 import { ProjectContext } from '../context/ProjectContext';
 
 import TopBar from '../components/layout/TopBar';
@@ -14,6 +14,16 @@ import Error from '../components/common/Error'
 import Input from '../components/common/Input'
 import Form from '../components/common/Form'
 import NavigationButton from '../components/common/NavigationButton';
+import MapPolyComponent from '../components/common/MapPolyComponent';
+
+const Title = styled.h1`
+  width: 100%;
+  height: 100%;
+  font-size: 32px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+`;
 
 const CreateProject = () => {
 
@@ -24,23 +34,28 @@ const CreateProject = () => {
       <TopBar>
         <NavigationButton label="Home" path="/Home"></NavigationButton>
       </TopBar>
-        <FormContainer flexDirection="row">
-          <Form onSubmit={handleSubmit}>
-            <Input label="Proejct Name" id="projectName" type="text" value={formData.projectName} onChange={handleChange} required placeholder="Enter your ID"></Input>
-            <Error visible={errors.proejctName}>Proejct Name is required.</Error>
+      <FormContainer flexDirection="row">
+        <MapPolyComponent></MapPolyComponent>
+        <Form onSubmit={handleSubmit}>
+          <Title>Create Project</Title>
+          <Input label="Proejct Name" id="projectName" type="text" value={formData.projectName} onChange={handleChange} required placeholder="Enter project name"></Input>
+          <Error visible={errors.proejctName}>Proejct Name is required.</Error>
 
-            <ChipContainer label="Budget Range">
-              <Chip label="Less than $10,000" selected={formData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>
-              <Chip label="$10,000 - $50,000" selected={formData.budget === "10000_50000"} onClick={() => handleBudgetClick('10000_50000')}></Chip>
-              <Chip label="Over $50,000" selected={formData.budget === "over_50000"} onClick={() => handleBudgetClick('over_50000')}></Chip>
-            </ChipContainer>
-            <Error visible={errors.budget}> Please select a Budget Range. </Error>
+          <Input label="Proejct Description" id="projectDescription" type="text" value={formData.projectDescription} onChange={handleChange} required placeholder="Enter project description"></Input>
+          <Error visible={errors.projectDescription}>Proejct Name is required.</Error>
 
-            <ButtonContainer>
-              <Button label="Save" primary type="submit"></Button>
-            </ButtonContainer>
-          </Form>
-        </FormContainer>
+          <ChipContainer label="Budget Range">
+            <Chip label="Less than $10,000" selected={formData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>
+            <Chip label="$10,000 - $50,000" selected={formData.budget === "10000_50000"} onClick={() => handleBudgetClick('10000_50000')}></Chip>
+            <Chip label="Over $50,000" selected={formData.budget === "over_50000"} onClick={() => handleBudgetClick('over_50000')}></Chip>
+          </ChipContainer>
+          <Error visible={errors.budget}> Please select a Budget Range. </Error>
+
+          <ButtonContainer>
+            <Button label="Save" primary type="submit"></Button>
+          </ButtonContainer>
+        </Form>
+      </FormContainer>
     </BaseContainer>
   );
 };

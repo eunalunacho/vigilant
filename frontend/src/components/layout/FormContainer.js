@@ -2,9 +2,10 @@ import styled from 'styled-components';
 
 const StyledFormContainer = styled.div`
   width: 100%;
+  height: 100%;
   max-width: 100vw;
   max-height: 100vh;
-  padding: 170px 170px;
+  padding: 10% 10%;
   display: flex;
   flex-direction: ${(props) => props.flexDirection || 'column'};
   align-items: center;
@@ -24,10 +25,10 @@ const Title = styled.h1`
 
 const FormContainer = ({ flexDirection, title, children }) => { 
     return (
-        <StyledFormContainer flexDirection={flexDirection}>
-            {title && <Title>{title}</Title>}
-            {children}
-        </StyledFormContainer>
+      <StyledFormContainer flexDirection={flexDirection}>
+          {title && <Title>{title}</Title>}
+          {children}
+      </StyledFormContainer>
     );
 }; 
 

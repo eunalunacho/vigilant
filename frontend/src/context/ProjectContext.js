@@ -9,16 +9,30 @@ const ProjectProvider = ({ children }) => {
   const [formData, setFormData] = useState({
     projectName: '',
     budget: '',
+    projectDescription: '',
   });
-  
+
+  const [sectionData, setSectionData] = useState({
+    sectionName: '',
+    sectionDescription: '',
+  });
+
+  const [polygonPath, setPolygonPath] = useState([]);
   const [errors, setErrors] = useState({
     projectName: false,
     budget: false,
+    projectDescription: false,
+  });
+
+  const [sectionErrors, setSectionErrors] = useState({
+    sectionName: false,
+    sectionDescription: false,
   });
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
+  const [sections, setSections] = useState([]);
   const [totalProjects, setTotalProjects] = useState(0);
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
@@ -32,19 +46,19 @@ const ProjectProvider = ({ children }) => {
       setOngoingProjects(response.data.ongoing_projects);
     } catch (error) {
       console.error('Error fetching projects:', error);
-      
+
       // 임시 데이터 설정
       setProjects([
-        { name: 'Project A', location: 'Location A', description: 'Description A' },
-        { name: 'Project B', location: 'Location B', description: 'Description B' },
-        { name: 'Project C', location: 'Location C', description: 'Description C' },
-        { name: 'Project D', location: 'Location D', description: 'Description D' },
-        { name: 'Project E', location: 'Location E', description: 'Description E' },
-        { name: 'Project E', location: 'Location F', description: 'Description F' },
+        { name: 'Project A', description: 'Description A' },
+        { name: 'Project B', description: 'Description B' },
+        { name: 'Project C', description: 'Description C' },
+        { name: 'Project D', description: 'Description D' },
+        { name: 'Project E', description: 'Description E' },
+        { name: 'Project F', description: 'Description F' },
       ]);
-      setTotalProjects(4);
+      setTotalProjects(6);
       setCompletedProjects(2);
-      setOngoingProjects(2);
+      setOngoingProjects(4);
     }
   };
 
@@ -56,6 +70,12 @@ const ProjectProvider = ({ children }) => {
     const { id, value } = e.target;
     setFormData({ ...formData, [id]: value });
     setErrors({ ...errors, [id]: value === '' });
+  };
+
+  const handleSectionChange = (e) => {
+    const { id, value } = e.target;
+    setSectionData({ ...sectionData, [id]: value });
+    setSectionErrors({ ...sectionErrors, [id]: value === '' });
   };
 
   const handleBudgetClick = (selectedBudget) => {
@@ -72,6 +92,7 @@ const ProjectProvider = ({ children }) => {
       setErrors({
         projectName: !formData.projectName,
         budget: !formData.budget,
+        projectDescription: !formData.projectDescription,
       });
       setMessage('Please fill out all fields correctly.');
       setLoading(false);
@@ -81,6 +102,36 @@ const ProjectProvider = ({ children }) => {
       const response = await axios.post('http://localhost:8000/api/projects/', {
         projectName: formData.projectName,
         budget: formData.budget,
+        projectDescription: formData.projectDescription,
+        polygonPath: polygonPath,
+      });
+      setMessage(response.data.message);
+    } catch (error) {
+      setMessage(error.response.data.error);
+    }
+    console.log('Form submitted');
+    setLoading(false);
+  };
+
+  const handleSubmitSection = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    const hasErrors = Object.keys(sectionData).some((key) => !sectionData[key]);
+
+    if (hasErrors) {
+      setSectionErrors({
+        sectionName: !sectionData.sectionName,
+        sectionDescription: !sectionData.sectionDescription,
+      });
+      setMessage('Please fill out all fields correctly.');
+      setLoading(false);
+      return;
+    }
+    try {
+      const response = await axios.post('http://localhost:8000/api/sections/', {
+        sectionName: sectionData.sectionName,
+        sectionDescription: sectionData.sectionDescription,
+        polygonPath: polygonPath,
       });
       setMessage(response.data.message);
     } catch (error) {
@@ -94,7 +145,10 @@ const ProjectProvider = ({ children }) => {
     <ProjectContext.Provider
       value={{
         formData,
+        polygonPath,
         errors,
+        sectionData,
+        sectionErrors,
         loading,
         message,
         projects,
@@ -102,8 +156,11 @@ const ProjectProvider = ({ children }) => {
         completedProjects,
         ongoingProjects,
         handleChange,
+        handleSectionChange,
         handleBudgetClick,
         handleSubmit,
+        handleSubmitSection,
+        setPolygonPath,
       }}
     >
       {children}
