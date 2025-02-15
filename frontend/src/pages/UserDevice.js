@@ -23,15 +23,16 @@ const UserDevice = () => {
   return (
     <BaseContainer>
       <TopBar>
-        {user.role === 'manager' ? (
+        {user.role === "manager" ? (
           <>
-            <NavigationButton label="Project" path="/ManagerProject"></NavigationButton>
-            <NavigationButton label="Device" path="/UserDevice"></NavigationButton>
+            <NavigationButton label="Project" path="/ManagerProject" />
+            <NavigationButton label="Device" path="/UserDevice" />
+            <NavigationButton label="Work Report" path="/WorkerReport" />
           </>
         ) : (
           <>
-            <NavigationButton label="Device" path="/UserDevice"></NavigationButton>
-            <NavigationButton label="Work Report" path="/WorkReport"></NavigationButton>
+            <NavigationButton label="Device" path="/UserDevice" />
+            <NavigationButton label="Work Report" path="/WorkerReport" />
           </>
         )}
       </TopBar>

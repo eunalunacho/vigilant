@@ -42,7 +42,7 @@ const CreateProject = () => {
           <Error visible={errors.proejctName}>Proejct Name is required.</Error>
 
           <Input label="Proejct Description" id="projectDescription" type="text" value={formData.projectDescription} onChange={handleChange} required placeholder="Enter project description"></Input>
-          <Error visible={errors.projectDescription}>Proejct Name is required.</Error>
+          <Error visible={errors.projectDescription}>Proejct Description is required.</Error>
 
           <ChipContainer label="Budget Range">
             <Chip label="Less than $10,000" selected={formData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>
