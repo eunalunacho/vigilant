@@ -49,12 +49,9 @@ class LogoutView(APIView):
         return Response({"message": "로그아웃 완료!"}, status=status.HTTP_200_OK)
 
 class RegisterView(APIView):
-    # def get(self, request):
-    #     # GET 요청은 일반적으로 프론트엔드에서 처리하므로 빈 응답 반환
-    #     return Response({"message": "Use POST to register a new user"}, status=status.HTTP_200_OK)
 
     def post(self, request):
-        
+        print(request.data)
         serializer = RegisterSerializer(data=request.data)
         print(serializer)
         if serializer.is_valid():
