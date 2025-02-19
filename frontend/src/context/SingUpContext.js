@@ -7,25 +7,25 @@ const SignUpContext = createContext();
 // 프로바이더 컴포넌트
 const SignUpProvider = ({ children }) => {
   const [formData, setFormData] = useState({
-    name: '',
-    phonenumber: '',
+    userName: '',
+    phoneNumber: '',
     birthYear: '', 
     birthMonth: '', 
     birthDay: '',
-    username: '',
+    userID: '',
     password: '',
     confirmPassword: '',
     role: '',
   });
 
   const [errors, setErrors] = useState({
-    name: false,
-    phonenumber: false,
-    username: false,
+    userName: false,
+    phoneNumber: false,
+    userID: false,
     password: false,
     confirmPassword: false,
     role: false,
-    birthdate: false,
+    birthDate: false,
   });
 
   const [loading, setLoading] = useState(false);
@@ -66,22 +66,22 @@ const SignUpProvider = ({ children }) => {
     setLoading(true);
     const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (
-      formData.name &&
+      formData.userName &&
       formData.birthYear && 
       formData.birthMonth && 
       formData.birthDay &&
-      formData.phonenumber &&
-      formData.username &&
+      formData.phoneNumber &&
+      formData.userID &&
       passwordPattern.test(formData.password) &&
       formData.password === formData.confirmPassword &&
       formData.role
     ) {
       try {
-        const response = await axios.post('http://localhost:8000/users/register/', {
-          name: formData.name,
-          birthdate: `${formData.birthYear}-${formData.birthMonth}-${formData.birthDay}`,
-          phonenumber: formData.phonenumber,
-          username: formData.username,
+        const response = await axios.post('http://localhost:8000/users/register', {
+          userName: formData.userName,
+          birthDate: `${formData.birthYear}-${formData.birthMonth}-${formData.birthDay}`,
+          phoneNumber: formData.phoneNumber,
+          userID: formData.userID,
           password: formData.password,
           role: formData.role,
         });
@@ -92,6 +92,7 @@ const SignUpProvider = ({ children }) => {
     } else {
       setMessage('Please fill out all fields correctly.');
     }
+    console.log('Form submitted');
     setLoading(false);
   };
 

@@ -1,28 +1,168 @@
 import React, { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
 
+// Context 객체 생성
 const ProjectContext = createContext();
 
-const ProjectProvider = ({ children, userID }) => {
+// 프로바이더 컴포넌트
+const ProjectProvider = ({ children }) => {
+  const [formData, setFormData] = useState({
+    projectName: '',
+    budget: '',
+    projectDescription: '',
+  });
+
+  const [sectionData, setSectionData] = useState({
+    sectionName: '',
+    sectionDescription: '',
+  });
+
+  const [polygonPath, setPolygonPath] = useState([]);
+  const [errors, setErrors] = useState({
+    projectName: false,
+    budget: false,
+    projectDescription: false,
+  });
+
+  const [sectionErrors, setSectionErrors] = useState({
+    sectionName: false,
+    sectionDescription: false,
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
+  const [sections, setSections] = useState([]);
+  const [totalProjects, setTotalProjects] = useState(0);
+  const [completedProjects, setCompletedProjects] = useState(0);
+  const [ongoingProjects, setOngoingProjects] = useState(0);
+
+  const fetchData = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/projects/');
+      setProjects(response.data.projects);
+      setTotalProjects(response.data.total_projects);
+      setCompletedProjects(response.data.completed_projects);
+      setOngoingProjects(response.data.ongoing_projects);
+    } catch (error) {
+      console.error('Error fetching projects:', error);
+
+      // 임시 데이터 설정
+      setProjects([
+        { name: 'Project A', description: 'Description A' },
+        { name: 'Project B', description: 'Description B' },
+        { name: 'Project C', description: 'Description C' },
+        { name: 'Project D', description: 'Description D' },
+        { name: 'Project E', description: 'Description E' },
+        { name: 'Project F', description: 'Description F' },
+      ]);
+      setTotalProjects(6);
+      setCompletedProjects(2);
+      setOngoingProjects(4);
+    }
+  };
 
   useEffect(() => {
-    const fetchUserProjects = async (userID) => {
-      try {
-        const response = await axios.get(`http://localhost:8000/api/user/projects?userID=${userID}`);
-        setProjects(response.data.projects);
-      } catch (error) {
-        console.error('Error fetching projects:', error);
-      }
-    };
+    fetchData();
+  }, []);
 
-    if (userID) {
-      fetchUserProjects(userID);
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+    setFormData({ ...formData, [id]: value });
+    setErrors({ ...errors, [id]: value === '' });
+  };
+
+  const handleSectionChange = (e) => {
+    const { id, value } = e.target;
+    setSectionData({ ...sectionData, [id]: value });
+    setSectionErrors({ ...sectionErrors, [id]: value === '' });
+  };
+
+  const handleBudgetClick = (selectedBudget) => {
+    setFormData({ ...formData, budget: selectedBudget });
+    setErrors({ ...errors, budget: false });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    const hasErrors = Object.keys(formData).some((key) => !formData[key]);
+
+    if (hasErrors) {
+      setErrors({
+        projectName: !formData.projectName,
+        budget: !formData.budget,
+        projectDescription: !formData.projectDescription,
+      });
+      setMessage('Please fill out all fields correctly.');
+      setLoading(false);
+      return;
     }
-  }, [userID]);
+    try {
+      const response = await axios.post('http://localhost:8000/api/projects/', {
+        projectName: formData.projectName,
+        budget: formData.budget,
+        projectDescription: formData.projectDescription,
+        polygonPath: polygonPath,
+      });
+      setMessage(response.data.message);
+    } catch (error) {
+      setMessage(error.response.data.error);
+    }
+    console.log('Form submitted');
+    setLoading(false);
+  };
+
+  const handleSubmitSection = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    const hasErrors = Object.keys(sectionData).some((key) => !sectionData[key]);
+
+    if (hasErrors) {
+      setSectionErrors({
+        sectionName: !sectionData.sectionName,
+        sectionDescription: !sectionData.sectionDescription,
+      });
+      setMessage('Please fill out all fields correctly.');
+      setLoading(false);
+      return;
+    }
+    try {
+      const response = await axios.post('http://localhost:8000/api/sections/', {
+        sectionName: sectionData.sectionName,
+        sectionDescription: sectionData.sectionDescription,
+        polygonPath: polygonPath,
+      });
+      setMessage(response.data.message);
+    } catch (error) {
+      setMessage(error.response.data.error);
+    }
+    console.log('Form submitted');
+    setLoading(false);
+  };
 
   return (
-    <ProjectContext.Provider value={{ projects }}>
+    <ProjectContext.Provider
+      value={{
+        formData,
+        polygonPath,
+        errors,
+        sectionData,
+        sectionErrors,
+        loading,
+        message,
+        projects,
+        totalProjects,
+        completedProjects,
+        ongoingProjects,
+        handleChange,
+        handleSectionChange,
+        handleBudgetClick,
+        handleSubmit,
+        handleSubmitSection,
+        setPolygonPath,
+      }}
+    >
       {children}
     </ProjectContext.Provider>
   );

@@ -26,17 +26,19 @@ const Avatar = styled.div`
   background: rgba(216.75, 216.75, 216.75, 0.50);
   border-radius: 50%;
   background-image: ${({ imageUrl }) => `url(${imageUrl})`};
-  background-size: cover;
+  background-size: 100px 100px;
   background-position: center;
+  overflow: hidden;
 `;
 
 const Container = styled.div`
-  flex: 1 1 0;
-  flex-direction: column;
+  width: 588px;
+  height: 64px;
   justify-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   display: inline-flex;
+  flex-direction: column; 
 `;
 
 const Title = styled.div`
@@ -54,10 +56,10 @@ const LabelNormal = styled.div`
   background: rgba(216.75, 216.75, 216.75, 0.50);
   border-radius: 2px;
   overflow: hidden;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 2px;
-  display: flex;
+  display: inline-flex;
 `;
 
 const LabelText = styled.div`
@@ -71,7 +73,9 @@ const LabelText = styled.div`
 
 const UserInfo = () => {
   const { user, handleLogout } = useContext(AuthContext);
+  /* 임시데이터 */
   const imageUrl = user.imageUrl || defaultAvatar;
+
   const navigate = useNavigate();
 
   const navigateTo = (path) => {
@@ -84,10 +88,10 @@ const UserInfo = () => {
       <Container>
         <Title>{user.name}</Title>
         <LabelNormal>
-          <LabelText>{user.jobType}</LabelText>
+          <LabelText>{user.role}</LabelText>
         </LabelNormal>
       </Container>
-      <ButtonContainer>
+      <ButtonContainer width='332px'>
         <Button label="Edit Profile" primary onClick={() => navigateTo('/EditProfile')}></Button>
         <Button label="Log Out" primary onClick={handleLogout}></Button>
       </ButtonContainer>

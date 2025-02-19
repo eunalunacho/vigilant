@@ -45,7 +45,7 @@ const LogIn = () => {
           <Error visible={errors.role}> Please select a role. </Error>
 
           <ButtonContainer>
-            <Button label="Sign Up" onClick={() => navigateTo('/signUp')}></Button>
+            <Button label="Sign Up" onClick={() => navigateTo('/SignUp')}></Button>
             <Button label="Log In" primary type="submit"></Button>
           </ButtonContainer>
         </Form>

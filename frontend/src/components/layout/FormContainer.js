@@ -2,10 +2,10 @@ import styled from 'styled-components';
 
 const StyledFormContainer = styled.div`
   width: 100%;
-  max-width: 100vw;
   height: 100%;
+  max-width: 100vw;
   max-height: 100vh;
-  padding: 170px 170px;
+  padding: ${(props) => (props.lowPadding ? '3% 10%' : '10% 10%' )}; // notPadding이 true이면 0, 그렇지 않으면 patting 10% 10%
   display: flex;
   flex-direction: ${(props) => props.flexDirection || 'column'};
   align-items: center;
@@ -23,12 +23,12 @@ const Title = styled.h1`
   box-sizing: border-box;
 `;
 
-const FormContainer = ({ flexDirection, title, children }) => { 
+const FormContainer = ({ flexDirection, title, lowPadding, children }) => { 
     return (
-        <StyledFormContainer flexDirection={flexDirection}>
-            <Title>{title}</Title>
-            {children}
-        </StyledFormContainer>
+      <StyledFormContainer flexDirection={flexDirection} lowPadding={lowPadding}>
+          {title && <Title>{title}</Title>}
+          {children}
+      </StyledFormContainer>
     );
 }; 
 
