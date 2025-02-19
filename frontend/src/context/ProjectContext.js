@@ -17,7 +17,7 @@ const ProjectProvider = ({ children }) => {
     project_description: '',
   });
 
-  const [polygonPath, setPolygonPath] = useState([]);
+  const [polygon_path, setPolygonPath] = useState([]);
   const [errors, setErrors] = useState({
     project_name: false,
     budget: false,
@@ -32,7 +32,6 @@ const ProjectProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
-  const [sections, setSections] = useState([]);
   const [totalProjects, setTotalProjects] = useState(0);
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
@@ -103,7 +102,7 @@ const ProjectProvider = ({ children }) => {
         project_name: formData.project_name,
         budget: formData.budget,
         project_description: formData.project_description,
-        polygonPath: polygon_path,
+        polygon_path: polygon_path,
       });
       setMessage(response.data.message);
     } catch (error) {

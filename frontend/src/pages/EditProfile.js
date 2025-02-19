@@ -7,13 +7,11 @@ import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
 import FormContainer from '../components/layout/FormContainer';
 import DropdownContainer from '../components/layout/DropdownContainer';
-import ChipContainer from '../components/layout/ChipContainer';
 
 import Form from '../components/common/Form';
 import Input from '../components/common/Input';
 import Error from '../components/common/Error';
 import Dropdown from '../components/common/Dropdown';
-import Chip from '../components/common/Chip';
 import NavigationButton from '../components/common/NavigationButton';
 import Button from '../components/common/Button';
 
