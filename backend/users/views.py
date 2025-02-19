@@ -1,90 +1,64 @@
-from django.shortcuts import redirect, render
-from django.contrib.auth import authenticate, login, logout
-from users.models import *
+from .models import UserModel # from users.models import *
+from rest_framework import status
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from .serializers import RegisterSerializer
+from django.contrib.auth import login
+from .serializers import LoginSerializer
+from django.contrib.auth import logout
 
-# Create your views here.
-def login_view(request):
-    if request.method == 'POST':
-        account = request.POST.get('account')
+class LoginView(APIView):
+    def post(self, request):
+        serializer = LoginSerializer(data=request.data)
+        if serializer.is_valid():
+            user = serializer.validated_data["user"]
+            login(request, user)  # Django 세션을 이용한 로그인
+            return Response({"message": "로그인 성공!"}, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    
+# # Create your views here.
+# def login_view(request):
+#     if request.method == 'POST':
+#         account = request.POST.get('account')
 
-        if account == 'login':
-            email = request.POST.get('email')
-            password = request.POST.get('password')
+#         if account == 'login':
+#             email = request.POST.get('email')
+#             password = request.POST.get('password')
             
-            userObject = authenticate(email = email, password = password)
+#             userObject = authenticate(email = email, password = password)
 
-            if userObject is not None:
-                login(request, userObject)
+#             if userObject is not None:
+#                 login(request, userObject)
                 
-            else:
-                print('fail')
+#             else:
+#                 print('fail')
                 
-        else:
-            return redirect('user/join.html')
+#         else:
+#             return redirect('user/join.html')
     
-    else:
-        pass
+#     else:
+#         pass
     
-    return render(request, 'login.html')
+#     return render(request, 'login.html')
     
     
-    
-def join_view(request):
-    if request.method == 'GET':
-        return render(request, 'users/join.html')
-    
-    elif request.method == 'POST':
-        id = request.POST.get('id', None)
-        password = request.POST.get('password', None)
-        password_check = request.POST.get('password_check', None)
-        username = request.POST.get('username', None)
-        phone_num = request.POST.get('phone_number', None)
-        birth = request.POST.get('birth', None)
-        account_type = request.POST.get('type', None)
-        
-        # 유효성 검사
-        if not (id and password and username and phone_num and birth):
-            print(id, password, username, phone_num, birth)
-            error_message = "모든 필드를 올바르게 입력해주세요."
-            return render(request, 'users/join.html', {"error": error_message})
-        
-        # 아이디 중복 확인
-        if UserModel.objects.filter(id=id).exists():
-            error_message = "이미 존재하는 사용자 아이디입니다."
-            return render(request, 'users/join.html', {"error": error_message})
+class LogoutView(APIView):
+    def post(self, request):
+        logout(request)
+        return Response({"message": "로그아웃 완료!"}, status=status.HTTP_200_OK)
 
-        # 비밀번호 확인 불일치 
-        if password != password_check:
-            error_message = "비밀번호가 일치하지 않습니다."
-            return render(request, 'user/join.html', {"error": error_message})
-     
-        # 사용자 중복 확인, 추후 올바른 방법으로 수정 필요
-        is_manager = True if account_type == '1' else False
-        
-        exist_user = UserModel.objects.filter(
-            id=id,
-            username=username,
-            password=password,
-            birth=birth,
-            phone_num=phone_num,
-            type=is_manager,
-        ).first()
-        
-        if exist_user:
-            return render(request, 'user/join.html')
-        else:
-            # 사용자 저장
-            new_user = UserModel(
-                id=id,
-                username=username,
-                password=password,
-                birth=birth,
-                phone_num=phone_num,
-                type=is_manager
-            )
-            new_user.save()
-            return redirect('/')
-        
-    return render(request, 'users/join.html')
+class RegisterView(APIView):
+    # def get(self, request):
+    #     # GET 요청은 일반적으로 프론트엔드에서 처리하므로 빈 응답 반환
+    #     return Response({"message": "Use POST to register a new user"}, status=status.HTTP_200_OK)
 
-    
+    def post(self, request):
+        
+        serializer = RegisterSerializer(data=request.data)
+        print(serializer)
+        if serializer.is_valid():
+            serializer.save()
+            return Response({"message": "회원가입 성공!"}, status=status.HTTP_201_CREATED)
+        print(serializer.errors)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
