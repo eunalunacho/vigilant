@@ -7,22 +7,22 @@ const EditProfileContext = createContext();
 // 프로바이더 컴포넌트
 const EditProfileProvider = ({ children }) => {
   const [formData, setFormData] = useState({
-    userName: '',
-    phoneNumber: '',
-    birthYear: '', 
-    birthMonth: '', 
-    birthDay: '',
-    userID: '',
+    full_name: '',
+    phone_number: '',
+    birth_year: '', 
+    birth_month: '', 
+    birth_day: '',
+    username: '',
     password: '',
-    confirmPassword: '',
+    confirm_password: '',
   });
 
   const [errors, setErrors] = useState({
-    userName: false,
-    phoneNumber: false,
-    userID: false,
+    full_name: false,
+    phone_number: false,
+    username: false,
     password: false,
-    confirmPassword: false,
+    confirm_password: false,
     birthDate: false,
   });
 
@@ -38,7 +38,7 @@ const EditProfileProvider = ({ children }) => {
   const handleDateChange = (e) => {
     const { id, value } = e.target;
     setFormData({ ...formData, [id]: value });
-    setErrors({ ...errors, birthDate: !formData.birthYear || !formData.birthMonth || !formData.birthDay });
+    setErrors({ ...errors, birthDate: !formData.birth_year || !formData.birth_month || !formData.birth_day });
   };
 
   const handlePasswordChange = (e) => {
@@ -48,10 +48,10 @@ const EditProfileProvider = ({ children }) => {
     setErrors({ ...errors, password: !passwordPattern.test(value) });
   };
 
-  const handleConfirmPasswordChange = (e) => {
+  const handleconfirm_passwordChange = (e) => {
     const { value } = e.target;
-    setFormData({ ...formData, confirmPassword: value });
-    setErrors({ ...errors, confirmPassword: value !== formData.password });
+    setFormData({ ...formData, confirm_password: value });
+    setErrors({ ...errors, confirm_password: value !== formData.password });
   };
 
   const handleSubmit = async (e) => {
@@ -59,21 +59,21 @@ const EditProfileProvider = ({ children }) => {
     setLoading(true);
     const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (
-      formData.userName &&
-      formData.birthYear && 
-      formData.birthMonth && 
-      formData.birthDay &&
-      formData.phoneNumber &&
-      formData.userID &&
+      formData.full_name &&
+      formData.birth_year && 
+      formData.birth_month && 
+      formData.birth_day &&
+      formData.phone_number &&
+      formData.username &&
       passwordPattern.test(formData.password) &&
-      formData.password === formData.confirmPassword
+      formData.password === formData.confirm_password
     ) {
       try {
         const response = await axios.put('http://localhost:8000/users/edit', {
-          userName: formData.userName,
-          birthDate: `${formData.birthYear}-${formData.birthMonth}-${formData.birthDay}`,
-          phoneNumber: formData.phoneNumber,
-          userID: formData.userID,
+          full_name: formData.full_name,
+          birthDate: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
+          phone_number: formData.phone_number,
+          username: formData.username,
           password: formData.password,
         });
         setMessage(response.data.message);
@@ -97,7 +97,7 @@ const EditProfileProvider = ({ children }) => {
         handleChange,
         handleDateChange,
         handlePasswordChange,
-        handleConfirmPasswordChange,
+        handleconfirm_passwordChange,
         handleSubmit,
       }}
     >

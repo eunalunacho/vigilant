@@ -38,11 +38,11 @@ const CreateProject = () => {
         <MapPolyComponent></MapPolyComponent>
         <Form onSubmit={handleSubmit}>
           <Title>Create Project</Title>
-          <Input label="Proejct Name" id="projectName" type="text" value={formData.projectName} onChange={handleChange} required placeholder="Enter project name"></Input>
-          <Error visible={errors.proejctName}>Proejct Name is required.</Error>
+          <Input label="Proejct Name" id="project_name" type="text" value={formData.project_name} onChange={handleChange} required placeholder="Enter project name"></Input>
+          <Error visible={errors.project_name}>Proejct Name is required.</Error>
 
-          <Input label="Proejct Description" id="projectDescription" type="text" value={formData.projectDescription} onChange={handleChange} required placeholder="Enter project description"></Input>
-          <Error visible={errors.projectDescription}>Proejct Description is required.</Error>
+          <Input label="Proejct Description" id="project_description" type="text" value={formData.project_description} onChange={handleChange} required placeholder="Enter project description"></Input>
+          <Error visible={errors.project_description}>Proejct Description is required.</Error>
 
           <ChipContainer label="Budget Range">
             <Chip label="Less than $10,000" selected={formData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>

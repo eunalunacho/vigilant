@@ -32,8 +32,8 @@ const LogIn = () => {
       </TopBar>
       <FormContainer flexDirection="row" title="Log In">
         <Form onSubmit={handleSubmit}>
-          <Input label="ID" id="userID" type="text" value={formData.userID} onChange={handleChange} required placeholder="Enter your ID"></Input>
-          <Error visible={errors.userID}>ID is required.</Error>
+          <Input label="ID" id="username" type="text" value={formData.username} onChange={handleChange} required placeholder="Enter your ID"></Input>
+          <Error visible={errors.username}>ID is required.</Error>
 
           <Input label="Password" type="password" id="password" value={formData.password} onChange={handleChange} required placeholder="Enter password"></Input>
           <Error visible={errors.password}> Password must be at least 8 characters long and include a mix of uppercase letters, lowercase letters, numbers, and special characters. </Error>

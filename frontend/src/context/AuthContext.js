@@ -6,25 +6,25 @@ const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
   const [formData, setFormData] = useState({
-    userID: '',
+    username: '',
     password: '',
     role: '',
   });
 
   const [errors, setErrors] = useState({
-    userID: false,
+    username: false,
     password: false,
     role: false,
   });
 
   const [user, setUser] = useState({
-    name: '',
+    full_name: '',
     role: '',
     imageUrl: '',
   });
 
   const [userDevice, setUserDevice] = useState({
-    name: '',
+    device_name: '',
     battery: '',
   }); // 기기 정보 상태 추가
 
@@ -36,7 +36,7 @@ const AuthProvider = ({ children }) => {
       try {
         const response = await axios.get('http://localhost:8000/api/user/');
         setUser({
-          name: response.data.name,
+          full_name: response.data.full_name,
           role: response.data.role,
           imageUrl: response.data.imageUrl,
         });
@@ -44,7 +44,7 @@ const AuthProvider = ({ children }) => {
         console.error('Error fetching user info:', error);
         // 임시 데이터 설정
         setUser({
-          name: 'Jane Doe',
+          full_name: 'Jane Doe',
           role: 'manager',
           imageUrl: '',
         });
@@ -56,14 +56,14 @@ const AuthProvider = ({ children }) => {
       try {
         const response = await axios.get('http://localhost:8000/api/devices/');
         setUserDevice({
-          name: response.data.name,
+          device_name: response.data.name,
           battery: response.data.battery,
         });
       } catch (error) {
         console.error('Error fetching device info:', error);
         // 임시 데이터 설정
         setUserDevice({
-          name: 'Device A',
+          device_name: 'Device A',
           battery: '100%',
         });
       }
@@ -86,16 +86,16 @@ const AuthProvider = ({ children }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (formData.userID && formData.password && formData.role) {
+    if (formData.username && formData.password && formData.role) {
       try {
         const response = await axios.post('http://localhost:8000/api/login/', {
-          userID: formData.userID,
+          username: formData.username,
           password: formData.password,
           role: formData.role,
         });
         alert(response.data.message);
         setUser({
-          name: response.data.name,
+          username: response.data.name,
           role: response.data.role,
           imageUrl: response.data.imageUrl,
         });
@@ -112,7 +112,7 @@ const AuthProvider = ({ children }) => {
     try {
       await axios.post('http://localhost:8000/api/logout/');
       setUser({
-        name: '',
+        username: '',
         role: '',
         imageUrl: '',
       });
