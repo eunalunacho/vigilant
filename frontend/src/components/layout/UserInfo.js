@@ -86,7 +86,7 @@ const UserInfo = () => {
     <StyledUserInfoContainer>
       <Avatar imageUrl={imageUrl} />
       <Container>
-        <Title>{user.name}</Title>
+        <Title>{user.full_name}</Title>
         <LabelNormal>
           <LabelText>{user.role}</LabelText>
         </LabelNormal>

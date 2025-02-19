@@ -7,13 +7,11 @@ import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
 import FormContainer from '../components/layout/FormContainer';
 import DropdownContainer from '../components/layout/DropdownContainer';
-import ChipContainer from '../components/layout/ChipContainer';
 
 import Form from '../components/common/Form';
 import Input from '../components/common/Input';
 import Error from '../components/common/Error';
 import Dropdown from '../components/common/Dropdown';
-import Chip from '../components/common/Chip';
 import NavigationButton from '../components/common/NavigationButton';
 import Button from '../components/common/Button';
 
@@ -23,7 +21,7 @@ const days = Array.from({ length: 31 }, (_, i) => i + 1);
 
 const EditProfile = () => {
   const { user } = useContext(AuthContext);
-  const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleConfirmPasswordChange, handleSubmit, } = useContext(EditProfileContext);
+  const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleconfirm_passwordChange, handleSubmit, } = useContext(EditProfileContext);
 
   return (
     <BaseContainer>
@@ -45,26 +43,26 @@ const EditProfile = () => {
       <FormContainer flexDirection="row" title="Edit Profile" lowPadding="true">
         <Form onSubmit={handleSubmit}>
 
-          <Input label="Name" id="userName" type="name" value={formData.userName} onChange={handleChange} required placeholder="Enter your name"></Input>
-          <Error visible={errors.userName}>Name is required.</Error>
+          <Input label="Name" id="full_name" type="name" value={formData.full_name} onChange={handleChange} required placeholder="Enter your name"></Input>
+          <Error visible={errors.full_name}>Name is required.</Error>
 
           <DropdownContainer label="Date of Birth">
-            <Dropdown label="year" id="birthYear" options={years} value={formData.birthYear} onChange={handleDateChange} required placeholder="Year"></Dropdown>
-            <Dropdown label="month" id="birthMonth" options={months} value={formData.birthMonth} onChange={handleDateChange} required placeholder="Month"></Dropdown>
-            <Dropdown label="day" id="birthDay" options={days} value={formData.birthDay} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+            <Dropdown label="year" id="birth_year" options={years} value={formData.birth_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="birth_month" options={months} value={formData.birth_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="birth_day" options={days} value={formData.birth_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
           </DropdownContainer>
 
-          <Input label="Phone Number" id="phoneNumber" type="tel" value={formData.phoneNumber} onChange={handleChange} required placeholder="Enter your phone number"></Input>
-          <Error visible={errors.phoneNumber}>Phone number is required.</Error>
+          <Input label="Phone Number" id="phone_number" type="tel" value={formData.phone_number} onChange={handleChange} required placeholder="Enter your phone number"></Input>
+          <Error visible={errors.phone_number}>Phone number is required.</Error>
 
-          <Input label="ID" id="userID" type="text" value={formData.userID} onChange={handleChange} required placeholder="Enter your ID"></Input>
-          <Error visible={errors.userID}>ID is required.</Error>
+          <Input label="ID" id="username" type="text" value={formData.username} onChange={handleChange} required placeholder="Enter your ID"></Input>
+          <Error visible={errors.username}>ID is required.</Error>
 
           <Input label="Password" type="password" id="password" value={formData.password} onChange={handlePasswordChange} required placeholder="Enter password"></Input>
           <Error visible={errors.password}> Password must be at least 8 characters long and include a mix of uppercase letters, lowercase letters, numbers, and special characters. </Error>
 
-          <Input label="Confirm Password" id="confirmPassword" type="password" value={formData.confirmPassword} onChange={handleConfirmPasswordChange} required placeholder="Enter password again"></Input>
-          <Error visible={errors.confirmPassword}> Password do not match. </Error>
+          <Input label="Confirm Password" id="confirm_password" type="password" value={formData.confirm_password} onChange={handleconfirm_passwordChange} required placeholder="Enter password again"></Input>
+          <Error visible={errors.confirm_password}> Password do not match. </Error>
 
           <Button label="Edit Profile" primary type="submit"></Button>
 

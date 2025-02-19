@@ -39,14 +39,14 @@ const UserDevice = () => {
       <UserInfo />
       {userDevice && (
         <SectionContainer flexDirection='column' title="My Device">
-          <Section name={userDevice.name} description={`Battery: ${userDevice.battery}`} buttonLabel='Disconnection' buttonWidth='160px'/>
+          <Section name={userDevice.device_name} description={`Battery: ${userDevice.battery}`} buttonLabel='Disconnection' buttonWidth='160px'/>
         </SectionContainer>
       )}
       <SectionContainer flexDirection='column' title="Connectable Devices">
         <TwoColumnContainer>
           {displayedDevices.map((devices, index) => (
             <TwoColumnItem key={index}>
-              <Section name={devices.name} description={`Battery: ${devices.battery}`} buttonLabel='Connection' primary buttonWidth='160px'/>
+              <Section name={devices.device_name} description={`Battery: ${devices.battery}`} buttonLabel='Connection' primary buttonWidth='160px'/>
             </TwoColumnItem>
           ))}
         </TwoColumnContainer>

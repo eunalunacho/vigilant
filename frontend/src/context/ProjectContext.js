@@ -7,32 +7,31 @@ const ProjectContext = createContext();
 // 프로바이더 컴포넌트
 const ProjectProvider = ({ children }) => {
   const [formData, setFormData] = useState({
-    projectName: '',
+    project_name: '',
     budget: '',
-    projectDescription: '',
+    project_description: '',
   });
 
   const [sectionData, setSectionData] = useState({
-    sectionName: '',
-    sectionDescription: '',
+    project_name: '',
+    project_description: '',
   });
 
-  const [polygonPath, setPolygonPath] = useState([]);
+  const [polygon_path, setPolygonPath] = useState([]);
   const [errors, setErrors] = useState({
-    projectName: false,
+    project_name: false,
     budget: false,
-    projectDescription: false,
+    project_description: false,
   });
 
   const [sectionErrors, setSectionErrors] = useState({
-    sectionName: false,
-    sectionDescription: false,
+    project_name: false,
+    project_description: false,
   });
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
-  const [sections, setSections] = useState([]);
   const [totalProjects, setTotalProjects] = useState(0);
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
@@ -49,12 +48,12 @@ const ProjectProvider = ({ children }) => {
 
       // 임시 데이터 설정
       setProjects([
-        { name: 'Project A', description: 'Description A' },
-        { name: 'Project B', description: 'Description B' },
-        { name: 'Project C', description: 'Description C' },
-        { name: 'Project D', description: 'Description D' },
-        { name: 'Project E', description: 'Description E' },
-        { name: 'Project F', description: 'Description F' },
+        { project_name: 'Project A', project_description: 'Description A' },
+        { project_name: 'Project B', project_description: 'Description B' },
+        { project_name: 'Project C', project_description: 'Description C' },
+        { project_name: 'Project D', project_description: 'Description D' },
+        { project_name: 'Project E', project_description: 'Description E' },
+        { project_name: 'Project F', project_description: 'Description F' },
       ]);
       setTotalProjects(6);
       setCompletedProjects(2);
@@ -90,9 +89,9 @@ const ProjectProvider = ({ children }) => {
 
     if (hasErrors) {
       setErrors({
-        projectName: !formData.projectName,
+        project_name: !formData.project_name,
         budget: !formData.budget,
-        projectDescription: !formData.projectDescription,
+        project_description: !formData.project_description,
       });
       setMessage('Please fill out all fields correctly.');
       setLoading(false);
@@ -100,10 +99,10 @@ const ProjectProvider = ({ children }) => {
     }
     try {
       const response = await axios.post('http://localhost:8000/api/projects/', {
-        projectName: formData.projectName,
+        project_name: formData.project_name,
         budget: formData.budget,
-        projectDescription: formData.projectDescription,
-        polygonPath: polygonPath,
+        project_description: formData.project_description,
+        polygon_path: polygon_path,
       });
       setMessage(response.data.message);
     } catch (error) {
@@ -120,8 +119,8 @@ const ProjectProvider = ({ children }) => {
 
     if (hasErrors) {
       setSectionErrors({
-        sectionName: !sectionData.sectionName,
-        sectionDescription: !sectionData.sectionDescription,
+        section_name: !sectionData.section_name,
+        section_description: !sectionData.section_description,
       });
       setMessage('Please fill out all fields correctly.');
       setLoading(false);
@@ -129,9 +128,9 @@ const ProjectProvider = ({ children }) => {
     }
     try {
       const response = await axios.post('http://localhost:8000/api/sections/', {
-        sectionName: sectionData.sectionName,
-        sectionDescription: sectionData.sectionDescription,
-        polygonPath: polygonPath,
+        section_name: sectionData.section_name,
+        section_description: sectionData.section_description,
+        polygon_path: polygon_path,
       });
       setMessage(response.data.message);
     } catch (error) {
@@ -145,7 +144,7 @@ const ProjectProvider = ({ children }) => {
     <ProjectContext.Provider
       value={{
         formData,
-        polygonPath,
+        polygon_path,
         errors,
         sectionData,
         sectionErrors,

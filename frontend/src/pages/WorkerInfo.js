@@ -24,7 +24,7 @@ const days = Array.from({ length: 31 }, (_, i) => i + 1);
 
 const WorkerInfo = () => {
   const { user } = useContext(AuthContext);
-  const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleConfirmPasswordChange, handleRoleClick, handleSubmit, } = useContext(EditProfileContext);
+  const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleconfirm_passwordChange, handleRoleClick, handleSubmit, } = useContext(EditProfileContext);
 
   return (
     <BaseContainer>

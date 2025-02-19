@@ -37,25 +37,25 @@ const CreateSection = () => {
           <Title>Create Section</Title>
           <Input 
             label="Section Name" 
-            id="sectionName" 
+            id="section_name" 
             type="text" 
-            value={sectionData.sectionName} 
+            value={sectionData.section_name} 
             onChange={handleSectionChange} 
             required 
             placeholder="Enter section name"
           />
-          <Error visible={sectionErrors.sectionName}>Section Name is required.</Error>
+          <Error visible={sectionErrors.section_name}>Section Name is required.</Error>
 
           <Input 
             label="Section Description" 
-            id="sectionDescription" 
+            id="section_description" 
             type="text" 
-            value={sectionData.sectionDescription} 
+            value={sectionData.section_description} 
             onChange={handleSectionChange} 
             required 
             placeholder="Enter section description"
           />
-          <Error visible={sectionErrors.sectionDescription}>Section Description is required.</Error>
+          <Error visible={sectionErrors.section_description}>Section Description is required.</Error>
 
           <ButtonContainer>
             <Button label="Save" primary type="submit"></Button>
