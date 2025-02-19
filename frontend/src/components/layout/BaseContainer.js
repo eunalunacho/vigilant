@@ -8,6 +8,7 @@ const StyledContainer = styled.div`
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+  box-sizing: border-box;
 `;
 
 const BaseContainer = ({ children }) => { 

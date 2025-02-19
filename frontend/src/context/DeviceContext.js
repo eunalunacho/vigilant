@@ -1,0 +1,38 @@
+import React, { createContext, useState, useEffect } from 'react';
+import axios from 'axios';
+
+const DeviceContext = createContext();
+
+const DeviceProvider = ({ children }) => {
+  const [devices, setDevices] = useState([]);
+
+  const fetchDevices = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/devices/');
+      setDevices(response.data.devices);
+    } catch (error) {
+      console.error('Error fetching devices:', error);
+      // 임시 데이터 설정
+      setDevices([
+        { name: 'Device B', battery: '80%' },
+        { name: 'Device C', battery: '65%' },
+        { name: 'Device D', battery: '45%' },
+        { name: 'Device D', battery: '45%' },
+        { name: 'Device D', battery: '45%' },
+        { name: 'Device D', battery: '45%' },
+      ]);
+    }
+  };
+
+  useEffect(() => {
+    fetchDevices();
+  }, []);
+
+  return (
+    <DeviceContext.Provider value={{ devices }}>
+      {children}
+    </DeviceContext.Provider>
+  );
+};
+
+export { DeviceContext, DeviceProvider };
