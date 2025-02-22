@@ -23,7 +23,7 @@ const EditProfileProvider = ({ children }) => {
     username: false,
     password: false,
     confirm_password: false,
-    birthDate: false,
+    birth_date: false,
   });
 
   const [loading, setLoading] = useState(false);
@@ -38,7 +38,7 @@ const EditProfileProvider = ({ children }) => {
   const handleDateChange = (e) => {
     const { id, value } = e.target;
     setFormData({ ...formData, [id]: value });
-    setErrors({ ...errors, birthDate: !formData.birth_year || !formData.birth_month || !formData.birth_day });
+    setErrors({ ...errors, birth_date: !formData.birth_year || !formData.birth_month || !formData.birth_day });
   };
 
   const handlePasswordChange = (e) => {
@@ -71,7 +71,7 @@ const EditProfileProvider = ({ children }) => {
       try {
         const response = await axios.put('http://localhost:8000/users/edit', {
           full_name: formData.full_name,
-          birthDate: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
+          birth_date: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
           phone_number: formData.phone_number,
           username: formData.username,
           password: formData.password,
