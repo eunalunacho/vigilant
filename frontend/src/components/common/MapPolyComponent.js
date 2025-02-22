@@ -62,7 +62,7 @@ const MapPolyComponent = () => {
             type="text"
             placeholder="Search for a location"
             style={{
-              width: '750px',
+              width: '700px',
               padding: '8px 12px',
               border: '1px solid rgba(0, 0, 0, 0.10)',
               borderRadius: '6px',

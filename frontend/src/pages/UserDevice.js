@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import { UserInfoContext } from '../context/UserInfoContext';
 import { DeviceContext } from '../context/DeviceContext';
 
 import TopBar from '../components/layout/TopBar';
@@ -14,7 +14,7 @@ import Section from '../components/common/Section';
 import Button from '../components/common/Button';
 
 const UserDevice = () => {
-  const { user, userDevice } = useContext(AuthContext);
+  const { user, userDevice } = useContext(UserInfoContext);
   const { devices } = useContext(DeviceContext);
   const [showAll, setShowAll] = useState(false);
 

@@ -22,7 +22,7 @@ const Data = styled.div`
 
 const Title = styled.div`
   color: black;
-  font-size: 24px;
+  font-size: 20px;
 `;
 
 const Item = ({ name, description, onClick, primary, buttonLabel, type, buttonWidth, buttonOnClick }) => {

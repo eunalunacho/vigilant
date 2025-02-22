@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ProjectProvider } from './context/ProjectContext';
 import { DeviceProvider } from './context/DeviceContext';
 import { EditProfileProvider } from './context/EditProfileContext';
+import { UserInfoProvider } from './context/UserInfoContext';    
 import GlobalStyles from './styles/GlobalStyles';
 
 /* Home */
@@ -17,14 +18,16 @@ import UserDevice from './pages/UserDevice';
 import CreateProject from './pages/CreateProject';
 import CreateSection from './pages/CreateSection'; 
 import EditProfile from './pages/EditProfile';
+import WorkerInfo from './pages/WorkerInfo';
 
 const App = () => {
   return (
     <Router>
       <AuthProvider>
-        <ProjectProvider>
+        <UserInfoProvider>
+        <EditProfileProvider>
+          <ProjectProvider>
           <DeviceProvider>
-            <EditProfileProvider>
             <GlobalStyles />
               <Routes>
                 <Route path="/LogIn" element={<LogIn />} />
@@ -35,10 +38,12 @@ const App = () => {
                 <Route path="/CreateProject" element={<CreateProject />} />
                 <Route path="/CreateSection" element={<CreateSection />} />
                 <Route path="/EditProfile" element={<EditProfile />} />
+                <Route path="/WorkerInfo" element={<WorkerInfo />} />
               </Routes>
-            </EditProfileProvider>
           </DeviceProvider>
-        </ProjectProvider>
+          </ProjectProvider>
+        </EditProfileProvider>
+        </UserInfoProvider>
       </AuthProvider>
     </Router>
   );

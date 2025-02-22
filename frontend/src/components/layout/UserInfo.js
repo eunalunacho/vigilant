@@ -1,7 +1,7 @@
 import React, { useContext} from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import { AuthContext } from '../../context/AuthContext';
+import { UserInfoContext } from '../../context/UserInfoContext';
 import defaultAvatar from '../../assets/image/default-avatar.jpg';
 
 import ButtonContainer from './ButtonContainer';
@@ -10,7 +10,7 @@ import Button from '../common/Button'
 
 const StyledUserInfoContainer = styled.div`
   width: 100%;
-  height: 220px;
+  height: 200px;
   padding: 60px 170px;
   background: rgba(0, 0, 0, 0.60);
   display: inline-flex;
@@ -25,15 +25,15 @@ const Avatar = styled.div`
   height: 100px;
   background: rgba(216.75, 216.75, 216.75, 0.50);
   border-radius: 50%;
-  background-image: ${({ imageUrl }) => `url(${imageUrl})`};
+  background-image: ${({ image_url }) => `url(${image_url})`};
   background-size: 100px 100px;
   background-position: center;
   overflow: hidden;
 `;
 
 const Container = styled.div`
-  width: 588px;
-  height: 64px;
+  width: 50%;
+  height: 60px;
   justify-content: flex-start;
   align-items: flex-start;
   gap: 12px;
@@ -72,9 +72,9 @@ const LabelText = styled.div`
 `;
 
 const UserInfo = () => {
-  const { user, handleLogout } = useContext(AuthContext);
-  /* 임시데이터 */
-  const imageUrl = user.imageUrl || defaultAvatar;
+  const { user, handleLogout } = useContext(UserInfoContext);
+
+  const image_url = user.image_url || defaultAvatar;  /* 임시데이터 */
 
   const navigate = useNavigate();
 
@@ -84,7 +84,7 @@ const UserInfo = () => {
 
   return (
     <StyledUserInfoContainer>
-      <Avatar imageUrl={imageUrl} />
+      <Avatar image_url={image_url} />
       <Container>
         <Title>{user.full_name}</Title>
         <LabelNormal>

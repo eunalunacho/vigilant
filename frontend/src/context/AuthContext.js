@@ -20,13 +20,8 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState({
     full_name: '',
     role: '',
-    imageUrl: '',
+    image_url: '',
   });
-
-  const [userDevice, setUserDevice] = useState({
-    device_name: '',
-    battery: '',
-  }); // 기기 정보 상태 추가
 
   const navigate = useNavigate();
 
@@ -38,7 +33,7 @@ const AuthProvider = ({ children }) => {
         setUser({
           full_name: response.data.full_name,
           role: response.data.role,
-          imageUrl: response.data.imageUrl,
+          image_url: response.data.image_url,
         });
       } catch (error) {
         console.error('Error fetching user info:', error);
@@ -46,31 +41,12 @@ const AuthProvider = ({ children }) => {
         setUser({
           full_name: 'Jane Doe',
           role: 'manager',
-          imageUrl: '',
-        });
-      }
-    };
-
-    // 기기 정보 가져오기
-    const fetchUserDeviceInfo = async () => {
-      try {
-        const response = await axios.get('http://localhost:8000/api/devices/');
-        setUserDevice({
-          device_name: response.data.name,
-          battery: response.data.battery,
-        });
-      } catch (error) {
-        console.error('Error fetching device info:', error);
-        // 임시 데이터 설정
-        setUserDevice({
-          device_name: 'Device A',
-          battery: '100%',
+          image_url: '',
         });
       }
     };
 
     fetchUserInfo();
-    fetchUserDeviceInfo();
   }, []);
 
   const handleChange = (e) => {
@@ -97,7 +73,7 @@ const AuthProvider = ({ children }) => {
         setUser({
           username: response.data.name,
           role: response.data.role,
-          imageUrl: response.data.imageUrl,
+          image_url: response.data.image_url,
         });
         navigate('/ManagerHome');
       } catch (error) {
@@ -114,7 +90,7 @@ const AuthProvider = ({ children }) => {
       setUser({
         username: '',
         role: '',
-        imageUrl: '',
+        image_url: '',
       });
       alert('Logged out successfully');
       navigate('/LogIn');
@@ -129,7 +105,6 @@ const AuthProvider = ({ children }) => {
         formData,
         errors,
         user,
-        userDevice, 
         handleChange,
         handleRoleClick,
         handleSubmit,

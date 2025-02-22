@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProjectContext } from '../context/ProjectContext';
+import { UserInfoContext } from '../context/UserInfoContext';
 
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
@@ -17,6 +18,7 @@ import TwoColumnItem from '../components/common/TwoColumnItem';
 import ThreeColumnItem from '../components/common/ThreeColumnItem';
 
 const ManagerProject = () => {
+  const { user } = useContext(UserInfoContext);
   const { projects, totalProjects, completedProjects, ongoingProjects } = useContext(ProjectContext); 
   const [showAll, setShowAll] = useState(false); 
   const navigate = useNavigate();
@@ -30,20 +32,30 @@ const ManagerProject = () => {
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="Project" path="/ManagerProject"></NavigationButton>
-        <NavigationButton label="Device" path="/UserDevice"></NavigationButton>
-      </TopBar> 
+        {user.role === "manager" ? (
+          <>
+            <NavigationButton label="Project" path="/ManagerProject" />
+            <NavigationButton label="Device" path="/UserDevice" />
+            <NavigationButton label="Work Report" path="/WorkerReport" />
+          </>
+        ) : (
+          <>
+            <NavigationButton label="Device" path="/UserDevice" />
+            <NavigationButton label="Work Report" path="/WorkerReport" />
+          </>
+        )}
+      </TopBar>
       <UserInfo/>
       <SectionContainer flexDirection='column' title="Projects">
         <TwoColumnContainer>
           {displayedProjects.map((project, index) => (
             <TwoColumnItem key={index}>
-              <Section name={project.name} description={project.description} />
+              <Section name={project.project_name} description={project.project_description} />
             </TwoColumnItem>
           ))}
         </TwoColumnContainer>
         <ButtonContainer>
-          <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProjects')}>Create Project</Button>
+          <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProject')}>Create Project</Button>
           {projects.length > 4 && ( 
             <Button primary width='160px' label={showAll ? 'See Less' : 'See All'} onClick={() => setShowAll(!showAll)}> </Button> 
           )}

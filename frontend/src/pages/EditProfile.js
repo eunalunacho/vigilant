@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import { UserInfoContext } from '../context/UserInfoContext';
 import { EditProfileContext } from '../context/EditProfileContext';
 
 import TopBar from '../components/layout/TopBar';
@@ -20,7 +20,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 const days = Array.from({ length: 31 }, (_, i) => i + 1);
 
 const EditProfile = () => {
-  const { user } = useContext(AuthContext);
+  const { user } = useContext(UserInfoContext);
   const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleconfirm_passwordChange, handleSubmit, } = useContext(EditProfileContext);
 
   return (

@@ -1,4 +1,5 @@
 import React, { createContext, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 // 컨텍스트 객체 생성
@@ -30,6 +31,8 @@ const SignUpProvider = ({ children }) => {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { id, value } = e.target;
@@ -86,6 +89,7 @@ const SignUpProvider = ({ children }) => {
           role: formData.role,
         });
         setMessage(response.data.message);
+        navigate('/Login');
       } catch (error) {
         setMessage(error.response.data.error);
       }

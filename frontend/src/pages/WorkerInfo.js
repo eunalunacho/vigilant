@@ -1,30 +1,20 @@
 import React, { useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
-import { EditProfileContext } from '../context/EditProfileContext';
+import { UserInfoContext } from '../context/UserInfoContext';
 
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
-import FormContainer from '../components/layout/FormContainer';
-import DropdownContainer from '../components/layout/DropdownContainer';
-import ChipContainer from '../components/layout/ChipContainer';
-
-import Form from '../components/common/Form';
-import Input from '../components/common/Input';
-import Error from '../components/common/Error';
-import Dropdown from '../components/common/Dropdown';
-import Chip from '../components/common/Chip';
-import NavigationButton from '../components/common/NavigationButton';
-import Button from '../components/common/Button';
+import TwoColumnContainer from '../components/layout/TwoColumnContainer';
 import SectionContainer from '../components/layout/SectionContainer';
+import GraphContainer from '../components/layout/GraphContainer';
 
-const years = Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i); 
-const months = Array.from({ length: 12 }, (_, i) => i + 1); 
-const days = Array.from({ length: 31 }, (_, i) => i + 1);
+import TwoColumnItem from '../components/common/TwoColumnItem';
+import NavigationButton from '../components/common/NavigationButton';
+import Section from '../components/common/Section';
+import LineGraph from '../components/common/LineGraph';
 
 const WorkerInfo = () => {
-  const { user } = useContext(AuthContext);
-  const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleconfirm_passwordChange, handleRoleClick, handleSubmit, } = useContext(EditProfileContext);
+  const { user, stepsData, userData } = useContext(UserInfoContext);
 
   return (
     <BaseContainer>
@@ -46,15 +36,15 @@ const WorkerInfo = () => {
       <SectionContainer flexDirection='column'>
         <TwoColumnContainer>
           <TwoColumnItem>
-              <Section name="Number of Steps" description={device.steps} />
+            <Section name="Number of Steps" description={userData.steps} />
           </TwoColumnItem>
           <TwoColumnItem>
-              <Section name="Heart Rate" description={device.heartRate} />
+            <Section name="Heart Rate" description={userData.heart_rate} />
           </TwoColumnItem>
         </TwoColumnContainer>
-      </SectionContainer>
-      <SectionContainer>
-        
+        <GraphContainer name="Active Trend" description="Show your activity based on steps data from the device">
+          <LineGraph data={stepsData} xdataKey="date" ydataKey="steps" />
+        </GraphContainer>
       </SectionContainer>
     </BaseContainer>
   );
