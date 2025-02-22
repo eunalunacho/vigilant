@@ -33,16 +33,29 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 
     def create(self, validated_data):
+        role = validated_data.pop('role', 'user')  # 기본값 'user'
+        
+        # role에 따라 권한 설정
+        is_staff = False
+        
+        if role == 'manager':
+            is_staff = True
+        
+        
         # CREATE 요청에 대해 create 메서드를 오버라이딩
-        user = UserModel.objects.create_user(
+            user = UserModel.objects.create_user(
             username=validated_data['username'],
             password=validated_data['password'],
             name=validated_data['full_name'],
             phonenumber=validated_data['phone_number'],
             birthdate=validated_data['birth_date'],
             role=validated_data['role'],
+            is_staff=is_staff,
+            is_active=True
         )
+            
         print(user)
+        user.set_password(validated_data['password'])
         return user.save()
     
     
