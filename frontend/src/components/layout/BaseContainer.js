@@ -4,7 +4,7 @@ const StyledContainer = styled.div`
   background: white;
   display: flex;
   width: 100%;
-  padding-top: 80px;
+  padding-top: 60px;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;

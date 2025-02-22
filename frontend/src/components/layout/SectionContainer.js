@@ -4,7 +4,7 @@ const StyledContainer = styled.div`
   width: 100%;
   max-width: 100vw;
   max-height: 100vh;
-  padding: 5% 10%;
+  padding: 2% 10%;
   display: flex;
   flex-direction: ${(props) => props.flexDirection || 'column'};
   align-items: center;

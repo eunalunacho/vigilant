@@ -9,7 +9,7 @@ const Select = styled.select`
   box-sizing: border-box;
   font-size: 14px;
   font-family: 'NanumSquare'; 
-  color: ${({ selected }) => (selected ? 'rgba(0, 0, 0)' : 'rgba(0, 0, 0, 0.50)')};  /* 선택 시 폰트 색상 변경 */
+  color: ${({ selected }) => (selected ? 'rgba(0, 0, 0)' : 'rgba(0, 0, 0, 0.50)')};
   outline: none;
 
   &:focus {
