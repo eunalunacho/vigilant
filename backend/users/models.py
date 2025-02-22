@@ -8,14 +8,18 @@ class UserModel(AbstractUser):
     
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     username = models.CharField(max_length=20, null=False, unique=True, verbose_name='Username') 
-    password = models.CharField(max_length=30, null=False, verbose_name='Password')
+    password = models.CharField(max_length=128, null=False, verbose_name='Password')
     
     full_name = models.CharField(max_length=20, null=False, verbose_name='Name')    
     phone_number = models.CharField(max_length=20, null = False, verbose_name='Phone Number')
     birth_date = models.DateField(null=False, verbose_name='Birth')
     role = models.CharField(max_length=50, null=False, verbose_name='Role')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Created At')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='Updated At')
+    
+    # 사용하지 않는 기본 column 비활성화 
+    first_name = None
+    last_name = None
+    email = None
 
     def __str__(self):
         return self.username
