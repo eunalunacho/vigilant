@@ -15,7 +15,7 @@ import os, environ
 from corsheaders.defaults import default_headers
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent.parent # vigilant 파일일
+BASE_DIR = Path(__file__).resolve().parent.parent.parent # vigilant 파일
 STATIC_URL = '/static/'
 
 
@@ -135,6 +135,11 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication'
     ]
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
