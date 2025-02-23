@@ -98,7 +98,7 @@ const ProjectProvider = ({ children }) => {
       return;
     }
     try {
-      const response = await axios.post('http://localhost:8000/api/projects/', {
+      const response = await axios.post('http://localhost:8000/api/projects/create/', {
         project_name: formData.project_name,
         budget: formData.budget,
         project_description: formData.project_description,
@@ -127,7 +127,7 @@ const ProjectProvider = ({ children }) => {
       return;
     }
     try {
-      const response = await axios.post('http://localhost:8000/api/sections/', {
+      const response = await axios.post('http://localhost:8000/api/sections/create/', {
         section_name: sectionData.section_name,
         section_description: sectionData.section_description,
         polygon_path: polygon_path,

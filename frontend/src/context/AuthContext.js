@@ -29,7 +29,7 @@ const AuthProvider = ({ children }) => {
     // 사용자 정보 가져오기
     const fetchUserInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/user/');
+        const response = await axios.get('http://localhost:8000/api/users/');
         setUser({
           full_name: response.data.full_name,
           role: response.data.role,
@@ -64,7 +64,7 @@ const AuthProvider = ({ children }) => {
     e.preventDefault();
     if (formData.username && formData.password && formData.role) {
       try {
-        const response = await axios.post('http://localhost:8000/api/login/', {
+        const response = await axios.post('http://localhost:8000/api/users/login/', {
           username: formData.username,
           password: formData.password,
           role: formData.role,
@@ -75,7 +75,11 @@ const AuthProvider = ({ children }) => {
           role: response.data.role,
           image_url: response.data.image_url,
         });
-        navigate('/ManagerHome');
+        if (response.data.role === 'manager') {
+          navigate('/ManagerProject');
+        } else if (response.data.role === 'worker') {
+          navigate('/UserDevice');
+        }
       } catch (error) {
         alert('Error: ' + error.response.data.error);
       }
@@ -86,7 +90,7 @@ const AuthProvider = ({ children }) => {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:8000/api/logout/');
+      await axios.post('http://localhost:8000/api/users/logout/');
       setUser({
         username: '',
         role: '',
