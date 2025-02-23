@@ -1,16 +1,14 @@
 import React, { createContext, useState } from 'react';
 import axios from 'axios';
 
-// 컨텍스트 객체 생성
 const EditProfileContext = createContext();
 
-// 프로바이더 컴포넌트
 const EditProfileProvider = ({ children }) => {
   const [formData, setFormData] = useState({
     full_name: '',
     phone_number: '',
-    birth_year: '', 
-    birth_month: '', 
+    birth_year: '',
+    birth_month: '',
     birth_day: '',
     username: '',
     password: '',
@@ -54,14 +52,15 @@ const EditProfileProvider = ({ children }) => {
     setErrors({ ...errors, confirm_password: value !== formData.password });
   };
 
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (
       formData.full_name &&
-      formData.birth_year && 
-      formData.birth_month && 
+      formData.birth_year &&
+      formData.birth_month &&
       formData.birth_day &&
       formData.phone_number &&
       formData.username &&
@@ -69,7 +68,7 @@ const EditProfileProvider = ({ children }) => {
       formData.password === formData.confirm_password
     ) {
       try {
-        const response = await axios.put('http://localhost:8000/users/edit', {
+        const response = await axios.put('http://localhost:8000/api/users/edit/', {
           full_name: formData.full_name,
           birth_date: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
           phone_number: formData.phone_number,
@@ -83,7 +82,6 @@ const EditProfileProvider = ({ children }) => {
     } else {
       setMessage('Please fill out all fields correctly.');
     }
-    console.log('Form submitted');
     setLoading(false);
   };
 
