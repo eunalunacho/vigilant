@@ -19,16 +19,20 @@ from django.urls import path, include
 from django.views.generic import TemplateView
 from django.conf import settings
 from django.conf.urls.static import static
-from django.urls import path, include
+from django.urls import path, re_path, include
 
 urlpatterns = [
     path('LogIn/', TemplateView.as_view(template_name='index.html')), # React의 index.html 제공
-    path('signUp/', TemplateView.as_view(template_name='index.html')), # React의 index.html 제공    
+    path('signUp/', TemplateView.as_view(template_name='index.html')), # React의 index.html 제공 
+    re_path(r'^(?!api).*$', TemplateView.as_view(template_name='index.html')),
+       
     path('admin/', admin.site.urls),
     
     path('api/users/', include('users.urls')),
+    path('api/projects/', include('projects.urls')),
 ]
 
 # 개발 환경에서만 미디어 파일에 직접 접근 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    
