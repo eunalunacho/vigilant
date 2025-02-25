@@ -1,6 +1,6 @@
 from django.db import models
 
-class Project(models.Model):
+class ProjectModel(models.Model):
     class Meta: # 데이터베이스 모델 정보가 담긴 공간 
         db_table = "projects"
         
