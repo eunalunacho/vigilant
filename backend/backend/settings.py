@@ -171,3 +171,9 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:8000",
     "http://localhost",
 ]
+
+# AJAX 요청에 쿠키를 포함
+CORS_ALLOW_CREDENTIALS = True
+
+# 세션 유효 시간 (초 단위) 
+SESSION_COOKIE_AGE = 1800
