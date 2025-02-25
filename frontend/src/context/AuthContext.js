@@ -25,11 +25,17 @@ const AuthProvider = ({ children }) => {
 
   const navigate = useNavigate();
 
+  const navigateTo = (path) => {
+    navigate(path);
+  };
+
   useEffect(() => {
     // 사용자 정보 가져오기
     const fetchUserInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/users/');
+        const response = await axios.get('http://localhost:8000/api/users/',{
+          withCredentials: true,
+        });
         setUser({
           full_name: response.data.full_name,
           role: response.data.role,
@@ -52,7 +58,7 @@ const AuthProvider = ({ children }) => {
   const handleChange = (e) => {
     const { id, value } = e.target;
     setFormData({ ...formData, [id]: value });
-    setErrors({ ...errors, [id]: value === '' });
+    setErrors({ ...errors, [id]: !value });
   };
 
   const handleRoleClick = (selectedRole) => {
@@ -68,17 +74,18 @@ const AuthProvider = ({ children }) => {
           username: formData.username,
           password: formData.password,
           role: formData.role,
+        }, {
+          withCredentials: true,
         });
-        alert(response.data.message);
         setUser({
           username: response.data.name,
           role: response.data.role,
           image_url: response.data.image_url,
         });
         if (response.data.role === 'manager') {
-          navigate('/ManagerProject');
+          navigateTo('/ManagerProject');
         } else if (response.data.role === 'worker') {
-          navigate('/UserDevice');
+          navigateTo('/UserDevice');
         }
       } catch (error) {
         alert('Error: ' + error.response.data.error);
@@ -90,14 +97,12 @@ const AuthProvider = ({ children }) => {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:8000/api/users/logout/');
-      setUser({
-        username: '',
-        role: '',
-        image_url: '',
+      await axios.post('http://localhost:8000/api/users/logout/', null, {
+        withCredentials: true,
       });
+      setUser(null);
       alert('Logged out successfully');
-      navigate('/LogIn');
+      navigateTo('/LogIn');
     } catch (error) {
       alert('Error: ' + error.response.data.error);
     }

@@ -31,6 +31,7 @@ const ImageUploadModal = ({ isOpen, onRequestClose}) => {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
+        withCredentials: true,
       })
       onRequestClose(); // 업로드 성공 후 모달 닫기
     }catch (error) {

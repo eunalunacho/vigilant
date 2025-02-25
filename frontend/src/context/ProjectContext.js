@@ -38,7 +38,9 @@ const ProjectProvider = ({ children }) => {
 
   const fetchData = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/projects/');
+      const response = await axios.get('http://localhost:8000/api/projects/',{
+        withCredentials: true,
+      });
       setProjects(response.data.projects);
       setTotalProjects(response.data.total_projects);
       setCompletedProjects(response.data.completed_projects);
@@ -103,7 +105,7 @@ const ProjectProvider = ({ children }) => {
         budget: formData.budget,
         project_description: formData.project_description,
         polygon_path: polygon_path,
-      });
+      },{ withCredentials: true });
       setMessage(response.data.message);
     } catch (error) {
       setMessage(error.response.data.error);
@@ -131,7 +133,7 @@ const ProjectProvider = ({ children }) => {
         section_name: sectionData.section_name,
         section_description: sectionData.section_description,
         polygon_path: polygon_path,
-      });
+      }, { withCredentials: true });
       setMessage(response.data.message);
     } catch (error) {
       setMessage(error.response.data.error);
