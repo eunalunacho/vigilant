@@ -1,12 +1,12 @@
-import React, { useContext} from 'react';
+import React, { useContext, useState } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { UserInfoContext } from '../../context/UserInfoContext';
 import defaultAvatar from '../../assets/image/default-avatar.jpg';
 
 import ButtonContainer from './ButtonContainer';
-
-import Button from '../common/Button'
+import Button from '../common/Button';
+import ImageUploadModal from './ImageUploadModal';
 
 const StyledUserInfoContainer = styled.div`
   width: 100%;
@@ -29,6 +29,7 @@ const Avatar = styled.div`
   background-size: 100px 100px;
   background-position: center;
   overflow: hidden;
+  cursor: ${({ edit }) => (edit ? 'pointer' : 'default')};
 `;
 
 const Container = styled.div`
@@ -38,7 +39,7 @@ const Container = styled.div`
   align-items: flex-start;
   gap: 12px;
   display: inline-flex;
-  flex-direction: column; 
+  flex-direction: column;
 `;
 
 const Title = styled.div`
@@ -71,11 +72,12 @@ const LabelText = styled.div`
   word-wrap: break-word;
 `;
 
-const UserInfo = () => {
+const UserInfo = ({ edit }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const { user, handleLogout } = useContext(UserInfoContext);
 
-  const image_url = user.image_url || defaultAvatar;  /* 임시데이터 */
-
+  const image_url = user.image_url || defaultAvatar; /* 임시데이터 */
   const navigate = useNavigate();
 
   const navigateTo = (path) => {
@@ -84,19 +86,22 @@ const UserInfo = () => {
 
   return (
     <StyledUserInfoContainer>
-      <Avatar image_url={image_url} />
+      <Avatar image_url={image_url} edit={edit} onClick={()=> setIsModalOpen(true)} />
       <Container>
         <Title>{user.full_name}</Title>
         <LabelNormal>
           <LabelText>{user.role}</LabelText>
         </LabelNormal>
       </Container>
-      <ButtonContainer width='332px'>
-        <Button label="Edit Profile" primary onClick={() => navigateTo('/EditProfile')}></Button>
-        <Button label="Log Out" primary onClick={handleLogout}></Button>
-      </ButtonContainer>
-    </StyledUserInfoContainer >
-    );
+      {!edit && (
+        <ButtonContainer width='332px'>
+          <Button label="Edit Profile" primary onClick={() => navigateTo('/EditProfile')} />
+          <Button label="Log Out" primary onClick={handleLogout} />
+        </ButtonContainer>
+      )}
+      <ImageUploadModal isOpen={isModalOpen} onRequestClose={() => setIsModalOpen(false)}/>
+    </StyledUserInfoContainer>
+  );
 };
 
 export default UserInfo;

@@ -39,7 +39,7 @@ const EditProfile = () => {
           </>
         )}
       </TopBar> 
-      <UserInfo/>
+      <UserInfo edit='true'/>
       <FormContainer flexDirection="row" title="Edit Profile" lowPadding="true">
         <Form onSubmit={handleSubmit}>
 
