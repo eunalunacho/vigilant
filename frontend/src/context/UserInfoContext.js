@@ -32,7 +32,9 @@ const UserInfoProvider = ({ children }) => {
     // 사용자 정보 가져오기
     const fetchUserInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/user/');
+        const response = await axios.get('http://localhost:8000/api/user/',{
+          withCredentials: true,
+        });
         setUser({
           full_name: response.data.full_name,
           role: response.data.role,
@@ -52,7 +54,9 @@ const UserInfoProvider = ({ children }) => {
     // 기기 정보 가져오기
     const fetchUserDeviceInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/devices/');
+        const response = await axios.get('http://localhost:8000/api/devices/', {
+          withCredentials: true,
+        });
         setUserDevice({
           device_name: response.data.name,
           battery: response.data.battery,
@@ -69,7 +73,9 @@ const UserInfoProvider = ({ children }) => {
 
     const fetchUserData = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/device/');
+        const response = await axios.get('http://localhost:8000/api/device/', {
+          withCredentials: true,
+        });
         setData({
           steps: response.data.steps,
           heart_rate: response.data.heart_rate,
@@ -86,7 +92,10 @@ const UserInfoProvider = ({ children }) => {
 
     const fetchStepsData = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/user/steps/');
+        const response = await axios.get('http://localhost:8000/api/user/steps/', {
+          withCredentials: true,
+        });
+        
         const stepsData = response.data.map((item) => ({
           date: item.date,
           steps: item.steps,
