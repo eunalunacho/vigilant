@@ -12,7 +12,7 @@ class RegisterView(APIView):
         serializer = RegisterSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
-            return Response({"message": "회원가입 성공!"}, status=status.HTTP_201_CREATED)
+            return Response({"message": "Success"}, status=status.HTTP_201_CREATED)
         print(serializer.errors)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
@@ -24,7 +24,7 @@ class LoginView(APIView):
             login(request, user)  # Django 세션을 이용한 로그인
             
             user_data = UserSerializer(user, context={'request': request}).data
-            return Response({"message": "로그인 성공!",
+            return Response({"message": "Success",
                              "user": user_data
                              }, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -33,4 +33,4 @@ class LoginView(APIView):
 class LogoutView(APIView):
     def post(self, request):
         logout(request)
-        return Response({"message": "로그아웃 완료!"}, status=status.HTTP_200_OK)
+        return Response({"message": "Success"}, status=status.HTTP_200_OK)
