@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { SignUpContext, SignUpProvider } from '../context/SingUpContext';
+import { SignUpContext, SignUpProvider } from '../context/SignUpContext';
 
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
