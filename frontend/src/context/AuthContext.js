@@ -74,7 +74,7 @@ const AuthProvider = ({ children }) => {
           withCredentials: true,
         });
         setUser({
-          username: response.data.name,
+          username: response.data.username,
           role: response.data.role,
           image_url: response.data.image_url,
         });
