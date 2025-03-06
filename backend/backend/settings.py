@@ -134,9 +134,12 @@ AUTH_PASSWORD_VALIDATORS = [
 AUTH_USER_MODEL = 'users.UserModel'
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES' : [
+    'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework.authentication.SessionAuthentication',
-    ]
+    ),
+    # 'DEFAULT_PERMISSION_CLASSES': (
+    #     'rest_framework.permissions.IsAuthenticated', 
+    # ),
 }
 
 MEDIA_URL = '/media/'
@@ -164,9 +167,6 @@ USE_TZ = False
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Login 성공시 URL 경로
-LOGIN_REDIRECT_URL = "/"
-
 
 CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:8000",
@@ -176,6 +176,9 @@ CORS_ALLOWED_ORIGINS = [
 
 # AJAX 요청에 쿠키를 포함
 CORS_ALLOW_CREDENTIALS = True
+
+CSRF_COOKIE_NAME = "csrftoken"
+CSRF_COOKIE_SECURE = False
 
 # 세션 유효 시간 (초 단위) 
 SESSION_COOKIE_AGE = 1800
