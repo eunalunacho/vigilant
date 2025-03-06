@@ -76,7 +76,7 @@ const AuthProvider = ({ children }) => {
           role: response.data.role,
           image_url: response.data.image_url,
         });
-        print("success");
+        alert('Success: ' + response.message);
         if (response.data.role === 'manager') {
           navigate('/ManagerProject');
         } else if (response.data.role === 'worker') {
