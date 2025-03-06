@@ -25,11 +25,11 @@ const AuthProvider = ({ children }) => {
 
   const navigate = useNavigate();
 
+  // 사용자 정보를 가져오는 useEffect
   useEffect(() => {
-    // 사용자 정보 가져오기
     const fetchUserInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/users/',{
+        const response = await axios.get('http://localhost:8000/api/users/', {
           withCredentials: true,
         });
         setUser({
@@ -39,70 +39,77 @@ const AuthProvider = ({ children }) => {
         });
       } catch (error) {
         console.error('Error fetching user info:', error);
-        if (error.response) {
-          console.error('Response data:', error.response.data);
-          console.error('Status code:', error.response.status);
-        }
       }
     };
 
     fetchUserInfo();
   }, []);
 
+  // 폼 필드 값 변경 핸들러
   const handleChange = (e) => {
     const { id, value } = e.target;
-    setFormData({ ...formData, [id]: value });
-    setErrors({ ...errors, [id]: !value });
+    setFormData((prevData) => ({ ...prevData, [id]: value }));
+    setErrors((prevErrors) => ({ ...prevErrors, [id]: !value }));
   };
 
+  // 역할 선택 핸들러
   const handleRoleClick = (selectedRole) => {
-    setFormData({ ...formData, role: selectedRole });
-    setErrors({ ...errors, role: false });
+    setFormData((prevData) => ({ ...prevData, role: selectedRole }));
+    setErrors((prevErrors) => ({ ...prevErrors, role: false }));
   };
 
+  // 로그인 폼 제출 핸들러
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.username && formData.password && formData.role) {
       try {
-        const response = await axios.post('http://localhost:8000/api/users/login/', {
-          username: formData.username,
-          password: formData.password,
-          role: formData.role,
-        }, {
-          withCredentials: true,
-        });
+        const response = await axios.post(
+          'http://localhost:8000/api/users/login/',
+          {
+            username: formData.username,
+            password: formData.password,
+            role: formData.role,
+          },
+          {
+            withCredentials: true,
+          }
+        );
+
         setUser({
           full_name: response.data.full_name,
           role: response.data.role,
           image_url: response.data.image_url,
         });
-        useEffect(() => {
-          if (user.role === 'manager') {
-            console.log('Navigating to /ManagerProject')
-            navigate('/ManagerProject');
-          } else if (user.role === 'worker') {
-            console.log('Navigating to /UserDevice')
-            navigate('/UserDevice');
-          }
-        }, [user.role]); // user.role이 변경될 때 실행
+
+        // 역할에 따라 이동
+        if (response.data.role === 'manager') {
+          navigate('/ManagerProject');
+        } else if (response.data.role === 'worker') {
+          navigate('/UserDevice');
+        }
       } catch (error) {
-        alert('Error: ' + error.response.data.error);
+        alert('Error: ' + (error.response?.data?.error || 'An error occurred'));
       }
     } else {
       alert('Please fill out all fields.');
     }
   };
 
+  // 로그아웃 핸들러
   const handleLogout = async () => {
     try {
       await axios.post('http://localhost:8000/api/users/logout/', null, {
         withCredentials: true,
       });
-      setUser(null);
+      setUser({
+        full_name: '',
+        role: '',
+        image_url: '',
+      });
       alert('Logged out successfully');
       navigate('/LogIn');
     } catch (error) {
-      alert('Error: ' + error.response.data.error);
+      alert('Error: ' + (error.response?.data?.error || 'An error occurred'));
     }
   };
 
