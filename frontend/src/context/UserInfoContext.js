@@ -43,11 +43,11 @@ const UserInfoProvider = ({ children }) => {
       } catch (error) {
         console.error('Error fetching user info:', error);
         // 임시 데이터 설정
-        setUser({
-          full_name: 'Jane Doe',
-          role: 'manager',
-          image_url: '',
-        });
+        // setUser({
+        //   full_name: 'Jane Doe',
+        //   role: 'manager',
+        //   image_url: '',
+        // });
       }
     };
 

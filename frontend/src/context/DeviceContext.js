@@ -15,14 +15,14 @@ const DeviceProvider = ({ children }) => {
     } catch (error) {
       console.error('Error fetching devices:', error);
       // 임시 데이터 설정
-      setDevices([
-        { device_name: 'Device B', battery: '80%' },
-        { device_name: 'Device C', battery: '65%' },
-        { device_name: 'Device D', battery: '45%' },
-        { device_name: 'Device D', battery: '45%' },
-        { device_name: 'Device D', battery: '45%' },
-        { device_name: 'Device D', battery: '45%' },
-      ]);
+      // setDevices([
+      //   { device_name: 'Device B', battery: '80%' },
+      //   { device_name: 'Device C', battery: '65%' },
+      //   { device_name: 'Device D', battery: '45%' },
+      //   { device_name: 'Device D', battery: '45%' },
+      //   { device_name: 'Device D', battery: '45%' },
+      //   { device_name: 'Device D', battery: '45%' },
+      // ]);
     }
   };
 

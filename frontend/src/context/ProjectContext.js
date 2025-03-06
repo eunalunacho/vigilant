@@ -47,19 +47,6 @@ const ProjectProvider = ({ children }) => {
       setOngoingProjects(response.data.ongoing_projects);
     } catch (error) {
       console.error('Error fetching projects:', error);
-
-      // 임시 데이터 설정
-      setProjects([
-        { project_name: 'Project A', project_description: 'Description A' },
-        { project_name: 'Project B', project_description: 'Description B' },
-        { project_name: 'Project C', project_description: 'Description C' },
-        { project_name: 'Project D', project_description: 'Description D' },
-        { project_name: 'Project E', project_description: 'Description E' },
-        { project_name: 'Project F', project_description: 'Description F' },
-      ]);
-      setTotalProjects(6);
-      setCompletedProjects(2);
-      setOngoingProjects(4);
     }
   };
 
@@ -129,7 +116,7 @@ const ProjectProvider = ({ children }) => {
       return;
     }
     try {
-      const response = await axios.post('http://localhost:8000/api/sections/create/', {
+      const response = await axios.post('http://localhost:8000/api/projects/divide/', {
         section_name: sectionData.section_name,
         section_description: sectionData.section_description,
         polygon_path: polygon_path,

@@ -34,10 +34,6 @@ const SignUpProvider = ({ children }) => {
 
   const navigate = useNavigate();
 
-  const navigateTo = (path) => {
-    navigate(path);
-  };
-
   const handleChange = (e) => {
     const { id, value } = e.target;
     setFormData({ ...formData, [id]: value });
@@ -92,7 +88,7 @@ const SignUpProvider = ({ children }) => {
           password: formData.password,
           role: formData.role,
         }, { withCredentials: true });
-        navigateTo('/Login');
+        navigate('/Login');
       } catch (error) {
         setMessage(error.response.data.error);
       }

@@ -25,10 +25,6 @@ const AuthProvider = ({ children }) => {
 
   const navigate = useNavigate();
 
-  const navigateTo = (path) => {
-    navigate(path);
-  };
-
   useEffect(() => {
     // 사용자 정보 가져오기
     const fetchUserInfo = async () => {
@@ -44,11 +40,11 @@ const AuthProvider = ({ children }) => {
       } catch (error) {
         console.error('Error fetching user info:', error);
         // 임시 데이터 설정
-        setUser({
-          full_name: 'Jane Doe',
-          role: 'manager',
-          image_url: '',
-        });
+        // setUser({
+        //   full_name: 'Jane Doe',
+        //   role: 'manager',
+        //   image_url: '',
+        // });
       }
     };
 
@@ -83,9 +79,9 @@ const AuthProvider = ({ children }) => {
           image_url: response.data.image_url,
         });
         if (response.data.role === 'manager') {
-          navigateTo('/ManagerProject');
+          navigate('/ManagerProject');
         } else if (response.data.role === 'worker') {
-          navigateTo('/UserDevice');
+          navigate('/UserDevice');
         }
       } catch (error) {
         alert('Error: ' + error.response.data.error);
@@ -102,7 +98,7 @@ const AuthProvider = ({ children }) => {
       });
       setUser(null);
       alert('Logged out successfully');
-      navigateTo('/LogIn');
+      navigate('/LogIn');
     } catch (error) {
       alert('Error: ' + error.response.data.error);
     }
