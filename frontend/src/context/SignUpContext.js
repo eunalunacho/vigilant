@@ -88,7 +88,8 @@ const SignUpProvider = ({ children }) => {
           password: formData.password,
           role: formData.role,
         }, { withCredentials: true });
-        navigate('/Login');
+        setMessage(response.data.message);
+        navigate('/LogIn');
       } catch (error) {
         setMessage(error.response.data.error);
       }
