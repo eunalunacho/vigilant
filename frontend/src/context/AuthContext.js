@@ -76,12 +76,15 @@ const AuthProvider = ({ children }) => {
           role: response.data.role,
           image_url: response.data.image_url,
         });
-        alert('Success: ' + response.message);
-        if (response.data.role === 'manager') {
-          navigate('/ManagerProject');
-        } else if (response.data.role === 'worker') {
-          navigate('/UserDevice');
-        }
+        useEffect(() => {
+          if (user.role === 'manager') {
+            console.log('Navigating to /ManagerProject')
+            navigate('/ManagerProject');
+          } else if (user.role === 'worker') {
+            console.log('Navigating to /UserDevice')
+            navigate('/UserDevice');
+          }
+        }, [user.role]); // user.role이 변경될 때 실행
       } catch (error) {
         alert('Error: ' + error.response.data.error);
       }
