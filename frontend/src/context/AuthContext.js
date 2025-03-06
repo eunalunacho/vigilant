@@ -39,12 +39,10 @@ const AuthProvider = ({ children }) => {
         });
       } catch (error) {
         console.error('Error fetching user info:', error);
-        // 임시 데이터 설정
-        // setUser({
-        //   full_name: 'Jane Doe',
-        //   role: 'manager',
-        //   image_url: '',
-        // });
+        if (error.response) {
+          console.error('Response data:', error.response.data);
+          console.error('Status code:', error.response.status);
+        }
       }
     };
 
@@ -78,6 +76,7 @@ const AuthProvider = ({ children }) => {
           role: response.data.role,
           image_url: response.data.image_url,
         });
+        print("success");
         if (response.data.role === 'manager') {
           navigate('/ManagerProject');
         } else if (response.data.role === 'worker') {
