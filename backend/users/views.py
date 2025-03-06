@@ -23,20 +23,20 @@ class LoginView(APIView):
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         if serializer.is_valid():
-            user = serializer.validated_data["user"]
+            user = serializer.validated_data["data"]
             login(request, user)  # Django 세션을 이용한 로그인
             
             user_data = LoginInfoSerializer(user, context={'request': request}).data
             print("login ok")
             return Response({"message": "Success",
-                             "user": user_data
+                             "data": user_data
                              }, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     
     
 class GetLoginInfoView(APIView):
-    permission_classes = [IsAuthenticated]
+    # permission_classes = [IsAuthenticated]
 
     def get(self, request):
         serializer = LoginInfoSerializer(request.user)
