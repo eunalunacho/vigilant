@@ -58,7 +58,7 @@ const UserInfoProvider = ({ children }) => {
           withCredentials: true,
         });
         setUserDevice({
-          device_name: response.data.name,
+          device_name: response.data.device_name,
           battery: response.data.battery,
         });
       } catch (error) {
