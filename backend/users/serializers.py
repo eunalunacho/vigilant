@@ -61,7 +61,7 @@ class LoginSerializer(serializers.Serializer):
         user = authenticate(username=data['username'], password=data['password'])
         if not user:
             raise serializers.ValidationError("아이디 또는 비밀번호가 올바르지 않습니다.")
-        return {"user": user}
+        return {"data": user}
     
     
 
