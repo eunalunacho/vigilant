@@ -46,7 +46,7 @@ const ManagerProject = () => {
         )}
       </TopBar>
       <UserInfo/>
-      <SectionContainer flexDirection='column' title="Projects">
+      <SectionContainer title="Projects">
         <TwoColumnContainer>
           {displayedProjects.map((project, index) => (
             <TwoColumnItem key={index}>
@@ -61,7 +61,7 @@ const ManagerProject = () => {
           )}
         </ButtonContainer>
       </SectionContainer>
-      <SectionContainer flexDirection='column' title="Overview">
+      <SectionContainer title="Overview">
         <ThreeColumnContainer>
           <ThreeColumnItem>
             <Section name="Total Projects" description={totalProjects} />

@@ -32,7 +32,7 @@ const UserInfoProvider = ({ children }) => {
     // 사용자 정보 가져오기
     const fetchUserInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/user/',{
+        const response = await axios.get('http://localhost:8000/api/users/', {
           withCredentials: true,
         });
         setUser({
@@ -41,15 +41,18 @@ const UserInfoProvider = ({ children }) => {
           image_url: response.data.image_url,
         });
       } catch (error) {
-        console.error('Error fetching user info:', error);
-        // 임시 데이터 설정
-        // setUser({
-        //   full_name: 'Jane Doe',
-        //   role: 'manager',
-        //   image_url: '',
-        // });
+        console.error('Error fetching user info:', error.message);
+        if (error.response) {
+          console.error('Response data:', error.response.data);
+          console.error('Status code:', error.response.status);
+        }
+        setUser({
+          full_name: 'Jane Doe',
+          role: 'manager',
+          image_url: '',
+        });
       }
-    };
+    };    
 
     // 기기 정보 가져오기
     const fetchUserDeviceInfo = async () => {

@@ -11,7 +11,7 @@ import ImageUploadModal from './ImageUploadModal';
 const StyledUserInfoContainer = styled.div`
   width: 100%;
   height: 200px;
-  padding: 60px 170px;
+  padding: 2% 15%;
   background: rgba(0, 0, 0, 0.60);
   display: inline-flex;
   justify-content: center;
