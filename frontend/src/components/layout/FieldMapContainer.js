@@ -14,6 +14,7 @@ const defaultCenter = {
 
 const FieldMapContainer = () => {
   const [currentPosition, setCurrentPosition] = useState(defaultCenter);
+  const location = useLocation();
 
   useEffect(() => {
     if (location.pathname === '/FieldMap')
@@ -24,7 +25,7 @@ const FieldMapContainer = () => {
           lng: longitude,
         });
       });
-    }, []);
+    }, [location]);
 
   return (
     <LoadScript googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4">
