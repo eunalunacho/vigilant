@@ -1,10 +1,18 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 const DeviceContext = createContext();
 
 const DeviceProvider = ({ children }) => {
   const [devices, setDevices] = useState([]);
+  const location = useLocation();
+
+  useEffect(() => {
+    if(location.pathname === '/UserDevice'){
+      fetchDevices();
+    }
+  }, [location]);
 
   const fetchDevices = async () => {
     try {
@@ -25,10 +33,6 @@ const DeviceProvider = ({ children }) => {
       ]);
     }
   };
-
-  useEffect(() => {
-    fetchDevices();
-  }, []);
 
   return (
     <DeviceContext.Provider value={{ devices }}>

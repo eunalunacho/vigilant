@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 const UserInfoContext = createContext();
@@ -27,9 +28,17 @@ const UserInfoProvider = ({ children }) => {
   }); 
 
   const [stepsData, setStepsData] = useState([]); 
+  const location = useLocation();
 
   useEffect(() => {
-    // 사용자 정보 가져오기
+    if(location.pathname in ['/UserDevice', '/EditProfile', '/WorkerInfo', '/ManagerProject']){
+      fetchUserInfo();
+      fetchUserDeviceInfo();
+      fetchUserData();
+      fetchStepsData();
+    }
+  }, [location]);
+
     const fetchUserInfo = async () => {
       try {
         const response = await axios.get('http://localhost:8000/api/users/', {
@@ -121,12 +130,6 @@ const UserInfoProvider = ({ children }) => {
         ]);
       }
     };
-
-    fetchUserInfo();
-    fetchUserDeviceInfo();
-    fetchStepsData();
-    fetchUserData();
-  }, []);
 
   const handleChange = (e) => {
     const { id, value } = e.target;

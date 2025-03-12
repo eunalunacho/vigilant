@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 // Context 객체 생성
@@ -36,6 +37,15 @@ const ProjectProvider = ({ children }) => {
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
 
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if(location.pathname === '/ManagerProject'){
+      fetchData();
+    }
+  }, [location]);
+  
   const fetchData = async () => {
     try {
       const response = await axios.get('http://localhost:8000/api/projects/',{
@@ -60,10 +70,6 @@ const ProjectProvider = ({ children }) => {
       setOngoingProjects(4);
     }
   };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
 
   const handleChange = (e) => {
     const { id, value } = e.target;
@@ -140,6 +146,18 @@ const ProjectProvider = ({ children }) => {
     setLoading(false);
   };
 
+  const projectClick = (project) => {
+    if (!project || !project.project_name) {
+      console.error('Invalid project passed to projectClick:', project);
+      return;
+    }
+  
+    const formattedName = project.project_name.replace(/\s+/g, '-').toLowerCase(); // Ensure `replace` is safe
+    navigate(`/FieldMap/${formattedName}`);
+  };
+  
+  
+
   return (
     <ProjectContext.Provider
       value={{
@@ -160,6 +178,7 @@ const ProjectProvider = ({ children }) => {
         handleSubmit,
         handleSubmitSection,
         setPolygonPath,
+        projectClick
       }}
     >
       {children}
