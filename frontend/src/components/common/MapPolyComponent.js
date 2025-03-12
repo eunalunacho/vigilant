@@ -1,4 +1,5 @@
 import React, { useContext, useState, useEffect, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
 import { GoogleMap, LoadScript, Marker, StandaloneSearchBox, Polygon } from '@react-google-maps/api';
 import { ProjectContext } from '../../context/ProjectContext'
 
@@ -18,6 +19,7 @@ const MapPolyComponent = () => {
   const [map, setMap] = useState(null);
   const [path, setPath] = useState([]);
   const { setPolygonPath } = useContext(ProjectContext);
+  const location = useLocation();
 
   const onLoad = (ref) => setSearchBox(ref);
   const onPlacesChanged = () => {
@@ -42,14 +44,16 @@ const MapPolyComponent = () => {
   }, [setPolygonPath]);
 
   useEffect(() => {
-    navigator.geolocation.getCurrentPosition((position) => {
-      const { latitude, longitude } = position.coords;
-      setCurrentPosition({
-        lat: latitude,
-        lng: longitude,
+    if (location.pathname in ['/CreateProject', '/CreateSection']) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude } = position.coords;
+        setCurrentPosition({
+          lat: latitude,
+          lng: longitude,
+        });
       });
-    });
-  }, []);
+    }
+  }, [location]);
 
   return (
     <LoadScript googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4" libraries={['places']}>

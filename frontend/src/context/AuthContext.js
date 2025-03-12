@@ -1,5 +1,5 @@
-import React, { createContext, useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { createContext, useState, useEffect} from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 const AuthContext = createContext();
@@ -25,6 +25,7 @@ const AuthProvider = ({ children }) => {
 
   const [csrfToken, setCsrfToken] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
 
   const fetchCsrfToken = async () => {
     try {
@@ -39,24 +40,26 @@ const AuthProvider = ({ children }) => {
 
   // 사용자 정보를 가져오는 useEffect
   useEffect(() => {
-    const fetchUserInfo = async () => {
-      try {
-        const response = await axios.get('http://localhost:8000/api/users/', {
-          withCredentials: true,
-        });
-        setUser({
-          full_name: response.data.full_name,
-          role: response.data.role,
-          image_url: response.data.image_url,
-        });
-      } catch (error) {
-        console.error('Error fetching user info:', error);
-      }
-    };
+    if (location.pathname === '/LogIn') { 
+      fetchCsrfToken();
+      fetchUserInfo();
+    }
+  }, [location]);
 
-    fetchCsrfToken();
-    fetchUserInfo();
-  }, []);
+  const fetchUserInfo = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/users/', {
+        withCredentials: true,
+      });
+      setUser({
+        full_name: response.data.full_name,
+        role: response.data.role,
+        image_url: response.data.image_url,
+      });
+    } catch (error) {
+      console.error('Error fetching user info:', error);
+    }
+  };
 
   // 폼 필드 값 변경 핸들러
   const handleChange = (e) => {
