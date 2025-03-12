@@ -31,10 +31,17 @@ const UserInfoProvider = ({ children }) => {
   const location = useLocation();
 
   useEffect(() => {
-    if(location.pathname in ['/UserDevice', '/EditProfile', '/WorkerInfo', '/ManagerProject']){
+    if(location.pathname in ['/UserDevice', '/EditProfile', '/ManagerProject']){
       fetchUserInfo();
       fetchUserDeviceInfo();
-      fetchUserData();
+    }
+  }, [location]);
+
+  useEffect(() => {
+    if(location.pathname === '/WorkerInfo'){
+      fetchUserInfo();
+      fetchUserDeviceInfo();
+      fetchUserHealthData();
       fetchStepsData();
     }
   }, [location]);
@@ -83,7 +90,7 @@ const UserInfoProvider = ({ children }) => {
       }
     };
 
-    const fetchUserData = async () => {
+    const fetchUserHealthData = async () => {
       try {
         const response = await axios.get('http://localhost:8000/api/device/', {
           withCredentials: true,

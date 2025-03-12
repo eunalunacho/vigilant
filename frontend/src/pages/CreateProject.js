@@ -7,6 +7,7 @@ import BaseContainer from '../components/layout/BaseContainer';
 import FormContainer from '../components/layout/FormContainer';
 import ChipContainer from '../components/layout/ChipContainer';
 import ButtonContainer from '../components/layout/ButtonContainer';
+import DropdownContainer from '../components/layout/DropdownContainer';
 
 import Button from '../components/common/Button'
 import Chip from '../components/common/Chip'
@@ -15,6 +16,11 @@ import Input from '../components/common/Input'
 import Form from '../components/common/Form'
 import NavigationButton from '../components/common/NavigationButton';
 import MapPolyComponent from '../components/common/MapPolyComponent';
+import Dropdown from '../components/common/Dropdown';
+
+const years = Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i); 
+const months = Array.from({ length: 12 }, (_, i) => i + 1); 
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
 
 const Title = styled.h1`
   width: 100%;
@@ -27,7 +33,7 @@ const Title = styled.h1`
 
 const CreateProject = () => {
 
-  const { formData, errors, handleChange, handleBudgetClick, handleSubmit } = useContext(ProjectContext);
+  const { formData, errors, handleChange, handleBudgetClick, handleSubmit, handleDateChange } = useContext(ProjectContext);
 
   return (
     <BaseContainer>
@@ -43,6 +49,18 @@ const CreateProject = () => {
 
           <Input label="Proejct Description" id="project_description" type="text" value={formData.project_description} onChange={handleChange} required placeholder="Enter project description"></Input>
           <Error visible={errors.project_description}>Proejct Description is required.</Error>
+
+          <DropdownContainer label="Project Start Date">
+            <Dropdown label="year" id="start_year" options={years} value={formData.start_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="start_month" options={months} value={formData.start_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="start_day" options={days} value={formData.start_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+          </DropdownContainer>
+
+          <DropdownContainer label="Project End Date">
+            <Dropdown label="year" id="end_year" options={years} value={formData.end_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="end_month" options={months} value={formData.end_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="end_day" options={days} value={formData.end_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+          </DropdownContainer>
 
           <ChipContainer label="Budget Range">
             <Chip label="Less than $10,000" selected={formData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>

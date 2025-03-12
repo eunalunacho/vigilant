@@ -11,6 +11,12 @@ const ProjectProvider = ({ children }) => {
     project_name: '',
     budget: '',
     project_description: '',
+    start_year: '',
+    start_month: '',
+    start_day: '',
+    end_year: '',
+    end_month: '',
+    end_day: '',
   });
 
   const [sectionData, setSectionData] = useState({
@@ -88,6 +94,12 @@ const ProjectProvider = ({ children }) => {
     setErrors({ ...errors, budget: false });
   };
 
+  const handleDateChange = (e) => { 
+    const { id, value } = e.target; 
+    setFormData({ ...formData, [id]: value }); 
+    setErrors({ ...errors }); 
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -108,6 +120,8 @@ const ProjectProvider = ({ children }) => {
         project_name: formData.project_name,
         budget: formData.budget,
         project_description: formData.project_description,
+        start_date: `${formData.start_year}-${formData.start_month}-${formData.start_day}`,
+        end_date: `${formData.end_year}-${formData.end_month}-${formData.end_day}`,
         polygon_path: polygon_path,
       },{ withCredentials: true });
       setMessage(response.data.message);
@@ -175,6 +189,7 @@ const ProjectProvider = ({ children }) => {
         handleChange,
         handleSectionChange,
         handleBudgetClick,
+        handleDateChange,
         handleSubmit,
         handleSubmitSection,
         setPolygonPath,
