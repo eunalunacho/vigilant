@@ -23,7 +23,19 @@ const AuthProvider = ({ children }) => {
     image_url: '',
   });
 
+  const [csrfToken, setCsrfToken] = useState('');
   const navigate = useNavigate();
+
+  const fetchCsrfToken = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/csrf/', {
+        withCredentials: true,
+      });
+      setCsrfToken(response.data.csrfToken);
+    } catch (error) {
+      console.error('Error fetching CSRF token:', error);
+    }
+  };
 
   // 사용자 정보를 가져오는 useEffect
   useEffect(() => {
@@ -42,6 +54,7 @@ const AuthProvider = ({ children }) => {
       }
     };
 
+    fetchCsrfToken();
     fetchUserInfo();
   }, []);
 
@@ -72,6 +85,9 @@ const AuthProvider = ({ children }) => {
           },
           {
             withCredentials: true,
+            headers: {
+              'X-CSRFToken': csrfToken, // CSRF 토큰 헤더에 추가
+            },
           }
         );
 

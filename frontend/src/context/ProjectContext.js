@@ -47,6 +47,17 @@ const ProjectProvider = ({ children }) => {
       setOngoingProjects(response.data.ongoing_projects);
     } catch (error) {
       console.error('Error fetching projects:', error);
+      setProjects([
+        { project_name: 'Project A', project_description: 'Description A' },
+        { project_name: 'Project B', project_description: 'Description B' },
+        { project_name: 'Project C', project_description: 'Description C' },
+        { project_name: 'Project D', project_description: 'Description D' },
+        { project_name: 'Project E', project_description: 'Description E' },
+        { project_name: 'Project F', project_description: 'Description F' },
+      ]);
+      setTotalProjects(6);
+      setCompletedProjects(2);
+      setOngoingProjects(4);
     }
   };
 

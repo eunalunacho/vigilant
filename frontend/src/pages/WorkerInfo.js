@@ -23,12 +23,12 @@ const WorkerInfo = () => {
           <>
             <NavigationButton label="Project" path="/ManagerProject" />
             <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Report" path="/WorkerReport" />
+            <NavigationButton label="Work Info" path="/WorkerInfo" />
           </>
         ) : (
           <>
             <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Report" path="/WorkerReport" />
+            <NavigationButton label="Work Info" path="/WorkerInfo" />
           </>
         )}
       </TopBar> 
