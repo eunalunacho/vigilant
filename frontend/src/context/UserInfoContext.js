@@ -22,12 +22,16 @@ const UserInfoProvider = ({ children }) => {
     battery: '',
   }); 
 
-  const [userData, setData] = useState({
+  const [stepsData, setStepsData] = useState({
     steps: '',
+  }); 
+
+  const [heartRateData, setHeartRateData] = useState({
     heart_rate: '',
   }); 
 
-  const [stepsData, setStepsData] = useState([]); 
+  const [stepsSequenceData, setStepsSequenceData] = useState([]);
+
   const location = useLocation();
 
   useEffect(() => {
@@ -41,8 +45,9 @@ const UserInfoProvider = ({ children }) => {
     if(location.pathname === '/WorkerInfo'){
       fetchUserInfo();
       fetchUserDeviceInfo();
-      fetchUserHealthData();
+      fetchHearthRateData();
       fetchStepsData();
+      fetchStepsSequenceData();
     }
   }, [location.pathname]);
 
@@ -86,36 +91,49 @@ const UserInfoProvider = ({ children }) => {
       } 
     };
 
-    const fetchUserHealthData = async () => {
+    const fetchStepsData = async () => {
       try {
-        const response = await axiosInstance.get('/api/device/');
-        setData({
+        const response = await axiosInstance.get('/api/fieldstaff/steps/');
+        setStepsData({
           steps: response.data.steps,
+        });
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+        // 임시 데이터 설정
+        setStepsData({
+          steps: '1234',
+        });
+      } 
+    };
+
+    const fetchHearthRateData = async () => {
+      try {
+        const response = await axiosInstance.get('/api/fieldstaff/heartRate/');
+        setHeartRateData({
           heart_rate: response.data.heart_rate,
         });
       } catch (error) {
         console.error('Error fetching user data:', error);
         // 임시 데이터 설정
-        setData({
-          steps: '1234',
+        setHeartRateData({
           heart_rate: '80',
         });
       } 
     };
 
-    const fetchStepsData = async () => {
+    const fetchStepsSequenceData = async () => {
       try {
-        const response = await axiosInstance.get('/api/user/steps/');
+        const response = await axiosInstance.get('/api/fieldstaff/stepsSequence/');
         
-        const stepsData = response.data.map((item) => ({
+        const stepsSequenceData = response.data.map((item) => ({
           date: item.date,
           steps: item.steps,
         })).slice(-10);  // 최근 10일간의 데이터만 사용
-        setStepsData(stepsData);
+        setStepsSequenceData(stepsSequenceData);
       } catch (error) {
         console.error('Error fetching steps data:', error);
         // 임시 데이터 설정
-        setStepsData([
+        setStepsSequenceData([
           { "date": "2023-09-01", "steps": 4567 },
           { "date": "2023-09-02", "steps": 1234 },
           { "date": "2023-09-03", "steps": 7890 },
@@ -144,10 +162,11 @@ const UserInfoProvider = ({ children }) => {
     <UserInfoContext.Provider
       value={{
         errors,
-        user,
         userDevice,
-        userData,
+        user,
         stepsData,
+        heartRateData,
+        stepsSequenceData,
         handleChange,
         handleSubmit,
       }}
