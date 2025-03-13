@@ -27,7 +27,7 @@ class GetProjectView(APIView):
             "total_projects": total_projects,
             "completed_projects": completed_projects,
             "ongoing_projects": ongoing_projects
-        }
+        } # 로드드 안되면 여기 확인 
 
         return Response(response_data, status=status.HTTP_200_OK)
 

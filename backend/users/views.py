@@ -1,13 +1,19 @@
 from rest_framework import status
 from rest_framework.views import APIView
+from django.views import View
 from rest_framework.response import Response
 from .serializers import LoginSerializer, RegisterSerializer, LoginInfoSerializer, UpdateProfileSerializer
 from django.contrib.auth import login
 from django.contrib.auth import logout
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from django.views.decorators.csrf import ensure_csrf_cookie
+from django.utils.decorators import method_decorator
+
 
 
 class RegisterView(APIView):
+    permission_classes = [AllowAny]
+    
     def post(self, request):
         print(request.data)
         serializer = RegisterSerializer(data=request.data)
@@ -20,6 +26,8 @@ class RegisterView(APIView):
     
     
 class LoginView(APIView):
+    permission_classes = [AllowAny]
+    
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         if serializer.is_valid():
@@ -29,39 +37,33 @@ class LoginView(APIView):
             user_data = LoginInfoSerializer(user, context={'request': request}).data
             print("login ok")
             return Response({"message": "Success",
-                             "data": user_data
+                             "full_name": user_data.get("full_name"),
+                             "role": user_data.get("role"),
+                             "image_url": user_data.get("image_url")
                              }, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     
     
 class GetLoginInfoView(APIView):
-    # permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        serializer = LoginInfoSerializer(request.user)
-        return Response(serializer.data)
-
-
-
-# class GetProfileDetailView(APIView):
-#     permission_classes = [IsAuthenticated]
-
-#     def get(self, request):
-#         serializer = ProfileDetailSerializer(request.user)
-#         return Response(serializer.data)
+        user_data = LoginInfoSerializer(request.user)
+        return Response(user_data.data) # 로드 안되면 여기 코드 확인 
 
 
 
 class EditProfileView(APIView):
     permission_classes = [IsAuthenticated]
-
+    
+    # 프로필 수정할 때 기존 정보 불러오기
 #   def get(self, request):
 #       serializer = ProfileDetailSerializer(request.user)
 #       return Response(serializer.data)
 
+    # 프로필 수정 
     def put(self, request):
-        print(request.user.is_authenticated)
         user = request.user
         serializer = UpdateProfileSerializer(user, data=request.data, partial=True)
 
@@ -70,7 +72,7 @@ class EditProfileView(APIView):
             for field, value in serializer.validated_data.items():
                 if field == "password":
                     if not user.check_password(value):  # 기존 비밀번호와 다른 경우에만 업데이트
-                        user.set_password(value)  # 안전하게 비밀번호 저장
+                        user.set_password(value)  
                         updated_fields.append("password")
                 else:
                     if getattr(user, field) != value:  # 기존 값과 비교
@@ -84,10 +86,17 @@ class EditProfileView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-
+# 로그아웃 (세션 만료 처리, csrf 토큰 만료 처리)
 class LogoutView(APIView):
+    permission_classes = [IsAuthenticated]
+    
     def post(self, request):
         logout(request)
         return Response({"message": "Success"}, status=status.HTTP_200_OK)
 
 
+
+@method_decorator(ensure_csrf_cookie, name="dispatch")
+class GetCSRFTokenView(View):
+    def get(self, request):
+        return Response({"message": "CSRF 토큰 설정됨"}, status=status.HTTP_200_OK)
