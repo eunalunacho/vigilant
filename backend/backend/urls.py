@@ -20,14 +20,15 @@ from django.views.generic import TemplateView
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, re_path, include
+from users.views import GetCSRFTokenView
 
 urlpatterns = [
     path('LogIn/', TemplateView.as_view(template_name='index.html')), # React의 index.html 제공
-    path('signUp/', TemplateView.as_view(template_name='index.html')), # React의 index.html 제공 
     re_path(r'^(?!api).*$', TemplateView.as_view(template_name='index.html')),
        
     path('admin/', admin.site.urls),
     
+    path('api/csrf/', GetCSRFTokenView.as_view(), name='get_csrf'),
     path('api/users/', include('users.urls')),
     path('api/projects/', include('projects.urls')),
 ]
