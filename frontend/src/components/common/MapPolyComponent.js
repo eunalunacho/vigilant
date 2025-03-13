@@ -53,7 +53,7 @@ const MapPolyComponent = () => {
         });
       });
     }
-  }, [location]);
+  }, [location.pathname]);
 
   return (
     <LoadScript googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4" libraries={['places']}>
