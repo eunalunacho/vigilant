@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { axiosInstance } from '../utils/api';
 
 const DeviceContext = createContext();
 
@@ -12,13 +12,11 @@ const DeviceProvider = ({ children }) => {
     if(location.pathname === '/UserDevice'){
       fetchDevices();
     }
-  }, [location]);
+  }, [location.pathname]);
 
   const fetchDevices = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/devices/',{
-        withCredentials: true,
-      });
+      const response = await axiosInstance.get('/api/devices/');
       setDevices(response.data.devices);
     } catch (error) {
       console.error('Error fetching devices:', error);

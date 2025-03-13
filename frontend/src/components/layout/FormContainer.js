@@ -5,9 +5,9 @@ const StyledFormContainer = styled.div`
   height: 100%;
   max-width: 100vw;
   max-height: 100vh;
-  padding: ${(props) => (props.lowPadding ? '3% 10%' : '10% 10%' )}; // notPadding이 true이면 0, 그렇지 않으면 patting 10% 10%
+  padding: ${(props) => (props.$lowPadding ? '3% 10%' : '10% 10%' )}; // notPadding이 true이면 0, 그렇지 않으면 patting 10% 10%
   display: flex;
-  flex-direction: ${(props) => props.flexDirection || 'column'};
+  flex-direction: ${(props) => props.$flexDirection || 'column'};
   align-items: center;
   justify-content: center;
   gap: 60px 60px;
@@ -25,7 +25,7 @@ const Title = styled.h1`
 
 const FormContainer = ({ flexDirection, title, lowPadding, children }) => { 
     return (
-      <StyledFormContainer flexDirection={flexDirection} lowPadding={lowPadding}>
+      <StyledFormContainer $flexDirection={flexDirection} $lowPadding={lowPadding}>
           {title && <Title>{title}</Title>}
           {children}
       </StyledFormContainer>

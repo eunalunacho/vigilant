@@ -25,7 +25,7 @@ const Avatar = styled.div`
   height: 100px;
   background: rgba(216.75, 216.75, 216.75, 0.50);
   border-radius: 50%;
-  background-image: ${({ image_url }) => `url(${image_url})`};
+  background-image: ${({ $image_url }) => `url(${$image_url})`};
   background-size: 100px 100px;
   background-position: center;
   overflow: hidden;
@@ -86,7 +86,7 @@ const UserInfo = ({ edit }) => {
 
   return (
     <StyledUserInfoContainer>
-      <Avatar image_url={image_url} edit={edit} onClick={()=> setIsModalOpen(true)} />
+      <Avatar $image_url={image_url} edit={edit} onClick={()=> setIsModalOpen(true)} />
       <Container>
         <Title>{user.full_name}</Title>
         <LabelNormal>

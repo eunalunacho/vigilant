@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect} from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { axiosInstance, fetchCsrfToken } from '../utils/api';
 
 const AuthContext = createContext();
 
@@ -23,34 +23,20 @@ const AuthProvider = ({ children }) => {
     image_url: '',
   });
 
-  const [csrfToken, setCsrfToken] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
-
-  const fetchCsrfToken = async () => {
-    try {
-      const response = await axios.get('http://localhost:8000/api/csrf/', {
-        withCredentials: true,
-      });
-      setCsrfToken(response.data.csrfToken);
-    } catch (error) {
-      console.error('Error fetching CSRF token:', error);
-    }
-  };
 
   // 사용자 정보를 가져오는 useEffect
   useEffect(() => {
     if (location.pathname === '/LogIn') { 
-      fetchCsrfToken();
       fetchUserInfo();
+      fetchCsrfToken();
     }
-  }, [location]);
+  }, [location.pathname]);
 
   const fetchUserInfo = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/users/', {
-        withCredentials: true,
-      });
+      const response = await axiosInstance.get('/api/users/');
       setUser({
         full_name: response.data.full_name,
         role: response.data.role,
@@ -79,19 +65,13 @@ const AuthProvider = ({ children }) => {
     e.preventDefault();
     if (formData.username && formData.password && formData.role) {
       try {
-        const response = await axios.post(
-          'http://localhost:8000/api/users/login/',
+        const response = await axiosInstance.post(
+          '/api/users/login/',
           {
             username: formData.username,
             password: formData.password,
             role: formData.role,
           },
-          {
-            withCredentials: true,
-            headers: {
-              'X-CSRFToken': csrfToken, // CSRF 토큰 헤더에 추가
-            },
-          }
         );
 
         setUser({
@@ -117,9 +97,7 @@ const AuthProvider = ({ children }) => {
   // 로그아웃 핸들러
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:8000/api/users/logout/', null, {
-        withCredentials: true,
-      });
+      await axiosInstance.post('/api/users/logout/', null);
       setUser({
         full_name: '',
         role: '',

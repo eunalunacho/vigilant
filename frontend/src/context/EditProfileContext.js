@@ -1,5 +1,5 @@
 import React, { createContext, useState } from 'react';
-import axios from 'axios';
+import { axiosInstance } from '../utils/api';
 
 const EditProfileContext = createContext();
 
@@ -24,7 +24,6 @@ const EditProfileProvider = ({ children }) => {
     birth_date: false,
   });
 
-  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
 
   const handleChange = (e) => {
@@ -55,7 +54,6 @@ const EditProfileProvider = ({ children }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (
       formData.full_name &&
@@ -68,7 +66,7 @@ const EditProfileProvider = ({ children }) => {
       formData.password === formData.confirm_password
     ) {
       try {
-        const response = await axios.put('http://localhost:8000/api/users/edit/', {
+        const response = await axiosInstance.put('/api/users/edit/', {
           full_name: formData.full_name,
           birth_date: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
           phone_number: formData.phone_number,
@@ -82,7 +80,6 @@ const EditProfileProvider = ({ children }) => {
     } else {
       setMessage('Please fill out all fields correctly.');
     }
-    setLoading(false);
   };
 
   return (
@@ -90,7 +87,6 @@ const EditProfileProvider = ({ children }) => {
       value={{
         formData,
         errors,
-        loading,
         message,
         handleChange,
         handleDateChange,

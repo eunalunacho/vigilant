@@ -19,7 +19,7 @@ import ThreeColumnItem from '../components/common/ThreeColumnItem';
 
 const ManagerProject = () => {
   const { user } = useContext(UserInfoContext);
-  const { projects, totalProjects, completedProjects, ongoingProjects } = useContext(ProjectContext); 
+  const { projects, totalProjects, completedProjects, ongoingProjects, handleProjectClick } = useContext(ProjectContext); 
   const [showAll, setShowAll] = useState(false); 
   const navigate = useNavigate();
   
@@ -50,7 +50,7 @@ const ManagerProject = () => {
         <TwoColumnContainer>
           {displayedProjects.map((project, index) => (
             <TwoColumnItem key={index}>
-              <Section name={project.project_name} description={project.project_description} />
+              <Section name={project.project_name} description={project.project_description} onClick={() => handleProjectClick(project)}/>
             </TwoColumnItem>
           ))}
         </TwoColumnContainer>

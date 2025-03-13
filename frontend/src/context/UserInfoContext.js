@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { axiosInstance } from '../utils/api';
 
 const UserInfoContext = createContext();
 
@@ -35,7 +35,7 @@ const UserInfoProvider = ({ children }) => {
       fetchUserInfo();
       fetchUserDeviceInfo();
     }
-  }, [location]);
+  }, [location.pathname]);
 
   useEffect(() => {
     if(location.pathname === '/WorkerInfo'){
@@ -44,13 +44,11 @@ const UserInfoProvider = ({ children }) => {
       fetchUserHealthData();
       fetchStepsData();
     }
-  }, [location]);
+  }, [location.pathname]);
 
     const fetchUserInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/users/', {
-          withCredentials: true,
-        });
+        const response = await axiosInstance.get('/api/users/');
         setUser({
           full_name: response.data.full_name,
           role: response.data.role,
@@ -73,9 +71,7 @@ const UserInfoProvider = ({ children }) => {
     // 기기 정보 가져오기
     const fetchUserDeviceInfo = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/devices/', {
-          withCredentials: true,
-        });
+        const response = await axiosInstance.get('/api/devices/');
         setUserDevice({
           device_name: response.data.device_name,
           battery: response.data.battery,
@@ -87,14 +83,12 @@ const UserInfoProvider = ({ children }) => {
           device_name: 'Device A',
           battery: '100%',
         });
-      }
+      } 
     };
 
     const fetchUserHealthData = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/device/', {
-          withCredentials: true,
-        });
+        const response = await axiosInstance.get('/api/device/');
         setData({
           steps: response.data.steps,
           heart_rate: response.data.heart_rate,
@@ -106,14 +100,12 @@ const UserInfoProvider = ({ children }) => {
           steps: '1234',
           heart_rate: '80',
         });
-      }
+      } 
     };
 
     const fetchStepsData = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/user/steps/', {
-          withCredentials: true,
-        });
+        const response = await axiosInstance.get('/api/user/steps/');
         
         const stepsData = response.data.map((item) => ({
           date: item.date,
@@ -135,7 +127,7 @@ const UserInfoProvider = ({ children }) => {
           { "date": "2023-09-09", "steps": 8901 },
           { "date": "2023-09-10", "steps": 4567 }
         ]);
-      }
+      } 
     };
 
   const handleChange = (e) => {

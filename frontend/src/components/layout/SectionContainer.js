@@ -4,12 +4,12 @@ const StyledContainer = styled.div`
   width: 100%;
   max-width: 100vw;
   max-height: 100vh;
-  padding: ${(props) => props.padding || '2% 15%'};
+  padding: ${(props) => props.$padding || '2% 15%'};
   display: flex;
-  flex-direction: ${(props) => props.flexDirection || 'column'};
+  flex-direction: ${(props) => props.$flexDirection || 'column'};
   align-items: center;
   justify-content: center;
-  gap: ${(props) => props.gap || '24px 24px'};
+  gap: ${(props) => props.$gap || '24px 24px'};
   box-sizing: border-box;
 `;
 
@@ -24,7 +24,7 @@ const Title = styled.h1`
 
 const SectionContainer = ({ flexDirection, title, children, padding, gap}) => { 
   return (
-    <StyledContainer flexDirection={flexDirection} padding={padding} gap={gap}>
+    <StyledContainer $flexDirection={flexDirection} $padding={padding} $gap={gap}>
       {title && <Title>{title}</Title>}
       {children}
     </StyledContainer>

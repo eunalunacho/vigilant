@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { axiosInstance } from '../../utils/api';
 import ReactModal from 'react-modal';
 
 import Button from '../common/Button';
@@ -33,10 +33,7 @@ const ImageUploadModal = ({ isOpen, onRequestClose }) => {
     formData.append('image', selectedImage);
 
     try {
-      await axios.post('http://localhost:8000/api/users/image/', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-        withCredentials: true,
-      });
+      await axiosInstance.post('/api/users/image/', formData);
       onRequestClose(); // Close the modal after successful upload
     } catch (error) {
       alert('Image Upload Failed: ' + (error.response?.data?.error || 'An error occurred'));
