@@ -1,12 +1,21 @@
 import React, { createContext, useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { useNavigate, useLocation, } from 'react-router-dom';
+import { axiosInstance } from '../utils/api';
 
 // Context 객체 생성
 const ProjectContext = createContext();
 
 // 프로바이더 컴포넌트
 const ProjectProvider = ({ children }) => {
+
+  const location = useLocation();
+  useEffect(() => {
+    if(location.pathname === '/ManagerProject'){
+      fetchData();
+    }
+  }, [location.pathname]);
+
+
   const [formData, setFormData] = useState({
     project_name: '',
     budget: '',
@@ -36,7 +45,6 @@ const ProjectProvider = ({ children }) => {
     project_description: false,
   });
 
-  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
   const [totalProjects, setTotalProjects] = useState(0);
@@ -44,25 +52,17 @@ const ProjectProvider = ({ children }) => {
   const [ongoingProjects, setOngoingProjects] = useState(0);
 
   const navigate = useNavigate();
-  const location = useLocation();
-
-  useEffect(() => {
-    if(location.pathname === '/ManagerProject'){
-      fetchData();
-    }
-  }, [location]);
   
   const fetchData = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/projects/',{
-        withCredentials: true,
-      });
+      const response = await axiosInstance.get('/api/projects/');
       setProjects(response.data.projects);
       setTotalProjects(response.data.total_projects);
       setCompletedProjects(response.data.completed_projects);
       setOngoingProjects(response.data.ongoing_projects);
     } catch (error) {
       console.error('Error fetching projects:', error);
+      // 임시 데이터 설정
       setProjects([
         { project_name: 'Project A', project_description: 'Description A' },
         { project_name: 'Project B', project_description: 'Description B' },
@@ -74,7 +74,7 @@ const ProjectProvider = ({ children }) => {
       setTotalProjects(6);
       setCompletedProjects(2);
       setOngoingProjects(4);
-    }
+    } 
   };
 
   const handleChange = (e) => {
@@ -102,7 +102,6 @@ const ProjectProvider = ({ children }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     const hasErrors = Object.keys(formData).some((key) => !formData[key]);
 
     if (hasErrors) {
@@ -112,29 +111,26 @@ const ProjectProvider = ({ children }) => {
         project_description: !formData.project_description,
       });
       setMessage('Please fill out all fields correctly.');
-      setLoading(false);
       return;
     }
     try {
-      const response = await axios.post('http://localhost:8000/api/projects/create/', {
+      const response = await axiosInstance.post('/api/projects/create/', {
         project_name: formData.project_name,
         budget: formData.budget,
         project_description: formData.project_description,
         start_date: `${formData.start_year}-${formData.start_month}-${formData.start_day}`,
         end_date: `${formData.end_year}-${formData.end_month}-${formData.end_day}`,
         polygon_path: polygon_path,
-      },{ withCredentials: true });
+      });
       setMessage(response.data.message);
     } catch (error) {
       setMessage(error.response.data.error);
     }
     console.log('Form submitted');
-    setLoading(false);
   };
 
   const handleSubmitSection = async (e) => {
     e.preventDefault();
-    setLoading(true);
     const hasErrors = Object.keys(sectionData).some((key) => !sectionData[key]);
 
     if (hasErrors) {
@@ -143,34 +139,26 @@ const ProjectProvider = ({ children }) => {
         section_description: !sectionData.section_description,
       });
       setMessage('Please fill out all fields correctly.');
-      setLoading(false);
       return;
     }
     try {
-      const response = await axios.post('http://localhost:8000/api/projects/divide/', {
+      const response = await axiosInstance.post('/api/projects/divide/', {
         section_name: sectionData.section_name,
         section_description: sectionData.section_description,
         polygon_path: polygon_path,
-      }, { withCredentials: true });
+      });
       setMessage(response.data.message);
     } catch (error) {
       setMessage(error.response.data.error);
     }
     console.log('Form submitted');
-    setLoading(false);
   };
 
-  const projectClick = (project) => {
-    if (!project || !project.project_name) {
-      console.error('Invalid project passed to projectClick:', project);
-      return;
-    }
-  
-    const formattedName = project.project_name.replace(/\s+/g, '-').toLowerCase(); // Ensure `replace` is safe
-    navigate(`/FieldMap/${formattedName}`);
+  const handleProjectClick = (project) => {
+    const encodedProjectName = encodeURIComponent(project.project_name);
+
+    navigate(`/FieldMap/${encodedProjectName}`);
   };
-  
-  
 
   return (
     <ProjectContext.Provider
@@ -180,7 +168,6 @@ const ProjectProvider = ({ children }) => {
         errors,
         sectionData,
         sectionErrors,
-        loading,
         message,
         projects,
         totalProjects,
@@ -193,7 +180,7 @@ const ProjectProvider = ({ children }) => {
         handleSubmit,
         handleSubmitSection,
         setPolygonPath,
-        projectClick
+        handleProjectClick
       }}
     >
       {children}

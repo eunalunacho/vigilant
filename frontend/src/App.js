@@ -19,6 +19,7 @@ import CreateProject from './pages/CreateProject';
 import CreateSection from './pages/CreateSection'; 
 import EditProfile from './pages/EditProfile';
 import WorkerInfo from './pages/WorkerInfo';
+import FieldMap from './pages/FieldMap';
 
 const App = () => {
   return (
@@ -33,12 +34,18 @@ const App = () => {
                 <Route path="/LogIn" element={<LogIn />} />
                 <Route path="/SignUp" element={<SignUp />} />
                 <Route path="/About" element={<About />} />
+
                 <Route path="/ManagerProject" element={<ManagerProject />} />
                 <Route path="/UserDevice" element={<UserDevice />} />
+                <Route path="/WorkerInfo" element={<WorkerInfo />} />
+
                 <Route path="/CreateProject" element={<CreateProject />} />
                 <Route path="/CreateSection" element={<CreateSection />} />
                 <Route path="/EditProfile" element={<EditProfile />} />
-                <Route path="/WorkerInfo" element={<WorkerInfo />} />
+
+                {/* 동적 라우트: project/{project_name} */}
+                <Route path="/FieldMap/:project_name" element={<FieldMap />} />
+
               </Routes>
           </DeviceProvider>
           </ProjectProvider>

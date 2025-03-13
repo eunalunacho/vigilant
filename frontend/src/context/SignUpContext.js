@@ -1,6 +1,6 @@
 import React, { createContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { axiosInstance } from '../utils/api';
 
 // 컨텍스트 객체 생성
 const SignUpContext = createContext();
@@ -29,7 +29,6 @@ const SignUpProvider = ({ children }) => {
     birth_date: false,
   });
 
-  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
 
   const navigate = useNavigate();
@@ -66,7 +65,6 @@ const SignUpProvider = ({ children }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (
       formData.full_name &&
@@ -80,14 +78,14 @@ const SignUpProvider = ({ children }) => {
       formData.role
     ) {
       try {
-        const response = await axios.post('http://localhost:8000/users/register/', {
+        const response = await axiosInstance.post('/users/register/', {
           full_name: formData.full_name,
           birth_date: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
           phone_number: formData.phone_number,
           username: formData.username,
           password: formData.password,
           role: formData.role,
-        }, { withCredentials: true });
+        });
         setMessage(response.data.message);
         navigate('/LogIn');
       } catch (error) {
@@ -97,7 +95,6 @@ const SignUpProvider = ({ children }) => {
       setMessage('Please fill out all fields correctly.');
     }
     console.log('Form submitted');
-    setLoading(false);
   };
 
   return (
@@ -105,7 +102,6 @@ const SignUpProvider = ({ children }) => {
       value={{
         formData,
         errors,
-        loading,
         message,
         handleChange,
         handleDateChange,
