@@ -2,12 +2,15 @@ from rest_framework import status
 from rest_framework.views import APIView
 from django.views import View
 from rest_framework.response import Response
+from django.http import JsonResponse
 from .serializers import LoginSerializer, RegisterSerializer, LoginInfoSerializer, UpdateProfileSerializer
+from django.middleware.csrf import get_token
 from django.contrib.auth import login
 from django.contrib.auth import logout
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.utils.decorators import method_decorator
+
 
 
 
@@ -96,7 +99,9 @@ class LogoutView(APIView):
 
 
 
-@method_decorator(ensure_csrf_cookie, name="dispatch")
-class GetCSRFTokenView(View):
+class GetCSRFTokenView(APIView):
+    permission_classes = [AllowAny]
+    
     def get(self, request):
-        return Response({"message": "CSRF 토큰 설정됨"}, status=status.HTTP_200_OK)
+        csrf_token = get_token(request)
+        return Response({'csrfToken': csrf_token})

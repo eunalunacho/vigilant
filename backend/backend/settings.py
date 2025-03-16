@@ -184,8 +184,9 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
 ]
 
-CSRF_COOKIE_NAME = "XSRF-TOKEN"
-CSRF_COOKIE_SECURE = False
+
+CSRF_COOKIE_SECURE = False     # HTTPS에서만 쿠키 전송 (로컬 개발 환경 False)
+CSRF_COOKIE_SAMESITE = "None"
 
 # 세션 유효 시간 (초 단위) 
 SESSION_COOKIE_AGE = 1800
