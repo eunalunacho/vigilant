@@ -23,8 +23,7 @@ from django.urls import path, re_path, include
 from users.views import GetCSRFTokenView
 
 urlpatterns = [
-    path('LogIn/', TemplateView.as_view(template_name='index.html')), # React의 index.html 제공
-    re_path(r'^(?!api).*$', TemplateView.as_view(template_name='index.html')),
+    re_path(r'^(?!static|media|api).*$', TemplateView.as_view(template_name='index.html')),
        
     path('admin/', admin.site.urls),
     
@@ -36,5 +35,5 @@ urlpatterns = [
 
 # 개발 환경에서만 미디어 파일에 직접 접근 
 if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    

@@ -186,7 +186,10 @@ CSRF_TRUSTED_ORIGINS = [
 
 
 CSRF_COOKIE_SECURE = False     # HTTPS에서만 쿠키 전송 (로컬 개발 환경 False)
-CSRF_COOKIE_SAMESITE = "None"
+CSRF_COOKIE_SAMESITE = "Lax"
 
 # 세션 유효 시간 (초 단위) 
 SESSION_COOKIE_AGE = 1800
+
+# 쿠키 유효 시간 (초 단위) 
+CSRF_COOKIE_AGE = 3600 
