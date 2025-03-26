@@ -30,22 +30,8 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (location.pathname === '/LogIn/') { 
       fetchCsrfToken();
-      fetchUserInfo();
     }
   }, [location.pathname]);
-
-  const fetchUserInfo = async () => {
-    try {
-      const response = await axiosInstance.get('/api/users/');
-      setUser({
-        full_name: response.data.full_name,
-        role: response.data.role,
-        image_url: response.data.image_url,
-      });
-    } catch (error) {
-      console.error('Error fetching user info:', error);
-    }
-  };
 
   // 폼 필드 값 변경 핸들러
   const handleChange = (e) => {
