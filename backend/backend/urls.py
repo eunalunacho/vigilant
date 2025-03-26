@@ -31,6 +31,7 @@ urlpatterns = [
     path('api/csrf/', GetCSRFTokenView.as_view(), name='get_csrf'),
     path('api/users/', include('users.urls')),
     path('api/projects/', include('projects.urls')),
+    path('api/fieldstaff/', include('fieldstaff.urls')),
 ]
 
 # 개발 환경에서만 미디어 파일에 직접 접근 

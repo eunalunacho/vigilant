@@ -4,7 +4,7 @@ from .models import ProjectModel, SectionModel
 class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProjectModel
-        fields = ['project_name', 'budget', 'project_description', 'polygon_path', 'status']
+        fields = ['project_name', 'budget', 'project_description', 'start_date', 'end_date', 'polygon_path']
         
         
         

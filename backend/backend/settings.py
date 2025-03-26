@@ -55,7 +55,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'users',
     'projects',
-    'workers',
+    'fieldstaff',
     'devices',
 ]
 

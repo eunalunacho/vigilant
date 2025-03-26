@@ -1,9 +1,9 @@
 from django.apps import AppConfig
 
 
-class WorkersConfig(AppConfig):
+class FieldStaffConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'workers'
+    name = 'fieldstaff'
 
     def ready(self):
-        import workers.signals
+        import fieldstaff.signals

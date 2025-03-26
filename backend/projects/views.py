@@ -27,7 +27,7 @@ class GetProjectView(APIView):
             "total_projects": total_projects,
             "completed_projects": completed_projects,
             "ongoing_projects": ongoing_projects
-        } # 로드드 안되면 여기 확인 
+        } # 로드 안되면 여기 확인 
 
         return Response(response_data, status=status.HTTP_200_OK)
 
@@ -36,7 +36,7 @@ class CreateProjectView(APIView):
     def post(self, request):
         serializer = ProjectSerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save(status='ongoing') 
+            serializer.save() 
             return Response({"message": "success"}, status=status.HTTP_201_CREATED)
         print(serializer.errors)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
