@@ -9,7 +9,7 @@ const DeviceProvider = ({ children }) => {
   const location = useLocation();
 
   useEffect(() => {
-    if(location.pathname === '/UserDevice'){
+    if(location.pathname === '/UserDevice/'){
       fetchDevices();
     }
   }, [location.pathname]);

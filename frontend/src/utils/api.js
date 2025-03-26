@@ -1,56 +1,68 @@
 import axios from 'axios';
 
+// CSRF 토큰을 저장할 변수
+let csrfToken = null;
+
+// CSRF 토큰 가져오기 함수
+const fetchCsrfToken = async () => {
+  try {
+    const response = await axios.get('http://localhost:8000/api/csrf/', {
+      withCredentials: true,
+    });
+    csrfToken = response.data.csrfToken;
+    sessionStorage.setItem('csrfToken', csrfToken);
+    return csrfToken;
+  } catch (error) {
+    console.error('❌ CSRF 토큰 가져오기 실패:', error);
+    return null;
+  }
+};
+
+// Axios 인스턴스 생성
 const axiosInstance = axios.create({
   baseURL: 'http://localhost:8000',
   withCredentials: true,
 });
 
-const fetchCsrfToken = async () => {
-  try {
-    const response = await axiosInstance.get('/api/csrf/');
-    const csrfToken = response.data.csrfToken;
-    sessionStorage.setItem('csrfToken', csrfToken); // sessionStorage 사용
-    return csrfToken;
-  } catch (error) {
-    console.error('Error fetching CSRF token:', error);
-    return Promise.reject(error); // 에러를 명시적으로 reject
-  }
-};
-
+// 요청 인터셉터 설정 (모든 요청에 CSRF 토큰 적용)
 axiosInstance.interceptors.request.use(
   async (config) => {
-    let csrfToken = sessionStorage.getItem('csrfToken');
+    // CSRF 토큰이 없으면 가져오기
     if (!csrfToken) {
-      try {
-        csrfToken = await fetchCsrfToken();
-      } catch (error) {
-        return Promise.reject(error);
-      }
+      console.log("🔄 CSRF 토큰이 없어서 가져오는 중...");
+      csrfToken = await fetchCsrfToken();
     }
+
+    // CSRF 토큰이 있으면 요청 헤더에 추가
     if (csrfToken) {
       config.headers['X-CSRFToken'] = csrfToken;
+
+    } else {
+      console.warn("⚠ CSRF 토큰이 없어서 요청을 보내지 않습니다.");
     }
+    
     return config;
   },
   (error) => {
-    console.error('Request error:', error);
+    console.error('❌ 요청 인터셉터 에러:', error);
     return Promise.reject(error);
   }
 );
 
+// 응답 인터셉터 설정 (401 오류 시 로그인 페이지로 리다이렉트)
 axiosInstance.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      console.warn('Unauthorized! Redirecting to login...');
-      // useNavigate를 사용하거나, 이벤트 버스 또는 상태 관리 라이브러리 사용
+      console.warn('⚠ 401 Unauthorized! 로그인 페이지로 이동...');
       window.location.href = '/LogIn';
     }
-    console.error('Response error:', error);
+    console.error('❌ 응답 인터셉터 에러:', error);
     return Promise.reject(error);
   }
 );
+
+// 애플리케이션이 시작될 때 CSRF 토큰 미리 가져오기
+fetchCsrfToken();
 
 export { axiosInstance, fetchCsrfToken };

@@ -28,9 +28,9 @@ const AuthProvider = ({ children }) => {
 
   // 사용자 정보를 가져오는 useEffect
   useEffect(() => {
-    if (location.pathname === '/LogIn') { 
-      fetchUserInfo();
+    if (location.pathname === '/LogIn/') { 
       fetchCsrfToken();
+      fetchUserInfo();
     }
   }, [location.pathname]);
 

@@ -10,7 +10,7 @@ const ProjectProvider = ({ children }) => {
 
   const location = useLocation();
   useEffect(() => {
-    if(location.pathname === '/ManagerProject'){
+    if(location.pathname === '/ManagerProject/'){
       fetchData();
     }
   }, [location.pathname]);
