@@ -35,14 +35,10 @@ const UserInfoProvider = ({ children }) => {
   const location = useLocation();
 
   useEffect(() => {
-    if(location.pathname in ['/UserDevice', '/EditProfile', '/ManagerProject']){
+    if(location.pathname in ['/UserDevice/', '/EditProfile/', '/ManagerProject/']){
       fetchUserInfo();
       fetchUserDeviceInfo();
-    }
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if(location.pathname === '/WorkerInfo'){
+    }else if(location.pathname === '/WorkerInfo/'){
       fetchUserInfo();
       fetchUserDeviceInfo();
       fetchHearthRateData();
