@@ -57,10 +57,6 @@ const UserInfoProvider = ({ children }) => {
         });
       } catch (error) {
         console.error('Error fetching user info:', error.message);
-        if (error.response) {
-          console.error('Response data:', error.response.data);
-          console.error('Status code:', error.response.status);
-        }
         setUser({
           full_name: 'Jane Doe',
           role: 'manager',
