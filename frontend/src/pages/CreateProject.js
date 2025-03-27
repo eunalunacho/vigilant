@@ -38,7 +38,7 @@ const CreateProject = () => {
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="Home" path="/Home"></NavigationButton>
+        <NavigationButton label="Home" path="/ManagerProject/"></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row">
         <MapPolyComponent></MapPolyComponent>

@@ -68,9 +68,9 @@ const AuthProvider = ({ children }) => {
 
         // 역할에 따라 이동
         if (response.data.role === 'manager') {
-          navigate('/ManagerProject');
+          navigate('/ManagerProject/');
         } else if (response.data.role === 'worker') {
-          navigate('/UserDevice');
+          navigate('/UserDevice/');
         }
       } catch (error) {
         alert('Error: ' + (error.response?.data?.error || 'An error occurred'));
@@ -90,7 +90,7 @@ const AuthProvider = ({ children }) => {
         image_url: '',
       });
       alert('Logged out successfully');
-      navigate('/LogIn');
+      navigate('/LogIn/');
     } catch (error) {
       alert('Error: ' + (error.response?.data?.error || 'An error occurred'));
     }

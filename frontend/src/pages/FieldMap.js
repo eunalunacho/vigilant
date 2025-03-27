@@ -1,5 +1,6 @@
 import React from 'react';
 import { ProjectContext } from '../context/ProjectContext';
+import { useLocation } from 'react-router-dom';
 import { useContext } from 'react';
 
 import TopBar from '../components/layout/TopBar';
@@ -12,16 +13,20 @@ import WorkerItem from '../components/common/WorkerItem';
 
 const FieldMap = () => {
 
+  const location = useLocation();
   const { workers } = useContext(ProjectContext);
+
+  const project_name = location.pathname.split('/')[2]
 
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="Home" path="/ManagerProject" />
-        <NavigationButton label="Map" path="/FieldMap" />
-        <NavigationButton label="CCTV" path="/CCTVMonitor" />
-        <NavigationButton label="Workers" path="/Workers" />
-        <NavigationButton label="Setting" path="/Setting" />
+        <NavigationButton label="Home" path="/ManagerProject/" />
+        <NavigationButton label="Map" path={`/FieldMap/${project_name}`} />
+        <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}`} />
+        <NavigationButton label="Workers" path={`/Workers/${project_name}`} />
+        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}`} />
+        <NavigationButton label="Setting" path={`/Settings/${project_name}`} />
       </TopBar>
 
       <SectionContainer flexDirection="row" padding="0% 0%" gap="0px 0px">

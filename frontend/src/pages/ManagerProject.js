@@ -34,14 +34,14 @@ const ManagerProject = () => {
       <TopBar>
         {user.role === "manager" ? (
           <>
-            <NavigationButton label="Project" path="/ManagerProject" />
-            <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Info" path="/WorkerInfo" />
+            <NavigationButton label="Project" path="/ManagerProject/" />
+            <NavigationButton label="Device" path="/UserDevice/" />
+            <NavigationButton label="Work Info" path="/WorkerInfo/" />
           </>
         ) : (
           <>
-            <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Info" path="/WorkerInfo" />
+            <NavigationButton label="Device" path="/UserDevice/" />
+            <NavigationButton label="Work Info" path="/WorkerInfo/" />
           </>
         )}
       </TopBar>

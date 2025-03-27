@@ -16,8 +16,13 @@ const ProjectProvider = ({ children }) => {
     if(location.pathname === '/ManagerProject/'){
       fetchProjectData();
     }
-    else if(location.pathname in ['/FieldMap/', '/CCTVMonitor/', '/Workers/']){
-      setupWebSocket();
+    else if(
+      location.pathname.startsWith('/FieldMap/') || 
+      location.pathname.startsWith('/CCTVMonitor/') || 
+      location.pathname.startsWith('/Workers/') 
+    ){
+      console.log(decodeURIComponent(location.pathname.split('/')[2]))
+      setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
     }
   }, [location.pathname]);
 
@@ -88,7 +93,7 @@ const ProjectProvider = ({ children }) => {
     } 
   };
 
-  const setupWebSocket = () => {
+  const setupWebSocket = (name) => {
     if (wsRef.current) {
       wsRef.current.close();
     }
@@ -97,22 +102,14 @@ const ProjectProvider = ({ children }) => {
 
     wsRef.current.onopen = () => {
       console.log('WebSocket connected');
+      wsRef.current.send(JSON.stringify({ project_name: name }));
     };
 
     wsRef.current.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data);
         console.log('Received WebSocket data:', data);
-        setWorkers(
-          data.map((item) => ({
-            full_name: item.full_name,
-            image_url: item.image_url,
-            location: { lat: item.location.lat, lng: item.location.lng },
-            steps: item.steps,
-            heart_rate: item.heart_rate,
-            section: item.section,
-          }))
-        );
+        setWorkers(data)
       } catch (error) {
         console.error('Error parsing WebSocket message:', error);
         setWorkers([
@@ -220,7 +217,7 @@ const ProjectProvider = ({ children }) => {
   const handleProjectClick = (project) => {
     const encodedProjectName = encodeURIComponent(project.project_name);
 
-    navigate(`/FieldMap/${encodedProjectName}`);
+    navigate(`/FieldMap/${encodedProjectName}/`);
   };
 
   return (
