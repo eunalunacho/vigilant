@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import styled from 'styled-components';
 import { ProjectContext } from '../context/ProjectContext';
+import { useLocation } from 'react-router-dom';
 
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
@@ -24,12 +25,15 @@ const Title = styled.h1`
 `;
 
 const CreateSection = () => {
+  const location = useLocation();
   const { sectionData, sectionErrors, handleSectionChange, handleSubmitSection } = useContext(ProjectContext);
+
+  const project_name = location.pathname.split('/')[2]
 
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="Home" path="/Home"></NavigationButton>
+        <NavigationButton label="Map" path={`/FieldMap/${project_name}`}></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row">
         <MapPolyComponent />

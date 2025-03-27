@@ -87,7 +87,7 @@ const SignUpProvider = ({ children }) => {
           role: formData.role,
         });
         setMessage(response.data.message);
-        navigate('/LogIn');
+        navigate('/LogIn/');
       } catch (error) {
         setMessage(error.response.data.error);
       }
