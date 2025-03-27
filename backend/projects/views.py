@@ -7,7 +7,7 @@ from users.permissions import IsManager
 
 
 class GetProjectView(APIView):
-    permission_classes = [IsManager]
+    # permission_classes = [IsManager]
 
     def get(self, request):
         projects = ProjectModel.objects.all()
