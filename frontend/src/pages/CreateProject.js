@@ -33,7 +33,7 @@ const Title = styled.h1`
 
 const CreateProject = () => {
 
-  const { formData, errors, handleChange, handleBudgetClick, handleSubmit, handleDateChange } = useContext(ProjectContext);
+  const { projectData, projectErrors, handleChange, handleBudgetClick, handleSubmitProject, handleDateChange } = useContext(ProjectContext);
 
   return (
     <BaseContainer>
@@ -42,32 +42,32 @@ const CreateProject = () => {
       </TopBar>
       <FormContainer flexDirection="row">
         <MapPolyComponent></MapPolyComponent>
-        <Form onSubmit={handleSubmit}>
+        <Form onSubmit={handleSubmitProject}>
           <Title>Create Project</Title>
-          <Input label="Proejct Name" id="project_name" type="text" value={formData.project_name} onChange={handleChange} required placeholder="Enter project name"></Input>
-          <Error visible={errors.project_name}>Proejct Name is required.</Error>
+          <Input label="Proejct Name" id="project_name" type="text" value={projectData.project_name} onChange={handleChange} required placeholder="Enter project name"></Input>
+          <Error visible={projectErrors.project_name}>Proejct Name is required.</Error>
 
-          <Input label="Proejct Description" id="project_description" type="text" value={formData.project_description} onChange={handleChange} required placeholder="Enter project description"></Input>
-          <Error visible={errors.project_description}>Proejct Description is required.</Error>
+          <Input label="Proejct Description" id="project_description" type="text" value={projectData.project_description} onChange={handleChange} required placeholder="Enter project description"></Input>
+          <Error visible={projectErrors.project_description}>Proejct Description is required.</Error>
 
           <DropdownContainer label="Project Start Date">
-            <Dropdown label="year" id="start_year" options={years} value={formData.start_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
-            <Dropdown label="month" id="start_month" options={months} value={formData.start_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
-            <Dropdown label="day" id="start_day" options={days} value={formData.start_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+            <Dropdown label="year" id="start_year" options={years} value={projectData.start_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="start_month" options={months} value={projectData.start_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="start_day" options={days} value={projectData.start_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
           </DropdownContainer>
 
           <DropdownContainer label="Project End Date">
-            <Dropdown label="year" id="end_year" options={years} value={formData.end_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
-            <Dropdown label="month" id="end_month" options={months} value={formData.end_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
-            <Dropdown label="day" id="end_day" options={days} value={formData.end_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+            <Dropdown label="year" id="end_year" options={years} value={projectData.end_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="end_month" options={months} value={projectData.end_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="end_day" options={days} value={projectData.end_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
           </DropdownContainer>
 
           <ChipContainer label="Budget Range">
-            <Chip label="Less than $10,000" selected={formData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>
-            <Chip label="$10,000 - $50,000" selected={formData.budget === "10000_50000"} onClick={() => handleBudgetClick('10000_50000')}></Chip>
-            <Chip label="Over $50,000" selected={formData.budget === "over_50000"} onClick={() => handleBudgetClick('over_50000')}></Chip>
+            <Chip label="Less than $10,000" selected={projectData.budget === "less_10000"} onClick={() => handleBudgetClick('less_10000')}></Chip>
+            <Chip label="$10,000 - $50,000" selected={projectData.budget === "10000_50000"} onClick={() => handleBudgetClick('10000_50000')}></Chip>
+            <Chip label="Over $50,000" selected={projectData.budget === "over_50000"} onClick={() => handleBudgetClick('over_50000')}></Chip>
           </ChipContainer>
-          <Error visible={errors.budget}> Please select a Budget Range. </Error>
+          <Error visible={projectErrors.budget}> Please select a Budget Range. </Error>
 
           <ButtonContainer>
             <Button label="Save" primary type="submit"></Button>

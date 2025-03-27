@@ -17,7 +17,7 @@ const FieldMapContainer = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.pathname === '/FieldMap')
+    if (location.pathname === '/FieldMap/')
       navigator.geolocation.getCurrentPosition((position) => {
         const { latitude, longitude } = position.coords;
         setCurrentPosition({

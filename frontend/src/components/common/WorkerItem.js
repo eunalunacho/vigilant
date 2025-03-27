@@ -114,28 +114,28 @@ const MetricData = styled.div`
 
 
 // React Component
-const WorkerItem = ({ worker }) => {
-
-  const image_url = worker.image_url || defaultAvatar; /* 임시데이터 */
+const WorkerItem = ({ full_name, section, heart_rate, steps, image_url }) => {
+  
+  const image = image_url || defaultAvatar; /* 임시데이터 */
 
   return (
     <ItemContainer>
       <FrameContainer>
-        <Avatar $image_url={image_url} />
+        <Avatar $image_url={image} />
         <DetailsContainer>
-          <Name>{worker.full_name}</Name>
+          <Name>{full_name}</Name>
           <Location>Location</Location>
-          <Location secondary>{worker.section}</Location>
+          <Location secondary>{section}</Location>
         </DetailsContainer>
       </FrameContainer>
       <Row>
         <Metric>
           <MetricTitle>Number of Steps</MetricTitle>
-          <MetricData>{worker.steps}</MetricData>
+          <MetricData>{steps}</MetricData>
         </Metric>
         <Metric>
           <MetricTitle>Heart Rate</MetricTitle>
-          <MetricData>{worker.heart_rate}</MetricData>
+          <MetricData>{heart_rate}</MetricData>
         </Metric>
       </Row>
     </ItemContainer>
