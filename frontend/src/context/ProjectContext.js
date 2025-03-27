@@ -103,27 +103,28 @@ const ProjectProvider = ({ children }) => {
       try {
         const data = JSON.parse(event.data);
         console.log('Received WebSocket data:', data);
-
-        if (location.pathname === '/FieldMap/') {
-          setWorkers(
-            data.map((item) => ({
-              full_name: item.full_name,
-              location: { lat: item.lat, lng: item.lng },
-              section: item.section,
-            }))
-          );
-        } else {
-          setWorkers(
-            data.map((item) => ({
-              full_name: item.full_name,
-              steps: item.steps,
-              heart_rate: item.heart_rate,
-              section: item.section,
-            }))
-          );
-        }
+        setWorkers(
+          data.map((item) => ({
+            full_name: item.full_name,
+            image_url: item.image_url,
+            location: { lat: item.location.lat, lng: item.location.lng },
+            steps: item.steps,
+            heart_rate: item.heart_rate,
+            section: item.section,
+          }))
+        );
       } catch (error) {
         console.error('Error parsing WebSocket message:', error);
+        setWorkers([
+          { "full_name": "worker A", "steps": 4567, "heart_rate": 80, "location": {lat: 37.53936, lng: 127.0780,}, "section": "section A" },
+          { "full_name": "worker B", "steps": 1234, "heart_rate": 86, "location": {lat: 37.53935, lng: 127.07795,},"section": "section B" },
+          { "full_name": "worker C", "steps": 7890, "heart_rate": 78, "location": {lat: 37.54134, lng: 127.0795,},"section": "section C" },
+          { "full_name": "worker D", "steps": 5678, "heart_rate": 89, "location": {lat: 37.54185, lng: 127.0780,},"section": "section D" },
+          { "full_name": "worker E", "steps": 2345, "heart_rate": 79, "location": {lat: 37.54247, lng: 127.0758,},"section": "section E" },
+          { "full_name": "worker F", "steps": 3456, "heart_rate": 77, "location": {lat: 37.54247, lng: 127.0773,},"section": "section F" },
+          { "full_name": "worker G", "steps": 6789, "heart_rate": 95, "location": {lat: 37.54257, lng: 127.0766,},"section": "section G" },
+          { "full_name": "worker H", "steps": 1234, "heart_rate": 97, "location": {lat: 37.54309, lng: 127.0772,},"section": "section H" },
+        ]); // 임시 데이터 설정
       }
     };
 
