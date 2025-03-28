@@ -33,7 +33,7 @@ const Title = styled.h1`
 
 const CreateProject = () => {
 
-  const { projectData, projectErrors, handleChange, handleBudgetClick, handleSubmitProject, handleDateChange } = useContext(ProjectContext);
+  const { projectData, projectErrors, handlePolygonChange, handleChange, handleBudgetClick, handleSubmitProject, handleDateChange } = useContext(ProjectContext);
 
   return (
     <BaseContainer>
@@ -41,7 +41,8 @@ const CreateProject = () => {
         <NavigationButton label="Home" path="/ManagerProject/"></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row">
-        <MapPolyComponent></MapPolyComponent>
+        <MapPolyComponent id="polygon_path" value={projectData.polygon_path} onChange={handlePolygonChange}></MapPolyComponent>
+        <Error visible={projectErrors.polygon_path}>Project Polygon Path is required.</Error>
         <Form onSubmit={handleSubmitProject}>
           <Title>Create Project</Title>
           <Input label="Proejct Name" id="project_name" type="text" value={projectData.project_name} onChange={handleChange} required placeholder="Enter project name"></Input>
