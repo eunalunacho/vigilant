@@ -44,7 +44,8 @@ const MapPolyComponent = () => {
   }, [setPolygonPath]);
 
   useEffect(() => {
-    if (location.pathname in ['/CreateProject/', '/CreateSection/']) {
+    if (location.pathname === '/CreateProject/' ||
+      location.pathname === '/CreateSection/') {
       navigator.geolocation.getCurrentPosition((position) => {
         const { latitude, longitude } = position.coords;
         setCurrentPosition({
