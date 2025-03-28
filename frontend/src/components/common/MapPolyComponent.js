@@ -8,6 +8,9 @@ import {
   Polygon,
 } from "@react-google-maps/api";
 
+// Define libraries as a static constant outside the component
+const libraries = ["places"];
+
 const containerStyle = {
   width: "100%",
   height: "500px",
@@ -24,6 +27,8 @@ const MapPolyComponent = ({ id, value, onChange }) => {
   const [map, setMap] = useState(null);
   const [path, setPath] = useState(value || []);
   const location = useLocation();
+  const polygonRef = useRef(null);
+  const listenersRef = useRef([]);
 
   const onLoad = (ref) => setSearchBox(ref);
 
@@ -48,7 +53,7 @@ const MapPolyComponent = ({ id, value, onChange }) => {
           { lat: event.latLng.lat(), lng: event.latLng.lng() },
         ];
         if (onChange) {
-          onChange({ id, value: newPath });
+          onChange({ id, value: newPath }); // Notify parent component
         }
         return newPath;
       });
@@ -56,38 +61,22 @@ const MapPolyComponent = ({ id, value, onChange }) => {
     [onChange, id]
   );
 
-  useEffect(() => {
-    if (
-      location.pathname === "/CreateProject/" ||
-      location.pathname === "/CreateSection/"
-    ) {
-      navigator.geolocation.getCurrentPosition((position) => {
-        const { latitude, longitude } = position.coords;
-        setCurrentPosition({
-          lat: latitude,
-          lng: longitude,
-        });
-      });
-    }
-  }, [location.pathname]);
-
-  const polygonRef = useRef(null);
-  const listenersRef = useRef([]);
-
   const onEdit = useCallback(() => {
     if (polygonRef.current) {
       const nextPath = polygonRef.current
         .getPath()
         .getArray()
-        .map((latLng) => {
-          return { lat: latLng.lat(), lng: latLng.lng() };
-        });
+        .map((latLng) => ({
+          lat: latLng.lat(),
+          lng: latLng.lng(),
+        }));
       setPath(nextPath);
+      console.log("Polygon updated (edit or drag):", nextPath);
       if (onChange) {
-        onChange({ id, value: nextPath }); // onChange 호출
+        onChange({ id, value: nextPath }); // Notify parent component
       }
     }
-  }, [onChange, id, setPath]); // id를 종속성 배열에 추가
+  }, [onChange, id]);
 
   const onLoadMap = useCallback(
     (polygon) => {
@@ -103,14 +92,44 @@ const MapPolyComponent = ({ id, value, onChange }) => {
   );
 
   const onUnmount = useCallback(() => {
-    listenersRef.current.forEach((lis) => lis.remove());
+    listenersRef.current.forEach((listener) => listener.remove());
+    listenersRef.current = [];
     polygonRef.current = null;
   }, []);
+
+  useEffect(() => {
+    if (value) {
+      setPath(value);
+      console.log("Polygon path initialized from parent:", value);
+    } else {
+      setPath([]); // Reset path if value is undefined or null
+    }
+  }, [value]);
+
+  useEffect(() => {
+    if (
+      location.pathname.startsWith('/CreateProject/') ||
+      location.pathname.startsWith('/CreateSection/')
+    ) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          setCurrentPosition({
+            lat: latitude,
+            lng: longitude,
+          });
+        },
+        (error) => {
+          console.error("Geolocation error:", error);
+        }
+      );
+    }
+  }, [location.pathname]);
 
   return (
     <LoadScript
       googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4"
-      libraries={["places"]}
+      libraries={libraries} // Pass static libraries constant here
     >
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
         <StandaloneSearchBox onLoad={onLoad} onPlacesChanged={onPlacesChanged}>
@@ -129,8 +148,8 @@ const MapPolyComponent = ({ id, value, onChange }) => {
           mapContainerStyle={containerStyle}
           center={currentPosition}
           zoom={10}
-          onClick={handleMapClick}
-          onLoad={(mapInstance) => setMap(mapInstance)}
+          onClick={handleMapClick} // Click to add points
+          onLoad={(mapInstance) => setMap(mapInstance)} // Store Google Maps instance
         >
           <Marker position={currentPosition} />
           <Polygon

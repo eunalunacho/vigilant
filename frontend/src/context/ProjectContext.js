@@ -70,7 +70,6 @@ const ProjectProvider = ({ children }) => {
     polygon_path: false,
   });
 
-  const [polygon_path, setPolygonPath] = useState([]);
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
   const [workers, setWorkers] = useState([]);
@@ -206,73 +205,75 @@ const ProjectProvider = ({ children }) => {
     setProjectErrors({ ...projectErrors, budget: false });
   };
 
-  const handleDateChange = (e) => { 
+  const handleStartDateChange = (e) => { 
     const { id, value } = e.target; 
     setProjectData({ ...projectData, [id]: value }); 
-    setProjectErrors({ ...projectErrors }); 
+    setProjectErrors({ ...projectErrors, start_date: !projectData.start_year || !projectData.start_month || !projectData.start_day }); 
+  };
+  const handleEndDateChange = (e) => { 
+    const { id, value } = e.target; 
+    setProjectData({ ...projectData, [id]: value }); 
+    setProjectErrors({ ...projectErrors, end_date: !projectData.end_year || !projectData.end_month || !projectData.end_day }); 
   };
 
   const handlePolygonChange = ({ id, value }) => {
-    console.log("The path state is", value);
-    setPolygonPath({ ...projectData, [id]: value }); // Update projectData with new polygon path
-    setProjectErrors({ ...projectErrors }); // Optionally handle errors
+    setProjectData({ ...projectData, [id]: value }); // Update projectData with new polygon path
+    setProjectErrors({ ...projectErrors, [id]: value === '' }); // Optionally handle errors
   };
 
   const handleSubmitProject = async (e) => {
     e.preventDefault();
-    const hasErrors = Object.keys(projectData).some((key) => !projectData[key]);
-
-    if (hasErrors) {
-      setProjectErrors({
-        project_name: !projectData.project_name,
-        budget: !projectData.budget,
-        project_description: !projectData.project_description,
-        start_date: !`${projectData.start_year}-${projectData.start_month}-${projectData.start_day}`,
-        end_date: !`${projectData.end_year}-${projectData.end_month}-${projectData.end_day}`,
-        polygon_path: !polygon_path,
-      });
+    if (
+      projectData.project_name &&
+      projectData.budget &&
+      projectData.project_description &&
+      projectData.start_year &&
+      projectData.start_month &&
+      projectData.start_day&&
+      projectData.end_year &&
+      projectData.end_month&& 
+      projectData.end_day &&
+      projectData.polygon_path
+    ) {
+      try {
+        const response = await axiosInstance.post('/api/projects/create/', {
+          project_name: projectData.project_name,
+          budget: projectData.budget,
+          project_description: projectData.project_description,
+          start_date: `${projectData.start_year}-${projectData.start_month}-${projectData.start_day}`,
+          end_date: `${projectData.end_year}-${projectData.end_month}-${projectData.end_day}`,
+          polygon_path: projectData.polygon_path,
+        });
+        setMessage(response.data.message);
+      } catch (error) {
+        setMessage(error.response.data.error);
+      }
+    } else {
       setMessage('Please fill out all fields correctly.');
-      return;
     }
-    try {
-      const response = await axiosInstance.post('/api/projects/create/', {
-        project_name: projectData.project_name,
-        budget: projectData.budget,
-        project_description: projectData.project_description,
-        start_date: `${projectData.start_year}-${projectData.start_month}-${projectData.start_day}`,
-        end_date: `${projectData.end_year}-${projectData.end_month}-${projectData.end_day}`,
-        polygon_path: polygon_path,
-      });
-      setMessage(response.data.message);
-    } catch (error) {
-      setMessage(error.response.data.error);
-    }
-    console.log('Form submitted');
+    console.log('Form submitted')
   };
 
   const handleSubmitSection = async (e) => {
     e.preventDefault();
-    const hasErrors = Object.keys(sectionData).some((key) => !sectionData[key]);
-
-    if (hasErrors) {
-      setSectionErrors({
-        section_name: !sectionData.section_name,
-        section_description: !sectionData.section_description,
-      });
+    if (
+      sectionData.section_name &&
+      sectionData.section_description
+    ) {
+      try {
+        const response = await axiosInstance.post('/api/projects/divide/', {
+          section_name: sectionData.section_name,
+          section_description: sectionData.section_description,
+          polygon_path: sectionData.polygon_path,
+        });
+        setMessage(response.data.message);
+      } catch (error) {
+        setMessage(error.response.data.error);
+      }
+    } else {
       setMessage('Please fill out all fields correctly.');
-      return;
     }
-    try {
-      const response = await axiosInstance.post('/api/projects/divide/', {
-        section_name: sectionData.section_name,
-        section_description: sectionData.section_description,
-        polygon_path: polygon_path,
-      });
-      setMessage(response.data.message);
-    } catch (error) {
-      setMessage(error.response.data.error);
-    }
-    console.log('Form submitted');
+    console.log('Form submitted')
   };
 
   const handleProjectClick = (project) => {
@@ -288,7 +289,6 @@ const ProjectProvider = ({ children }) => {
         projectErrors,
         sectionData,
         sectionErrors,
-        polygon_path,
         message,
         projects,
         totalProjects,
@@ -298,7 +298,8 @@ const ProjectProvider = ({ children }) => {
         handleChange,
         handleSectionChange,
         handleBudgetClick,
-        handleDateChange,
+        handleStartDateChange,
+        handleEndDateChange,
         handleSubmitProject,
         handleSubmitSection,
         handlePolygonChange,

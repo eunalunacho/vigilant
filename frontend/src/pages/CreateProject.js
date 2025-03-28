@@ -33,7 +33,7 @@ const Title = styled.h1`
 
 const CreateProject = () => {
 
-  const { projectData, projectErrors, handlePolygonChange, handleChange, handleBudgetClick, handleSubmitProject, handleDateChange } = useContext(ProjectContext);
+  const { projectData, projectErrors, handlePolygonChange, handleChange, handleBudgetClick, handleSubmitProject, handleStartDateChange, handleEndDateChange } = useContext(ProjectContext);
 
   return (
     <BaseContainer>
@@ -52,15 +52,15 @@ const CreateProject = () => {
           <Error visible={projectErrors.project_description}>Proejct Description is required.</Error>
 
           <DropdownContainer label="Project Start Date">
-            <Dropdown label="year" id="start_year" options={years} value={projectData.start_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
-            <Dropdown label="month" id="start_month" options={months} value={projectData.start_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
-            <Dropdown label="day" id="start_day" options={days} value={projectData.start_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+            <Dropdown label="year" id="start_year" options={years} value={projectData.start_year} onChange={handleStartDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="start_month" options={months} value={projectData.start_month} onChange={handleStartDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="start_day" options={days} value={projectData.start_day} onChange={handleStartDateChange} required placeholder="Day"></Dropdown>
           </DropdownContainer>
 
           <DropdownContainer label="Project End Date">
-            <Dropdown label="year" id="end_year" options={years} value={projectData.end_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
-            <Dropdown label="month" id="end_month" options={months} value={projectData.end_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
-            <Dropdown label="day" id="end_day" options={days} value={projectData.end_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
+            <Dropdown label="year" id="end_year" options={years} value={projectData.end_year} onChange={handleEndDateChange} required placeholder="Year"></Dropdown>
+            <Dropdown label="month" id="end_month" options={months} value={projectData.end_month} onChange={handleEndDateChange} required placeholder="Month"></Dropdown>
+            <Dropdown label="day" id="end_day" options={days} value={projectData.end_day} onChange={handleEndDateChange} required placeholder="Day"></Dropdown>
           </DropdownContainer>
 
           <ChipContainer label="Budget Range">
