@@ -70,13 +70,18 @@ const ProjectProvider = ({ children }) => {
     polygon_path: false,
   });
 
+  const [fieldData, setFieldData] = useState({
+    project_name: '', 
+    polygon_path: [],
+    sections:[]
+  });
+
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
   const [workers, setWorkers] = useState([]);
   const [totalProjects, setTotalProjects] = useState(0);
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
-  const [fieldData, setFieldData] = useState(0);
   
   const fetchProjectsData = async () => {
     try {
@@ -110,7 +115,7 @@ const ProjectProvider = ({ children }) => {
     } catch (error) {
       console.error('Error fetching field data:', error);
       // 임시 데이터 설정
-      setFieldData([
+      setFieldData(
         { project_name: 'Project A', 
           polygon_path: [
             {lat: 37.54487364327453, lng: 127.07309442911534},
@@ -138,12 +143,9 @@ const ProjectProvider = ({ children }) => {
                 {lat: 37.544606168405025, lng: 127.07559253035842},
                 {lat: 37.544651891745296, lng: 127.07504133640586}],
             },
-          ]
+          ],
         }
-      ]);
-      setTotalProjects(6);
-      setCompletedProjects(2);
-      setOngoingProjects(4);
+      );
     } 
   };
 
@@ -172,22 +174,14 @@ const ProjectProvider = ({ children }) => {
     wsRef.current.onerror = (error) => {
       console.error('WebSocket error:', error);
       setWorkers([
-        { "full_name": "worker A", "steps": 4567, "heart_rate": 80, "location": {lat: 37.53936, lng: 127.0780,}, "section": "section A" },
-        { "full_name": "worker B", "steps": 1234, "heart_rate": 86, "location": {lat: 37.53935, lng: 127.07795,},"section": "section B" },
-        { "full_name": "worker C", "steps": 7890, "heart_rate": 78, "location": {lat: 37.54134, lng: 127.0795,},"section": "section C" },
-        { "full_name": "worker D", "steps": 5678, "heart_rate": 89, "location": {lat: 37.54185, lng: 127.0780,},"section": "section D" },
-        { "full_name": "worker E", "steps": 2345, "heart_rate": 79, "location": {lat: 37.54247, lng: 127.0758,},"section": "section E" },
-        { "full_name": "worker F", "steps": 3456, "heart_rate": 77, "location": {lat: 37.54247, lng: 127.0773,},"section": "section F" },
-        { "full_name": "worker G", "steps": 6789, "heart_rate": 95, "location": {lat: 37.54257, lng: 127.0766,},"section": "section G" },
-        { "full_name": "worker H", "steps": 1234, "heart_rate": 97, "location": {lat: 37.54309, lng: 127.0772,},"section": "section H" },
-        { "full_name": "worker A", "steps": 4567, "heart_rate": 80, "location": {lat: 37.53936, lng: 127.0780,}, "section": "section A" },
-        { "full_name": "worker B", "steps": 1234, "heart_rate": 86, "location": {lat: 37.53935, lng: 127.07795,},"section": "section B" },
-        { "full_name": "worker C", "steps": 7890, "heart_rate": 78, "location": {lat: 37.54134, lng: 127.0795,},"section": "section C" },
-        { "full_name": "worker D", "steps": 5678, "heart_rate": 89, "location": {lat: 37.54185, lng: 127.0780,},"section": "section D" },
-        { "full_name": "worker E", "steps": 2345, "heart_rate": 79, "location": {lat: 37.54247, lng: 127.0758,},"section": "section E" },
-        { "full_name": "worker F", "steps": 3456, "heart_rate": 77, "location": {lat: 37.54247, lng: 127.0773,},"section": "section F" },
-        { "full_name": "worker G", "steps": 6789, "heart_rate": 95, "location": {lat: 37.54257, lng: 127.0766,},"section": "section G" },
-        { "full_name": "worker H", "steps": 1234, "heart_rate": 97, "location": {lat: 37.54309, lng: 127.0772,},"section": "section H" },
+        { "full_name": "worker A", "steps": 4567, "heart_rate": 80, "location": {lat: 37.53936, lng: 127.0780,}, "section": "section A", "image_url": false },
+        { "full_name": "worker B", "steps": 1234, "heart_rate": 86, "location": {lat: 37.53935, lng: 127.0779,}, "section": "section B", "image_url": false },
+        { "full_name": "worker C", "steps": 7890, "heart_rate": 78, "location": {lat: 37.54134, lng: 127.0795,}, "section": "section C", "image_url": false },
+        { "full_name": "worker D", "steps": 5678, "heart_rate": 89, "location": {lat: 37.54185, lng: 127.0780,}, "section": "section D", "image_url": false },
+        { "full_name": "worker E", "steps": 2345, "heart_rate": 79, "location": {lat: 37.54247, lng: 127.0758,}, "section": "section E", "image_url": false },
+        { "full_name": "worker F", "steps": 3456, "heart_rate": 77, "location": {lat: 37.54247, lng: 127.0773,}, "section": "section F", "image_url": false },
+        { "full_name": "worker G", "steps": 6789, "heart_rate": 95, "location": {lat: 37.54257, lng: 127.0766,}, "section": "section G", "image_url": false },
+        { "full_name": "worker H", "steps": 1234, "heart_rate": 97, "location": {lat: 37.54309, lng: 127.0772,}, "section": "section H", "image_url": false },
       ]); // 임시 데이터 설정
     };
 
@@ -303,6 +297,7 @@ const ProjectProvider = ({ children }) => {
         completedProjects,
         ongoingProjects,
         workers,
+        fieldData,
         handleChange,
         handleSectionChange,
         handleBudgetClick,

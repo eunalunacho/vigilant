@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import {
-  GoogleMap,
-  LoadScript,
-  Marker,
-  StandaloneSearchBox,
-  Polygon,
-} from "@react-google-maps/api";
+import { GoogleMap, LoadScript, MarkerF, StandaloneSearchBox, Polygon,} from "@react-google-maps/api";
 
 // Define libraries as a static constant outside the component
 const libraries = ["places"];
@@ -151,16 +145,9 @@ const MapPolyComponent = ({ id, value, onChange }) => {
           onClick={handleMapClick} // Click to add points
           onLoad={(mapInstance) => setMap(mapInstance)} // Store Google Maps instance
         >
-          <Marker position={currentPosition} />
-          <Polygon
-            path={path}
-            options={{
-              fillColor: "lightblue",
-              strokeColor: "blue",
-            }}
-            editable
-            draggable
-            onMouseUp={onEdit}
+          <MarkerF position={currentPosition} />
+          <Polygon path={path} options={{ fillColor: "lightblue", strokeColor: "blue", }} editable draggable 
+            onMouseUp={onEdit} 
             onDragEnd={onEdit}
             onLoad={onLoadMap}
             onUnmount={onUnmount}
