@@ -6,7 +6,7 @@ import defaultAvatar from '../../assets/image/default-avatar.jpg';
 // Styled Components
 const ItemContainer = styled.div`
   width: 320px;
-  height: 140px;
+  height: 120px;
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
@@ -45,12 +45,12 @@ const DetailsContainer = styled.div`
 `;
 
 const Name = styled.div`
-  width: 119px;
+  width: 100px;
   display: flex;
   justify-content: flex-end;
   flex-direction: column;
   color: black;
-  font-size: 20px;
+  font-size: 16px;
   font-family: 'NanumSquare';
   font-weight: 400;
 `;
@@ -59,7 +59,7 @@ const Location = styled.div`
   display: flex;
   justify-content: flex-end;
   flex-direction: column;
-  font-size: 16px;
+  font-size: 14px;
   font-family: 'NanumSquare';
   font-weight: 700;
   color: ${(props) => (props.secondary ? '#717171' : 'black')};
@@ -130,7 +130,7 @@ const WorkerItem = ({ full_name, section, heart_rate, steps, image_url }) => {
       </FrameContainer>
       <Row>
         <Metric>
-          <MetricTitle>Number of Steps</MetricTitle>
+          <MetricTitle>Steps</MetricTitle>
           <MetricData>{steps}</MetricData>
         </Metric>
         <Metric>
