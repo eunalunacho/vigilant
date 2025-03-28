@@ -26,7 +26,7 @@ const Title = styled.h1`
 
 const CreateSection = () => {
   const location = useLocation();
-  const { sectionData, sectionErrors, handleSectionChange, handleSubmitSection } = useContext(ProjectContext);
+  const { sectionData, sectionErrors, handlePolygonChange, handleSectionChange, handleSubmitSection } = useContext(ProjectContext);
 
   const project_name = location.pathname.split('/')[2]
 
@@ -36,7 +36,8 @@ const CreateSection = () => {
         <NavigationButton label="Map" path={`/FieldMap/${project_name}`}></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row">
-        <MapPolyComponent />
+      <MapPolyComponent id="polygon_path" value={sectionData.polygon_path} onChange={handlePolygonChange}></MapPolyComponent>
+      <Error visible={sectionErrors.polygon_path}>Project Polygon Path is required.</Error>
         <Form onSubmit={handleSubmitSection}>
           <Title>Create Section</Title>
           <Input 

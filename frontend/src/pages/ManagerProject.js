@@ -55,7 +55,7 @@ const ManagerProject = () => {
           ))}
         </TwoColumnContainer>
         <ButtonContainer>
-          <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProject')}>Create Project</Button>
+          <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProject/')}>Create Project</Button>
           {projects.length > 4 && ( 
             <Button primary width='160px' label={showAll ? 'See Less' : 'See All'} onClick={() => setShowAll(!showAll)}> </Button> 
           )}
