@@ -28,7 +28,6 @@ const FieldMap = () => {
         <NavigationButton label="Create Section" path={`/CreateSection/${project_name}`} />
         <NavigationButton label="Setting" path={`/Settings/${project_name}`} />
       </TopBar>
-
       <SectionContainer flexDirection="row" padding="0% 0%" gap="0px 0px">
         <SideBarContainer>
           {workers.map((worker, index) => (
