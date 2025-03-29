@@ -25,8 +25,8 @@ const SignUpForm = () => {
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="LogIn" path="/LogIn"></NavigationButton>
-        <NavigationButton label="About" path="/About"></NavigationButton>
+        <NavigationButton label="LogIn" path="/LogIn/"></NavigationButton>
+        <NavigationButton label="About" path="/About/"></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row" title="Sign Up">
         <Form onSubmit={handleSubmit}>

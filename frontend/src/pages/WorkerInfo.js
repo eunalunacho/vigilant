@@ -14,21 +14,21 @@ import Section from '../components/common/Section';
 import LineGraph from '../components/common/LineGraph';
 
 const WorkerInfo = () => {
-  const { user, stepsData, userData } = useContext(UserInfoContext);
+  const { user, stepsData, heartRateData, stepsSequenceData } = useContext(UserInfoContext);
 
   return (
     <BaseContainer>
       <TopBar>
         {user.role === "manager" ? (
           <>
-            <NavigationButton label="Project" path="/ManagerProject" />
-            <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Info" path="/WorkerInfo" />
+            <NavigationButton label="Project" path="/ManagerProject/" />
+            <NavigationButton label="Device" path="/UserDevice/" />
+            <NavigationButton label="Work Info" path="/WorkerInfo/" />
           </>
         ) : (
           <>
-            <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Info" path="/WorkerInfo" />
+            <NavigationButton label="Device" path="/UserDevice/" />
+            <NavigationButton label="Work Info" path="/WorkerInfo/" />
           </>
         )}
       </TopBar> 
@@ -36,14 +36,14 @@ const WorkerInfo = () => {
       <SectionContainer flexDirection='column'>
         <TwoColumnContainer>
           <TwoColumnItem>
-            <Section name="Number of Steps" description={userData.steps} />
+            <Section name="Number of Steps" description={stepsData.steps} />
           </TwoColumnItem>
           <TwoColumnItem>
-            <Section name="Heart Rate" description={userData.heart_rate} />
+            <Section name="Heart Rate" description={heartRateData.heart_rate} />
           </TwoColumnItem>
         </TwoColumnContainer>
         <GraphContainer name="Active Trend" description="Show your activity based on steps data from the device">
-          <LineGraph data={stepsData} xdataKey="date" ydataKey="steps" />
+          <LineGraph data={stepsSequenceData} xdataKey="date" ydataKey="steps" />
         </GraphContainer>
       </SectionContainer>
     </BaseContainer>

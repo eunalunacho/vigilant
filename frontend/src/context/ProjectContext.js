@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation, } from 'react-router-dom';
 import { axiosInstance } from '../utils/api';
 
@@ -9,14 +9,30 @@ const ProjectContext = createContext();
 const ProjectProvider = ({ children }) => {
 
   const location = useLocation();
+  const navigate = useNavigate();
+  const wsRef = useRef(null);
+
   useEffect(() => {
     if(location.pathname === '/ManagerProject/'){
-      fetchData();
+      fetchProjectsData();
+    }
+    else if(
+      location.pathname.startsWith('/FieldMap/')
+    ){
+      console.log(decodeURIComponent(location.pathname.split('/')[2]))
+      setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
+      fetchFieldData(decodeURIComponent(location.pathname.split('/')[2]));
+    }
+    else if(
+      location.pathname.startsWith('/CCTVMonitoring/') || location.pathname.startsWith('/WorkerInfo/') 
+    ){
+      console.log(decodeURIComponent(location.pathname.split('/')[2]))
+      setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
     }
   }, [location.pathname]);
 
 
-  const [formData, setFormData] = useState({
+  const [projectData, setProjectData] = useState({
     project_name: '',
     budget: '',
     project_description: '',
@@ -26,34 +42,48 @@ const ProjectProvider = ({ children }) => {
     end_year: '',
     end_month: '',
     end_day: '',
+    polygon_path: '',
   });
 
-  const [sectionData, setSectionData] = useState({
-    project_name: '',
-    project_description: '',
-  });
-
-  const [polygon_path, setPolygonPath] = useState([]);
-  const [errors, setErrors] = useState({
+  const [projectErrors, setProjectErrors] = useState({
     project_name: false,
     budget: false,
     project_description: false,
+    start_year: false,
+    start_month: false,
+    start_day: false,
+    end_year: false,
+    end_month: false,
+    end_day: false,
+    polygon_path: false,
+  });
+
+  const [sectionData, setSectionData] = useState({
+    section_name: '',
+    section_description: '',
+    polygon_path: '',
   });
 
   const [sectionErrors, setSectionErrors] = useState({
-    project_name: false,
-    project_description: false,
+    section_name: false,
+    section_description: false,
+    polygon_path: false,
+  });
+
+  const [fieldData, setFieldData] = useState({
+    project_name: '', 
+    polygon_path: [],
+    sections:[]
   });
 
   const [message, setMessage] = useState('');
   const [projects, setProjects] = useState([]);
+  const [workers, setWorkers] = useState([]);
   const [totalProjects, setTotalProjects] = useState(0);
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
-
-  const navigate = useNavigate();
   
-  const fetchData = async () => {
+  const fetchProjectsData = async () => {
     try {
       const response = await axiosInstance.get('/api/projects/');
       setProjects(response.data.projects);
@@ -77,10 +107,93 @@ const ProjectProvider = ({ children }) => {
     } 
   };
 
+  const fetchFieldData = async (project_name) => {
+    try {
+      const response = await axiosInstance.get('/api/projects/',
+        { project_name: project_name });
+        setFieldData(response.data.field_data);
+    } catch (error) {
+      console.error('Error fetching field data:', error);
+      // 임시 데이터 설정
+      setFieldData(
+        { project_name: 'Project A', 
+          polygon_path: [
+            {lat: 37.54487364327453, lng: 127.07309442911534},
+            {lat: 37.544831110062205, lng: 127.07480031404882},
+            {lat: 37.54587742004215, lng: 127.07702118311315},
+            {lat: 37.54518838829184, lng: 127.08007890139012},
+            {lat: 37.544975722885226, lng: 127.08519655619054},
+            {lat: 37.54002470076255, lng: 127.08315807733922},
+            {lat: 37.53674085182928, lng: 127.0831366196671},
+            {lat: 37.54007574390507, lng: 127.07094866190343}],
+          sections:[
+            {
+              section_name: 'Section A',
+              polygon_path: [
+                {lat: 37.541204486441856, lng: 127.07850254143676},
+                {lat: 37.54222316979963, lng: 127.07869733213357},
+                {lat: 37.542028049042024, lng: 127.0801614003438},
+                {lat: 37.54098222421971, lng: 127.07999468547293}],
+            },
+            {
+              section_name: 'Section B',
+              polygon_path: [
+                {lat: 37.543901174748264, lng: 127.07486162840186},
+                {lat: 37.543854387602984, lng: 127.07538197695075},
+                {lat: 37.544606168405025, lng: 127.07559253035842},
+                {lat: 37.544651891745296, lng: 127.07504133640586}],
+            },
+          ],
+        }
+      );
+    } 
+  };
+
+  const setupWebSocket = (name) => {
+    if (wsRef.current) {
+      wsRef.current.close();
+    }
+
+    wsRef.current = new WebSocket('ws://localhost:8000/ws/workers/');
+
+    wsRef.current.onopen = () => {
+      console.log('WebSocket connected');
+      wsRef.current.send(JSON.stringify({ project_name: name }));
+    };
+
+    wsRef.current.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        console.log('Received WebSocket data:', data);
+        setWorkers(data)
+      } catch (error) {
+        console.error('Error parsing WebSocket message:', error);
+      }
+    };
+
+    wsRef.current.onerror = (error) => {
+      console.error('WebSocket error:', error);
+      setWorkers([
+        { "full_name": "worker A", "steps": 4567, "heart_rate": 80, "location": {lat: 37.53936, lng: 127.0780,}, "section": "section A", "image_url": false },
+        { "full_name": "worker B", "steps": 1234, "heart_rate": 86, "location": {lat: 37.53935, lng: 127.0779,}, "section": "section B", "image_url": false },
+        { "full_name": "worker C", "steps": 7890, "heart_rate": 78, "location": {lat: 37.54134, lng: 127.0795,}, "section": "section C", "image_url": false },
+        { "full_name": "worker D", "steps": 5678, "heart_rate": 89, "location": {lat: 37.54185, lng: 127.0780,}, "section": "section D", "image_url": false },
+        { "full_name": "worker E", "steps": 2345, "heart_rate": 79, "location": {lat: 37.54247, lng: 127.0758,}, "section": "section E", "image_url": false },
+        { "full_name": "worker F", "steps": 3456, "heart_rate": 77, "location": {lat: 37.54247, lng: 127.0773,}, "section": "section F", "image_url": false },
+        { "full_name": "worker G", "steps": 6789, "heart_rate": 95, "location": {lat: 37.54257, lng: 127.0766,}, "section": "section G", "image_url": false },
+        { "full_name": "worker H", "steps": 1234, "heart_rate": 97, "location": {lat: 37.54309, lng: 127.0772,}, "section": "section H", "image_url": false },
+      ]); // 임시 데이터 설정
+    };
+
+    wsRef.current.onclose = () => {
+      console.log('WebSocket disconnected');
+    };
+  };
+
   const handleChange = (e) => {
     const { id, value } = e.target;
-    setFormData({ ...formData, [id]: value });
-    setErrors({ ...errors, [id]: value === '' });
+    setProjectData({ ...projectData, [id]: value });
+    setProjectErrors({ ...projectErrors, [id]: value === '' });
   };
 
   const handleSectionChange = (e) => {
@@ -90,82 +203,92 @@ const ProjectProvider = ({ children }) => {
   };
 
   const handleBudgetClick = (selectedBudget) => {
-    setFormData({ ...formData, budget: selectedBudget });
-    setErrors({ ...errors, budget: false });
+    setProjectData({ ...projectData, budget: selectedBudget });
+    setProjectErrors({ ...projectErrors, budget: false });
   };
 
-  const handleDateChange = (e) => { 
+  const handleStartDateChange = (e) => { 
     const { id, value } = e.target; 
-    setFormData({ ...formData, [id]: value }); 
-    setErrors({ ...errors }); 
+    setProjectData({ ...projectData, [id]: value }); 
+    setProjectErrors({ ...projectErrors, start_date: !projectData.start_year || !projectData.start_month || !projectData.start_day }); 
+  };
+  const handleEndDateChange = (e) => { 
+    const { id, value } = e.target; 
+    setProjectData({ ...projectData, [id]: value }); 
+    setProjectErrors({ ...projectErrors, end_date: !projectData.end_year || !projectData.end_month || !projectData.end_day }); 
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const hasErrors = Object.keys(formData).some((key) => !formData[key]);
+  const handlePolygonChange = ({ id, value }) => {
+    setProjectData({ ...projectData, [id]: value }); // Update projectData with new polygon path
+    setProjectErrors({ ...projectErrors, [id]: value === '' }); // Optionally handle errors
+  };
 
-    if (hasErrors) {
-      setErrors({
-        project_name: !formData.project_name,
-        budget: !formData.budget,
-        project_description: !formData.project_description,
-      });
+  const handleSubmitProject = async (e) => {
+    e.preventDefault();
+    if (
+      projectData.project_name &&
+      projectData.budget &&
+      projectData.project_description &&
+      projectData.start_year &&
+      projectData.start_month &&
+      projectData.start_day&&
+      projectData.end_year &&
+      projectData.end_month&& 
+      projectData.end_day &&
+      projectData.polygon_path
+    ) {
+      try {
+        const response = await axiosInstance.post('/api/projects/create/', {
+          project_name: projectData.project_name,
+          budget: projectData.budget,
+          project_description: projectData.project_description,
+          start_date: `${projectData.start_year}-${projectData.start_month}-${projectData.start_day}`,
+          end_date: `${projectData.end_year}-${projectData.end_month}-${projectData.end_day}`,
+          polygon_path: projectData.polygon_path,
+        });
+        setMessage(response.data.message);
+      } catch (error) {
+        setMessage(error.response.data.error);
+      }
+    } else {
       setMessage('Please fill out all fields correctly.');
-      return;
     }
-    try {
-      const response = await axiosInstance.post('/api/projects/create/', {
-        project_name: formData.project_name,
-        budget: formData.budget,
-        project_description: formData.project_description,
-        start_date: `${formData.start_year}-${formData.start_month}-${formData.start_day}`,
-        end_date: `${formData.end_year}-${formData.end_month}-${formData.end_day}`,
-        polygon_path: polygon_path,
-      });
-      setMessage(response.data.message);
-    } catch (error) {
-      setMessage(error.response.data.error);
-    }
-    console.log('Form submitted');
+    console.log('Form submitted')
   };
 
   const handleSubmitSection = async (e) => {
     e.preventDefault();
-    const hasErrors = Object.keys(sectionData).some((key) => !sectionData[key]);
-
-    if (hasErrors) {
-      setSectionErrors({
-        section_name: !sectionData.section_name,
-        section_description: !sectionData.section_description,
-      });
+    if (
+      sectionData.section_name &&
+      sectionData.section_description
+    ) {
+      try {
+        const response = await axiosInstance.post('/api/projects/divide/', {
+          section_name: sectionData.section_name,
+          section_description: sectionData.section_description,
+          polygon_path: sectionData.polygon_path,
+        });
+        setMessage(response.data.message);
+      } catch (error) {
+        setMessage(error.response.data.error);
+      }
+    } else {
       setMessage('Please fill out all fields correctly.');
-      return;
     }
-    try {
-      const response = await axiosInstance.post('/api/projects/divide/', {
-        section_name: sectionData.section_name,
-        section_description: sectionData.section_description,
-        polygon_path: polygon_path,
-      });
-      setMessage(response.data.message);
-    } catch (error) {
-      setMessage(error.response.data.error);
-    }
-    console.log('Form submitted');
+    console.log('Form submitted')
   };
 
   const handleProjectClick = (project) => {
     const encodedProjectName = encodeURIComponent(project.project_name);
 
-    navigate(`/FieldMap/${encodedProjectName}`);
+    navigate(`/FieldMap/${encodedProjectName}/`);
   };
 
   return (
     <ProjectContext.Provider
       value={{
-        formData,
-        polygon_path,
-        errors,
+        projectData,
+        projectErrors,
         sectionData,
         sectionErrors,
         message,
@@ -173,13 +296,16 @@ const ProjectProvider = ({ children }) => {
         totalProjects,
         completedProjects,
         ongoingProjects,
+        workers,
+        fieldData,
         handleChange,
         handleSectionChange,
         handleBudgetClick,
-        handleDateChange,
-        handleSubmit,
+        handleStartDateChange,
+        handleEndDateChange,
+        handleSubmitProject,
         handleSubmitSection,
-        setPolygonPath,
+        handlePolygonChange,
         handleProjectClick
       }}
     >

@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import styled from 'styled-components';
 import { ProjectContext } from '../context/ProjectContext';
+import { useLocation } from 'react-router-dom';
 
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
@@ -24,15 +25,19 @@ const Title = styled.h1`
 `;
 
 const CreateSection = () => {
-  const { sectionData, sectionErrors, handleSectionChange, handleSubmitSection } = useContext(ProjectContext);
+  const location = useLocation();
+  const { sectionData, sectionErrors, handlePolygonChange, handleSectionChange, handleSubmitSection } = useContext(ProjectContext);
+
+  const project_name = location.pathname.split('/')[2]
 
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="Home" path="/Home"></NavigationButton>
+        <NavigationButton label="Map" path={`/FieldMap/${project_name}`}></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row">
-        <MapPolyComponent />
+      <MapPolyComponent id="polygon_path" value={sectionData.polygon_path} onChange={handlePolygonChange}></MapPolyComponent>
+      <Error visible={sectionErrors.polygon_path}>Project Polygon Path is required.</Error>
         <Form onSubmit={handleSubmitSection}>
           <Title>Create Section</Title>
           <Input 

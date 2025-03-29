@@ -40,11 +40,11 @@ const App = () => {
                 <Route path="/WorkerInfo" element={<WorkerInfo />} />
 
                 <Route path="/CreateProject" element={<CreateProject />} />
-                <Route path="/CreateSection" element={<CreateSection />} />
                 <Route path="/EditProfile" element={<EditProfile />} />
 
                 {/* 동적 라우트: project/{project_name} */}
                 <Route path="/FieldMap/:project_name" element={<FieldMap />} />
+                <Route path="/CreateSection/:project_name" element={<CreateSection />} />
 
               </Routes>
           </DeviceProvider>

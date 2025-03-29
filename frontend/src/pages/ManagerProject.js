@@ -34,14 +34,14 @@ const ManagerProject = () => {
       <TopBar>
         {user.role === "manager" ? (
           <>
-            <NavigationButton label="Project" path="/ManagerProject" />
-            <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Report" path="/WorkerReport" />
+            <NavigationButton label="Project" path="/ManagerProject/" />
+            <NavigationButton label="Device" path="/UserDevice/" />
+            <NavigationButton label="Work Info" path="/WorkerInfo/" />
           </>
         ) : (
           <>
-            <NavigationButton label="Device" path="/UserDevice" />
-            <NavigationButton label="Work Report" path="/WorkerReport" />
+            <NavigationButton label="Device" path="/UserDevice/" />
+            <NavigationButton label="Work Info" path="/WorkerInfo/" />
           </>
         )}
       </TopBar>
@@ -55,7 +55,7 @@ const ManagerProject = () => {
           ))}
         </TwoColumnContainer>
         <ButtonContainer>
-          <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProject')}>Create Project</Button>
+          <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProject/')}>Create Project</Button>
           {projects.length > 4 && ( 
             <Button primary width='160px' label={showAll ? 'See Less' : 'See All'} onClick={() => setShowAll(!showAll)}> </Button> 
           )}
