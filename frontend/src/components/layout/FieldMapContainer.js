@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useLocation } from 'react-router-dom';
-import { GoogleMap, LoadScript, MarkerF, Polygon } from '@react-google-maps/api';
+import { GoogleMap, LoadScript, MarkerF, Polygon, InfoWindowF } from '@react-google-maps/api';
 import { ProjectContext } from '../../context/ProjectContext';
 
 import defaultAvatar from '../../assets/image/default-avatar.jpg';
+import WorkerItem from '../common/WorkerItem';
 
 const containerStyle = {
   width: '100%',
@@ -14,15 +15,14 @@ const FieldMapContainer = () => {
   const [currentPosition, setCurrentPosition] = useState(null);
   const [map, setMap] = useState(null);
   const location = useLocation();
+  const [selectedWorker, setSelectedWorker] = useState({});
 
   const { fieldData, workers } = useContext(ProjectContext);
 
-
   useEffect(() => {
     if (location.pathname.startsWith('/FieldMap/') && navigator.geolocation &&
-    fieldData?.polygon_path?.length > 0 && map) {
+      fieldData?.polygon_path?.length > 0 && map) {
 
-      // Calculate bounds based on polygon_path
       const latitudes = fieldData.polygon_path.map((point) => point.lat);
       const longitudes = fieldData.polygon_path.map((point) => point.lng);
 
@@ -34,37 +34,53 @@ const FieldMapContainer = () => {
       const bounds = new window.google.maps.LatLngBounds();
 
       fieldData.polygon_path.forEach((point) => {
-        bounds.extend(point); // Add each point to the bounds
+        bounds.extend(point);
       });
 
-      map.fitBounds(bounds); // Adjust zoom and center to fit the bounds
+      map.fitBounds(bounds);
     }
   }, [location.pathname, fieldData, map]);
+
+  const handleMarkerClick = (worker) => {
+    setSelectedWorker(worker);
+    console.log(worker);
+  };
 
   return (
     <LoadScript googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4">
       <GoogleMap
         mapContainerStyle={containerStyle}
         center={currentPosition}
-        zoom={10} // Default zoom level
+        zoom={10}
         onLoad={(mapInstance) => setMap(mapInstance)}
       >
         {fieldData?.polygon_path?.length > 0 && (
-          <Polygon path={fieldData.polygon_path} options={{ strokeColor: 'blue', fillColor: "lightblue", fillOpacity: 0.2,}} />
+          <Polygon path={fieldData.polygon_path} options={{ strokeColor: 'blue', fillColor: "lightblue", fillOpacity: 0.2 }} />
         )}
         {fieldData?.sections?.length > 0 &&
           fieldData.sections.map((section, index) => (
             <Polygon
               key={index}
               path={section.polygon_path}
-              options={{ strokeColor: 'green', fillColor: "lightgreen", fillOpacity: 0.2,}}
+              options={{ strokeColor: 'green', fillColor: "lightgreen", fillOpacity: 0.2 }}
             />
           ))}
-        
+
         {workers?.length > 0 && workers.map((worker, index) => (
-          <MarkerF key={index} position={worker.location} icon={{url: worker.image_url || defaultAvatar, scaledSize: new window.google.maps.Size(30, 30),}} 
+          <MarkerF
+            key={index}
+            position={worker.location}
+            onClick={() => handleMarkerClick(worker)}
           />
         ))}
+
+        {/* {selectedWorker && (
+          <InfoWindowF position={selectedWorker.location} onCloseClick={() => setSelectedWorker(null)}>
+            <div>
+              <WorkerItem full_name={selectedWorker.full_name} section={selectedWorker.section} steps={selectedWorker.steps} heart_rate={selectedWorker.heart_rate} image_url={selectedWorker.image_url} />
+            </div>
+          </InfoWindowF>
+        )} */}
       </GoogleMap>
     </LoadScript>
   );
