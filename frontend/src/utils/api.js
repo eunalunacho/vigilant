@@ -6,7 +6,7 @@ let csrfToken = null;
 // CSRF 토큰 가져오기 함수
 const fetchCsrfToken = async () => {
   try {
-    const response = await axios.get('http://localhost:8000/api/csrf/', {
+    const response = await axios.get('/api/csrf/', {
       withCredentials: true,
     });
     csrfToken = response.data.csrfToken;
@@ -27,6 +27,9 @@ const axiosInstance = axios.create({
 // 요청 인터셉터 설정 (모든 요청에 CSRF 토큰 적용)
 axiosInstance.interceptors.request.use(
   async (config) => {
+    // 세션 스토리지에 저장된 CSRF 토큰 가져오기
+    csrfToken = sessionStorage.getItem('csrfToken');
+
     // CSRF 토큰이 없으면 가져오기
     if (!csrfToken) {
       console.log("🔄 CSRF 토큰이 없어서 가져오는 중...");
@@ -36,7 +39,6 @@ axiosInstance.interceptors.request.use(
     // CSRF 토큰이 있으면 요청 헤더에 추가
     if (csrfToken) {
       config.headers['X-CSRFToken'] = csrfToken;
-
     } else {
       console.warn("⚠ CSRF 토큰이 없어서 요청을 보내지 않습니다.");
     }
@@ -63,6 +65,6 @@ axiosInstance.interceptors.response.use(
 );
 
 // 애플리케이션이 시작될 때 CSRF 토큰 미리 가져오기
-fetchCsrfToken();
+// fetchCsrfToken();
 
 export { axiosInstance, fetchCsrfToken };
