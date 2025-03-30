@@ -61,7 +61,7 @@ const ImageUploadModal = ({ isOpen, onRequestClose }) => {
         {previewImage && (
           <img
             src={previewImage}
-            alt="Image Preview"
+            alt="Preview"
             style={{
               width: '300px',
               maxWidth: '100%',
