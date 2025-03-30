@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, InfoWindowF } from 'react';
 import { useLocation } from 'react-router-dom';
-import { GoogleMap, LoadScript, MarkerF, Polygon, InfoWindowF } from '@react-google-maps/api';
+import { GoogleMap, LoadScript, MarkerF, Polygon } from '@react-google-maps/api';
 import { ProjectContext } from '../../context/ProjectContext';
+import { CCTVContext } from '../../context/CCTVContext';
 
-import defaultAvatar from '../../assets/image/default-avatar.jpg';
-import WorkerItem from '../common/WorkerItem';
+// import defaultAvatar from '../../assets/image/default-avatar.jpg';
+// import WorkerItem from '../common/WorkerItem';
 
 const containerStyle = {
   width: '100%',
@@ -18,6 +19,7 @@ const FieldMapContainer = () => {
   const [selectedWorker, setSelectedWorker] = useState({});
 
   const { fieldData, workers } = useContext(ProjectContext);
+  const { cctvs } = useContext(CCTVContext);
 
   useEffect(() => {
     if (location.pathname.startsWith('/FieldMap/') && navigator.geolocation &&
@@ -66,13 +68,27 @@ const FieldMapContainer = () => {
             />
           ))}
 
+        {cctvs?.length > 0 && cctvs.map((cctv, index) => (
+          <MarkerF
+            key={index}
+            position={cctv.cctv_location}
+            onClick={() => handleMarkerClick(cctv)}
+            icon={{
+              url: `http://maps.google.com/mapfiles/ms/icons/blue-dot.png`, // 기본 빨간색 마커
+            }}
+          />
+        ))}
+
         {workers?.length > 0 && workers.map((worker, index) => (
           <MarkerF
             key={index}
             position={worker.location}
             onClick={() => handleMarkerClick(worker)}
+            icon={{
+              url: `http://maps.google.com/mapfiles/ms/icons/red-dot.png`, // 기본 빨간색 마커
+            }}
           />
-        ))}
+        ))} 
 
         {/* {selectedWorker && (
           <InfoWindowF position={selectedWorker.location} onCloseClick={() => setSelectedWorker(null)}>

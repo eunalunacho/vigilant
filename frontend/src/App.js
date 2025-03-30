@@ -5,6 +5,7 @@ import { ProjectProvider } from './context/ProjectContext';
 import { DeviceProvider } from './context/DeviceContext';
 import { EditProfileProvider } from './context/EditProfileContext';
 import { UserInfoProvider } from './context/UserInfoContext';    
+import { CCTVProvider } from './context/CCTVContext';
 import GlobalStyles from './styles/GlobalStyles';
 
 /* Home */
@@ -20,6 +21,7 @@ import CreateSection from './pages/CreateSection';
 import EditProfile from './pages/EditProfile';
 import WorkerInfo from './pages/WorkerInfo';
 import FieldMap from './pages/FieldMap';
+import CCTVMonitor from './pages/CCTVMonitor';
 
 const App = () => {
   return (
@@ -29,6 +31,7 @@ const App = () => {
         <EditProfileProvider>
           <ProjectProvider>
           <DeviceProvider>
+          <CCTVProvider>
             <GlobalStyles />
               <Routes>
                 <Route path="/LogIn" element={<LogIn />} />
@@ -45,8 +48,10 @@ const App = () => {
                 {/* 동적 라우트: project/{project_name} */}
                 <Route path="/FieldMap/:project_name" element={<FieldMap />} />
                 <Route path="/CreateSection/:project_name" element={<CreateSection />} />
+                <Route path="/CCTVMonitor/:project_name" element={<CCTVMonitor />} />
 
               </Routes>
+          </CCTVProvider>
           </DeviceProvider>
           </ProjectProvider>
         </EditProfileProvider>
