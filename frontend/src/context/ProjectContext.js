@@ -24,7 +24,7 @@ const ProjectProvider = ({ children }) => {
       fetchFieldData(decodeURIComponent(location.pathname.split('/')[2]));
     }
     else if(
-      location.pathname.startsWith('/CCTVMonitoring/') || location.pathname.startsWith('/WorkerInfo/') 
+      location.pathname.startsWith('/CCTVMonitor/') || location.pathname.startsWith('/WorkerInfo/') 
     ){
       console.log(decodeURIComponent(location.pathname.split('/')[2]))
       setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));

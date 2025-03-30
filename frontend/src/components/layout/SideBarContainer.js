@@ -9,7 +9,7 @@ const StyledContainer = styled.div`
   width: 320px;
   height: 100vh;
   flex-shrink: 0;
-  padding: 60px 20px 20px 20px;
+  padding: 20px 20px 20px 20px;
   background-color:rgba(0, 0, 0, 0.05);
   display: flex; 
   flex-direction: column; 
