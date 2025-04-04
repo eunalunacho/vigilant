@@ -33,11 +33,11 @@ const Workers = () => {
     <BaseContainer>
       <TopBar>
         <NavigationButton label="Home" path="/ManagerProject/" />
-        <NavigationButton label="Map" path={`/FieldMap/${project_name}`} />
-        <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}`} />
-        <NavigationButton label="Workers" path={`/Workers/${project_name}`} />
-        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}`} />
-        <NavigationButton label="Setting" path={`/Settings/${project_name}`} />
+        <NavigationButton label="Map" path={`/FieldMap/${project_name}/`} />
+        <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}/`} />
+        <NavigationButton label="Workers" path={`/Workers/${project_name}/`} />
+        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}/`} />
+        <NavigationButton label="Settings" path={`/Settings/${project_name}/`} />
       </TopBar>
       <SectionContainer flexDirection='column'>
         <TwoColumnContainer>

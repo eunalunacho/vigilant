@@ -33,7 +33,7 @@ const CreateSection = () => {
   return (
     <BaseContainer>
       <TopBar>
-        <NavigationButton label="Map" path={`/FieldMap/${project_name}`}></NavigationButton>
+        <NavigationButton label="Map" path={`/FieldMap/${project_name}/`}></NavigationButton>
       </TopBar>
       <FormContainer flexDirection="row">
       <MapPolyComponent id="polygon_path" value={sectionData.polygon_path} onChange={handlePolygonChange}></MapPolyComponent>

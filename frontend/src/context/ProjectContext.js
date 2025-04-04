@@ -36,6 +36,13 @@ const ProjectProvider = ({ children }) => {
       setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
       fetchfieldAccidentData(decodeURIComponent(location.pathname.split('/')[2]));
     }
+    else if(
+      location.pathname.startsWith('/Settings/')
+    ){
+      console.log(decodeURIComponent(location.pathname.split('/')[2]))
+      fetchFieldData(decodeURIComponent(location.pathname.split('/')[2]));
+      setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
+    }
   }, [location.pathname]);
 
 
