@@ -33,7 +33,7 @@ const CCTVMonitor = () => {
         <SideBarContainer />
         <SectionContainer flexDirection='column' title="CCTV" padding="2% 2%">
           <TwoColumnContainer>
-            {cctvs.map((cctv, index) => (
+            {Array.isArray(cctvs) && cctvs.map((cctv, index) => (
               <CCTVStreamComponent key={index} cctv_url={cctv.cctv_url} cctv_name={cctv.cctv_name}></CCTVStreamComponent>
             ))}
           </TwoColumnContainer>

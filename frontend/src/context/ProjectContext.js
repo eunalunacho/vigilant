@@ -24,10 +24,17 @@ const ProjectProvider = ({ children }) => {
       fetchFieldData(decodeURIComponent(location.pathname.split('/')[2]));
     }
     else if(
-      location.pathname.startsWith('/CCTVMonitor/') || location.pathname.startsWith('/WorkerInfo/') 
+      location.pathname.startsWith('/CCTVMonitor/')
     ){
       console.log(decodeURIComponent(location.pathname.split('/')[2]))
       setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
+    }
+    else if(
+      location.pathname.startsWith('/Workers/')
+    ){
+      console.log(decodeURIComponent(location.pathname.split('/')[2]))
+      setupWebSocket(decodeURIComponent(location.pathname.split('/')[2]));
+      fetchfieldAccidentData(decodeURIComponent(location.pathname.split('/')[2]));
     }
   }, [location.pathname]);
 
@@ -82,6 +89,12 @@ const ProjectProvider = ({ children }) => {
   const [totalProjects, setTotalProjects] = useState(0);
   const [completedProjects, setCompletedProjects] = useState(0);
   const [ongoingProjects, setOngoingProjects] = useState(0);
+  const [activityTrend, setActivityTrend] = useState([]);
+  const [accidentTrend, setAccidentTrend] = useState([]);
+  const [accidentCount, setAccidentCount] = useState({
+    fall_count: '',
+    fire_count: '',
+  });
   
   const fetchProjectsData = async () => {
     try {
@@ -105,6 +118,47 @@ const ProjectProvider = ({ children }) => {
       setCompletedProjects(2);
       setOngoingProjects(4);
     } 
+  };
+
+  const fetchfieldAccidentData = async (project_name) => {
+    try{
+      const response = await axiosInstance.get('/api/field/accidentRecord/',
+        { project_name: project_name });
+        setActivityTrend(response.data.activity_trend);
+        setAccidentTrend(response.data.accident_Trend);
+        setAccidentCount(response.data.accidentCount);
+    } catch (error){
+      console.error('Error fetching field accident record data:', error);
+      // 임시 데이터 설정
+      setActivityTrend([
+        { "date": "2023-09-01", "steps": 45670 },
+        { "date": "2023-09-02", "steps": 12340 },
+        { "date": "2023-09-03", "steps": 78900 },
+        { "date": "2023-09-04", "steps": 56780 },
+        { "date": "2023-09-05", "steps": 23450 },
+        { "date": "2023-09-06", "steps": 34560 },
+        { "date": "2023-09-07", "steps": 67890 },
+        { "date": "2023-09-08", "steps": 12340 },
+        { "date": "2023-09-09", "steps": 89010 },
+        { "date": "2023-09-10", "steps": 45670 }
+      ]);
+      setAccidentTrend([
+        { "date": "2023-09-01", "accidents": 0 },
+        { "date": "2023-09-02", "accidents": 2 },
+        { "date": "2023-09-03", "accidents": 1 },
+        { "date": "2023-09-04", "accidents": 0 },
+        { "date": "2023-09-05", "accidents": 1 },
+        { "date": "2023-09-06", "accidents": 1 },
+        { "date": "2023-09-07", "accidents": 4 },
+        { "date": "2023-09-08", "accidents": 6 },
+        { "date": "2023-09-09", "accidents": 4 },
+        { "date": "2023-09-10", "accidents": 0 }
+      ]);
+      setAccidentCount({
+        fall_count: 5,
+        fire_count: 12,
+      });
+    }
   };
 
   const fetchFieldData = async (project_name) => {
@@ -165,7 +219,7 @@ const ProjectProvider = ({ children }) => {
       try {
         const data = JSON.parse(event.data);
         console.log('Received WebSocket data:', data);
-        setWorkers(data)
+        setWorkers(data);
       } catch (error) {
         console.error('Error parsing WebSocket message:', error);
       }
@@ -173,16 +227,18 @@ const ProjectProvider = ({ children }) => {
 
     wsRef.current.onerror = (error) => {
       console.error('WebSocket error:', error);
-      setWorkers([
-        { "full_name": "worker A", "steps": 4567, "heart_rate": 80, "location": {lat: 37.53936, lng: 127.0780,}, "section": "section A", "image_url": false },
-        { "full_name": "worker B", "steps": 1234, "heart_rate": 86, "location": {lat: 37.53935, lng: 127.0779,}, "section": "section B", "image_url": false },
-        { "full_name": "worker C", "steps": 7890, "heart_rate": 78, "location": {lat: 37.54134, lng: 127.0795,}, "section": "section C", "image_url": false },
-        { "full_name": "worker D", "steps": 5678, "heart_rate": 89, "location": {lat: 37.54185, lng: 127.0780,}, "section": "section D", "image_url": false },
-        { "full_name": "worker E", "steps": 2345, "heart_rate": 79, "location": {lat: 37.54247, lng: 127.0758,}, "section": "section E", "image_url": false },
-        { "full_name": "worker F", "steps": 3456, "heart_rate": 77, "location": {lat: 37.54247, lng: 127.0773,}, "section": "section F", "image_url": false },
-        { "full_name": "worker G", "steps": 6789, "heart_rate": 95, "location": {lat: 37.54257, lng: 127.0766,}, "section": "section G", "image_url": false },
-        { "full_name": "worker H", "steps": 1234, "heart_rate": 97, "location": {lat: 37.54309, lng: 127.0772,}, "section": "section H", "image_url": false },
-      ]); // 임시 데이터 설정
+      setWorkers(
+        [
+          { full_name: "worker A", current_steps: 4567, heart_rate: 80, location: {lat: 37.53936, lng: 127.0780,}, section: "section A", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker B", current_steps: 1234, heart_rate: 86, location: {lat: 37.53935, lng: 127.0779,}, section: "section B", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker C", current_steps: 7890, heart_rate: 78, location: {lat: 37.54134, lng: 127.0795,}, section: "section C", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker D", current_steps: 5678, heart_rate: 89, location: {lat: 37.54185, lng: 127.0780,}, section: "section D", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker E", current_steps: 2345, heart_rate: 79, location: {lat: 37.54247, lng: 127.0758,}, section: "section E", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker F", current_steps: 3456, heart_rate: 77, location: {lat: 37.54247, lng: 127.0773,}, section: "section F", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker G", current_steps: 6789, heart_rate: 95, location: {lat: 37.54257, lng: 127.0766,}, section: "section G", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+          { full_name: "worker H", current_steps: 1234, heart_rate: 97, location: {lat: 37.54309, lng: 127.0772,}, section: "section H", image_url: false, steps_sequence: [{ date: "2023-09-01", steps: 4567 }, { date: "2023-09-02", steps: 1234 }, { date: "2023-09-03", steps: 7890 }, { date: "2023-09-04", steps: 5678 }, { date: "2023-09-05", steps: 2345 }, { date: "2023-09-06", steps: 3456 }, { date: "2023-09-07", steps: 6789 }, { date: "2023-09-08", steps: 1234 }, { date: "2023-09-09", steps: 8901 }, { date: "2023-09-10", steps: 4567 }]},
+        ]
+      ); // 임시 데이터 설정
     };
 
     wsRef.current.onclose = () => {
@@ -298,6 +354,9 @@ const ProjectProvider = ({ children }) => {
         ongoingProjects,
         workers,
         fieldData,
+        activityTrend,
+        accidentTrend,
+        accidentCount,
         handleChange,
         handleSectionChange,
         handleBudgetClick,

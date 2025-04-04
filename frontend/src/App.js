@@ -22,6 +22,7 @@ import EditProfile from './pages/EditProfile';
 import WorkerInfo from './pages/WorkerInfo';
 import FieldMap from './pages/FieldMap';
 import CCTVMonitor from './pages/CCTVMonitor';
+import Workers from './pages/Workers';
 
 const App = () => {
   return (
@@ -49,6 +50,7 @@ const App = () => {
                 <Route path="/FieldMap/:project_name" element={<FieldMap />} />
                 <Route path="/CreateSection/:project_name" element={<CreateSection />} />
                 <Route path="/CCTVMonitor/:project_name" element={<CCTVMonitor />} />
+                <Route path="/Workers/:project_name" element={<Workers/>} />
 
               </Routes>
           </CCTVProvider>
