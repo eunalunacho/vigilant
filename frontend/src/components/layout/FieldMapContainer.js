@@ -7,6 +7,8 @@ import { CCTVContext } from '../../context/CCTVContext';
 // import defaultAvatar from '../../assets/image/default-avatar.jpg';
 // import WorkerItem from '../common/WorkerItem';
 
+const apiKey = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
+
 const containerStyle = {
   width: '100%',
   height: '100vh',
@@ -49,7 +51,7 @@ const FieldMapContainer = () => {
   };
 
   return (
-    <LoadScript googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4">
+    <LoadScript googleMapsApiKey={apiKey}>
       <GoogleMap
         mapContainerStyle={containerStyle}
         center={currentPosition}
