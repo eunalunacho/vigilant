@@ -104,4 +104,13 @@ class GetCSRFTokenView(APIView):
     
     def get(self, request):
         csrf_token = get_token(request)
-        return Response({'csrfToken': csrf_token})
+        response = Response({'csrfToken': csrf_token})
+        
+        response.set_cookie(
+            key='csrftoken',
+            value=csrf_token,
+            httponly=True,  
+            secure=False,   # 개발 환경에서는 False, 배포 시 True
+            samesite='None'  
+        )
+        return response

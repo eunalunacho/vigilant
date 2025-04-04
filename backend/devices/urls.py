@@ -3,5 +3,5 @@ from .views import GetDeviceView
 
 app_name = 'devices'
 urlpatterns = [
-  path('', GetDeviceView.as_view, name='get'),
+  path('', GetDeviceView.as_view(), name='get'),
 ]
