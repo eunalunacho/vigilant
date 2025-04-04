@@ -43,12 +43,12 @@ const Workers = () => {
         <TwoColumnContainer>
           <TwoColumnItem>
             <GraphContainer name="Worker's Active Trend" description="Show all workers total activity based on steps data">
-              <LineGraph data={activityTrend} xdataKey="date" ydataKey="steps" />
+              <LineGraph data={activityTrend} xdataKey="date" ydataKey="steps" fontSize={12}/>
             </GraphContainer>
           </TwoColumnItem>
           <TwoColumnItem>
             <GraphContainer name="Safety Accident Trend" description="Show total safety accident trend">
-              <BarGraph data={accidentTrend} xdataKey="date" ydataKey="accidents" />
+              <BarGraph data={accidentTrend} xdataKey="date" ydataKey="accidents" fontSize={12}/>
             </GraphContainer>
           </TwoColumnItem>
         </TwoColumnContainer>

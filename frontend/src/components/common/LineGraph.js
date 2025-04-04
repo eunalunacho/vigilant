@@ -8,7 +8,7 @@ const LineGraph = ({ data, xdataKey, ydataKey, height = 250, fontSize = 16, show
   <ResponsiveContainer width="100%" height={height}>
     <LineChart
       data={data}
-      margin={{ top: 20, right: 20, left: 0, bottom: 0 }}
+      margin={{ top: 20, right: 20, left: 5, bottom: 0 }}
     >
       <CartesianGrid strokeDasharray="3 3" />
       <XAxis dataKey={xdataKey} tick={{ fontSize }} />

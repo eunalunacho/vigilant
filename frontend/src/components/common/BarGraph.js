@@ -5,7 +5,7 @@ const BarGraph = ({ data, xdataKey, ydataKey, height = 250, fontSize = 16, showL
   <ResponsiveContainer width="100%" height={height}>
     <BarChart
       data={data}
-      margin={{ top: 20, right: 20, left: 0, bottom: 0 }}
+      margin={{ top: 20, right: 20, left: 5, bottom: 0 }}
     >
       <CartesianGrid strokeDasharray="3 3" />
       <XAxis dataKey={xdataKey} tick={{ fontSize }} />
