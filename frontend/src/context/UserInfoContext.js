@@ -67,7 +67,7 @@ const UserInfoProvider = ({ children }) => {
       });
     }
   };    
-
+  
   // 기기 정보 가져오기
   const fetchUserDeviceInfo = async () => {
     try {

@@ -24,7 +24,7 @@ const SideBarContainer = () => {
   return (
     <StyledContainer>
       {workers.map((worker, index) => (
-        <WorkerItem key={index} full_name={worker.full_name} section={worker.section} steps={worker.steps} heart_rate={worker.heart_rate} image_url={worker.image_url} />
+        <WorkerItem key={index} full_name={worker.full_name} section={worker.section} steps={worker.current_steps} heart_rate={worker.heart_rate} image_url={worker.image_url} />
       ))}
     </StyledContainer>
   ); 

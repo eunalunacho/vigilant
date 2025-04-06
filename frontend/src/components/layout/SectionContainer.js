@@ -3,7 +3,6 @@ import styled from 'styled-components';
 const StyledContainer = styled.div`
   width: 100%;
   max-width: 100vw;
-  max-height: 100vh;
   padding: ${(props) => props.$padding || '2% 15%'};
   display: flex;
   flex-direction: ${(props) => props.$flexDirection || 'column'};
@@ -11,6 +10,7 @@ const StyledContainer = styled.div`
   justify-content: center;
   gap: ${(props) => props.$gap || '24px 24px'};
   box-sizing: border-box;
+  overflow: auto;
 `;
 
 const Title = styled.h1`

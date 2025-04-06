@@ -2,6 +2,9 @@ import React, { createContext, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { axiosInstance } from '../utils/api';
 
+const cctvURL1 = process.env.REACT_APP_CCTV_CAM1_URL
+const cctvURL2 = process.env.REACT_APP_CCTV_CAM2_URL
+
 const CCTVContext = createContext();
 
 const CCTVProvider = ({ children }) => {
@@ -32,8 +35,7 @@ const CCTVProvider = ({ children }) => {
   const fetchCCTVData = async (project_name) => {
     try {
       const response = await axiosInstance.get('/api/field/cctvs/',
-        { project_name: project_name }
-      );
+        { project_name: project_name });
       setCctvs(response.data.cctv_data);
     } catch (error) {
       console.error('Error fetching cctv data:', error);
@@ -41,12 +43,12 @@ const CCTVProvider = ({ children }) => {
       setCctvs([
         {
           cctv_name: 'College of Engineering',
-          cctv_url: 'http://192.168.45.96/mjpeg/1',
+          cctv_url: {cctvURL1},
           cctv_location: {lat: 37.541574, lng: 127.079204}
         },
         {
           cctv_name: 'Sangheo Laboratory',
-          cctv_url: 'http://192.168.45.182/mjpeg/1',
+          cctv_url: {cctvURL2},
           cctv_location: {lat: 37.544378, lng: 127.075185}
         }
       ]);
@@ -89,7 +91,6 @@ const CCTVProvider = ({ children }) => {
         cctvErrors,
         cctvs,
         message,
-        fetchCCTVData,
         handleChange,
         handleSubmitCCTV
       }}

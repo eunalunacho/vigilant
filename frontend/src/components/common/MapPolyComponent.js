@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { GoogleMap, LoadScript, MarkerF, StandaloneSearchBox, Polygon,} from "@react-google-maps/api";
 
+const apiKey = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
+
 // Define libraries as a static constant outside the component
 const libraries = ["places"];
 
@@ -122,7 +124,7 @@ const MapPolyComponent = ({ id, value, onChange }) => {
 
   return (
     <LoadScript
-      googleMapsApiKey="AIzaSyCuEJhyv5N1zWh-PQW8RLecdim8rbd_2i4"
+      googleMapsApiKey={apiKey}
       libraries={libraries} // Pass static libraries constant here
     >
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>

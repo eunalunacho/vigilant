@@ -23,17 +23,17 @@ const CCTVMonitor = () => {
     <BaseContainer>
       <TopBar>
         <NavigationButton label="Home" path="/ManagerProject/" />
-        <NavigationButton label="Map" path={`/FieldMap/${project_name}`} />
-        <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}`} />
-        <NavigationButton label="Workers" path={`/Workers/${project_name}`} />
-        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}`} />
-        <NavigationButton label="Setting" path={`/Settings/${project_name}`} />
+        <NavigationButton label="Map" path={`/FieldMap/${project_name}/`} />
+        <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}/`} />
+        <NavigationButton label="Workers" path={`/Workers/${project_name}/`} />
+        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}/`} />
+        <NavigationButton label="Settings" path={`/Settings/${project_name}/`} />
       </TopBar>
       <SectionContainer flexDirection="row" padding="0% 0%" gap="0px 0px">
         <SideBarContainer />
         <SectionContainer flexDirection='column' title="CCTV" padding="2% 2%">
           <TwoColumnContainer>
-            {cctvs.map((cctv, index) => (
+            {Array.isArray(cctvs) && cctvs.map((cctv, index) => (
               <CCTVStreamComponent key={index} cctv_url={cctv.cctv_url} cctv_name={cctv.cctv_name}></CCTVStreamComponent>
             ))}
           </TwoColumnContainer>
