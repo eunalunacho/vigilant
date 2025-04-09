@@ -7,7 +7,7 @@ User = get_user_model()
 
 class FieldStaffModel(models.Model):
     class Meta: # 데이터베이스 모델 정보가 담긴 공간 
-        db_table = "fieldstaff"
+        db_table = "staff"
     
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="fieldstaff_profile")
     age = models.IntegerField(verbose_name="age")
@@ -31,7 +31,7 @@ class FieldStaffModel(models.Model):
 
 class FieldStaffDailyStats(models.Model):
     class Meta: # 데이터베이스 모델 정보가 담긴 공간 
-        db_table = "fieldstaffdaily"
+        db_table = "daily_stats"
         
     fieldstaff = models.ForeignKey(FieldStaffModel, on_delete=models.CASCADE, related_name="daily_stats")
     date = models.DateField(auto_now_add=True, verbose_name="added_date")  # 데이터 기록 날짜

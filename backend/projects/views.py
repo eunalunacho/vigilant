@@ -2,7 +2,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .serializers import ProjectSerializer, SectionSerializer
-from .models import ProjectModel
+from .models import ProjectModel, SectionModel
 from users.permissions import IsManager
 
 
@@ -51,4 +51,34 @@ class DivideProjectView(APIView):
             return Response({"message": "success"}, status=status.HTTP_201_CREATED)
         print(serializer.errors)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
+
+
+class GetPolygonView(APIView):
+    # permission_classes = [IsManager]
+
+    def get(self, request):
+        project_name = request.GET.get('project_name')
+
+        if not project_name:
+            return Response({"error": "project_name is required"}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            project = ProjectModel.objects.get(project_name=project_name)
+        except ProjectModel.DoesNotExist:
+            return Response({"error": "Project not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+        sections = SectionModel.objects.filter(project_name=project_name)
+        section_data = [
+            {
+                "section_name": section.project_name,  
+                "polygon_path": section.polygon_path
+            }
+            for section in sections
+        ]
+
+        return Response({
+            "project_name" : project_name,
+            "project_polygon": project.polygon_path,
+            "section_polygons": section_data
+        }, status=status.HTTP_200_OK)

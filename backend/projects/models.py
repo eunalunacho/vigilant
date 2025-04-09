@@ -58,6 +58,7 @@ class SectionModel(models.Model):
         
     section_name = models.CharField(max_length=255, verbose_name="Project Name")
     section_description = models.TextField(verbose_name="Project Description")  # 긴 텍스트
+    project_name = models.CharField(max_length=255, verbose_name="Project Name")
     polygon_path = models.JSONField(verbose_name="Polygon Path")  # JSON
     
     def __str__(self):

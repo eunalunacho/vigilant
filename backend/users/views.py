@@ -58,7 +58,7 @@ class GetLoginInfoView(APIView):
 
 
 class EditProfileView(APIView):
-    permission_classes = [IsAuthenticated]
+    # permission_classes = [IsAuthenticated]
     
     # 프로필 수정할 때 기존 정보 불러오기
 #   def get(self, request):

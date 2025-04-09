@@ -32,6 +32,7 @@ urlpatterns = [
     path('api/projects/', include('projects.urls')),
     path('api/fieldstaff/', include('fieldstaff.urls')),
     path('api/devices/', include('devices.urls')),
+    path('api/cctvs/', include('cctvs.urls')),
 ]
 
 # 개발 환경에서만 미디어 파일에 직접 접근 
