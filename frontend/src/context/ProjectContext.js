@@ -129,7 +129,7 @@ const ProjectProvider = ({ children }) => {
 
   const fetchfieldAccidentData = async (project_name) => {
     try{
-      const response = await axiosInstance.get('/api/field/accidentRecord/',
+      const response = await axiosInstance.get('/api/fieldstaff/dailyRecord/',
         { project_name: project_name });
         setActivityTrend(response.data.activity_trend);
         setAccidentTrend(response.data.accident_Trend);
@@ -170,7 +170,7 @@ const ProjectProvider = ({ children }) => {
 
   const fetchFieldData = async (project_name) => {
     try {
-      const response = await axiosInstance.get('/api/projects/',
+      const response = await axiosInstance.get('/api/projects/polygon/',
         { project_name: project_name });
         setFieldData(response.data.field_data);
     } catch (error) {

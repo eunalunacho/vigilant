@@ -71,7 +71,7 @@ const UserInfoProvider = ({ children }) => {
   // 기기 정보 가져오기
   const fetchUserDeviceInfo = async () => {
     try {
-      const response = await axiosInstance.get('/api/devices/');
+      const response = await axiosInstance.get('api/devices/connected/');
       setUserDevice({
         device_name: response.data.device_name,
         battery: response.data.battery,
