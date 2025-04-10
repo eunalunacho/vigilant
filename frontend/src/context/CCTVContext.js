@@ -34,7 +34,7 @@ const CCTVProvider = ({ children }) => {
 
   const fetchCCTVData = async (project_name) => {
     try {
-      const response = await axiosInstance.get('/api/field/cctvs/',
+      const response = await axiosInstance.get('/api/cctvs/',
         { project_name: project_name });
       setCctvs(response.data.cctv_data);
     } catch (error) {
@@ -69,7 +69,7 @@ const CCTVProvider = ({ children }) => {
       cctvData.cctv_location
     ) {
       try {
-        const response = await axiosInstance.post('/api/field/cctvs/', {
+        const response = await axiosInstance.post('/api/cctvs/create/', {
           cctv_name: cctvData.cctv_name,
           cctv_url: cctvData.cctv_url,
           cctv_location: cctvData.cctv_location,
