@@ -43,12 +43,12 @@ const CCTVProvider = ({ children }) => {
       setCctvs([
         {
           cctv_name: 'College of Engineering',
-          cctv_url: {cctvURL1},
+          cctv_url: cctvURL1,
           cctv_location: {lat: 37.541574, lng: 127.079204}
         },
         {
           cctv_name: 'Sangheo Laboratory',
-          cctv_url: {cctvURL2},
+          cctv_url: cctvURL2,
           cctv_location: {lat: 37.544378, lng: 127.075185}
         }
       ]);
