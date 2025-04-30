@@ -12,11 +12,12 @@ class AccidentModel(models.Model):
         ('fire', '화재'),
     ]
     
-    fieldstaff = models.ForeignKey(FieldStaffModel, on_delete=models.CASCADE, related_name="accidents")
+    field_staff = models.ForeignKey(FieldStaffModel, on_delete=models.CASCADE, related_name="accidents")
     project = models.ForeignKey(ProjectModel, on_delete=models.CASCADE, related_name="accidents")
     accident_type = models.CharField(max_length=25, choices=ACCIDENT_CHOICES, verbose_name="Accident Type")
     latitude = models.FloatField(null=True, blank=True)
     longitude = models.FloatField(null=True, blank=True)
-    occurred_date = models.DateTimeField(default=timezone.now, verbose_name="Occured Date")
+    occurred_at = models.DateTimeField(default=timezone.now, verbose_name="Occured Date")
+    description = models.TextField(verbose_name="Accident Description")
     # section = 
     

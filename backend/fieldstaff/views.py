@@ -10,42 +10,8 @@ from projects.models import ProjectModel
 from accidents.models import AccidentModel
 from datetime import timedelta, date
 
-class GetTodayStepsView(APIView):
-    # permission_classes = [IsAuthenticated]
 
-    def get(self, request):
-        user = request.user
-        
-        try:
-            fieldstaff = FieldStaffModel.objects.get(user=user)
-        except FieldStaffModel.DoesNotExist:
-            return Response({"error": "Field staff profile not found."}, status=status.HTTP_404_NOT_FOUND)
-
-        return Response({
-            "steps": fieldstaff.today_steps
-        }, status=status.HTTP_200_OK)
-        
-        
-        
-class GetTodayHrtrateView(APIView):
-    # permission_classes = [IsAuthenticated]
-
-    def get(self, request):
-        user = request.user
-        
-        try:
-            fieldstaff = FieldStaffModel.objects.get(user=user)
-        except FieldStaffModel.DoesNotExist:
-            return Response({"error": "Field staff profile not found."}, status=status.HTTP_404_NOT_FOUND)
-
-        return Response({
-            "heart_rate": fieldstaff.today_avg_heart_rate
-        }, status=status.HTTP_200_OK)
-            
-    
-    
 class GetStepSeqView(APIView):
-    # permission_classes = [IsAuthenticated]
 
     def get(self, request):
         user = request.user
@@ -57,8 +23,7 @@ class GetStepSeqView(APIView):
 
         end_date = date.today()
         start_date = end_date - timedelta(days=9)
-
-        # 걸음 수 
+ 
         stats_qs = FieldStaffDailyStats.objects.filter(
             fieldstaff=fieldstaff,
             date__range=(start_date, end_date)
@@ -74,11 +39,9 @@ class GetStepSeqView(APIView):
 
         return Response(step_sequence, status=status.HTTP_200_OK)
     
-    
-    
+      
 class GetProjRecordView(APIView):
-
-    # permission_classes = [IsAuthenticated]
+    # permission_classes = [IsManager]
 
     def get(self, request):
         user = request.user
