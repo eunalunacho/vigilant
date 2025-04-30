@@ -11,7 +11,9 @@ ENV PYTHONUNBUFFERED 1
 RUN apk update
 RUN apk add postgresql-dev gcc python3-dev musl-dev zlib-dev jpeg-dev
 
-COPY ./usr/src/app/
+# COPY ./usr/src/app/
+
+CMD ["gunicorn", "myproject.wsgi:application", "--bind", "0.0.0.0:8000"]
 
 # install dependencies
 RUN pip install --upgrade pip

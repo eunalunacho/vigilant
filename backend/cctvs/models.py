@@ -11,14 +11,14 @@ class CctvModel(models.Model):
         ("disconnected", "Disconnected"),
     ]
         
-    device_id = models.CharField(max_length=50, unique=True, verbose_name="device_id")  
-    cctv_name = models.CharField(max_length=50, unique=True, verbose_name="cctv_name")
-    cctv_url = models.CharField(max_length=100, unique=True, verbose_name="cctv_url")
-    start_date = models.DateField(default=datetime.date.today, verbose_name="start_date")
+    serial_number = models.CharField(max_length=50, unique=True, verbose_name="device_id")  
+    name = models.CharField(max_length=50, unique=True, verbose_name="cctv_name")
+    project = models.ForeignKey(ProjectModel, on_delete=models.CASCADE, related_name="cctvs", null=True, blank=True)
+    stream_url	 = models.CharField(max_length=100, unique=True, verbose_name="cctv_url")
+    updated_at = models.DateField(default=datetime.date.today, verbose_name="start_date")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="disconnected", verbose_name="status")
-    cctv_location = models.JSONField(verbose_name="cctv_location")
-    connected_project = models.ForeignKey(ProjectModel, on_delete=models.CASCADE, related_name="cctvs", null=True, blank=True)
+    location = models.JSONField(verbose_name="cctv_location")
     
 
     def __str__(self):
-        return f"{self.cctv_name}"
+        return f"{self.name}({self.serial_number})"

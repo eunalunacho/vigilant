@@ -44,7 +44,7 @@ class UserModel(AbstractUser):
     birth_date = models.DateField(null=False, verbose_name='Birth')
     role = models.CharField(max_length=50, null=False, verbose_name='Role')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='Updated At')
-    image = models.ImageField(upload_to='user_images/', null=True, blank=True)
+    profile_image = models.ImageField(upload_to='user_images/', null=True, blank=True)
     
     # 사용하지 않는 기본 column 비활성화 
     first_name = None

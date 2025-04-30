@@ -2,20 +2,19 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .serializers import CctvModelSerializer
-from models import CctvModel
-from rest_framework.permissions import IsAuthenticated
+from .models import CctvModel
+
 
 class GetCctvView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         cctv = CctvModel.objects.all()
         serializer = CctvModelSerializer(cctv, many=True)
         
         cctv_data = [
-            {"cctv_name": cctv["cctv_name"], 
-             "cctv_url": cctv["cctv_url"], 
-             "cctv_location":  cctv["cctv_location"]
+            {"cctv_name": cctv["name"], 
+             "cctv_url": cctv["stream_url"], 
+             "cctv_location":  cctv["location"]
              }
             for cctv in serializer.data
         ]
