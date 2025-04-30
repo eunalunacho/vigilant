@@ -12,10 +12,10 @@ class ProjectModel(models.Model):
         ('pending', '대기 중'),
     ]
     
-    project_name = models.CharField(max_length=255, verbose_name="Project Name")
+    name = models.CharField(max_length=255, verbose_name="Project Name")
     budget = models.CharField(max_length=25,verbose_name="Budget")
-    project_description = models.TextField(verbose_name="Project Description")  # 긴 텍스트
-    polygon_path = models.JSONField(verbose_name="Polygon Path")  # JSON
+    description = models.TextField(verbose_name="Project Description")  # 긴 텍스트
+    area_polygon = models.JSONField(verbose_name="Polygon Path")  # JSON
     start_date = models.DateField(default=datetime.date.today, verbose_name="Start Date")
     end_date = models.DateField(verbose_name="End Date", blank=True, null=True)
     status = models.CharField(max_length=25, choices=STATUS_CHOICES, default='pending', verbose_name="Status")
@@ -48,7 +48,7 @@ class ProjectModel(models.Model):
             
 
     def __str__(self):
-        return self.project_name
+        return self.name
     
 
 
@@ -56,10 +56,10 @@ class SectionModel(models.Model):
     class Meta: # 데이터베이스 모델 정보가 담긴 공간 
         db_table = "sections"
         
-    section_name = models.CharField(max_length=255, verbose_name="Project Name")
-    section_description = models.TextField(verbose_name="Project Description")  # 긴 텍스트
+    name = models.CharField(max_length=255, verbose_name="Project Name")
+    description = models.TextField(verbose_name="Project Description")  # 긴 텍스트
     project_name = models.CharField(max_length=255, verbose_name="Project Name")
-    polygon_path = models.JSONField(verbose_name="Polygon Path")  # JSON
+    area_polygon = models.JSONField(verbose_name="Polygon Path")  # JSON
     
     def __str__(self):
-        return self.section_name
+        return self.name

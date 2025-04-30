@@ -33,6 +33,8 @@ class GetProjectView(APIView):
 
 
 class CreateProjectView(APIView):
+    # permission_classes = [IsManager] 
+    
     def post(self, request):
         serializer = ProjectSerializer(data=request.data)
         if serializer.is_valid():
@@ -42,8 +44,9 @@ class CreateProjectView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
  
- 
 class DivideProjectView(APIView):
+    # permission_classes = [IsManager]
+    
     def post(self, request):
         serializer = SectionSerializer(data=request.data)
         if serializer.is_valid():
@@ -72,13 +75,13 @@ class GetPolygonView(APIView):
         section_data = [
             {
                 "section_name": section.project_name,  
-                "polygon_path": section.polygon_path
+                "polygon_path": section.area_polygon
             }
             for section in sections
         ]
 
         return Response({
             "project_name" : project_name,
-            "project_polygon": project.polygon_path,
+            "project_polygon": project.area_polygon,
             "section_polygons": section_data
         }, status=status.HTTP_200_OK)

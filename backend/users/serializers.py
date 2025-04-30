@@ -68,7 +68,7 @@ class LoginSerializer(serializers.Serializer):
 class LoginInfoSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
         model = UserModel
-        fields = ['full_name', 'role', 'image_url']
+        fields = ['full_name', 'role', 'profile_image_url']
 
     
     
@@ -81,7 +81,7 @@ class LoginInfoSerializer(BaseUserSerializer):
 class UpdateProfileSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
         model = UserModel
-        fields = ['username', 'full_name', 'password', 'phone_number', 'birth_date', 'role', 'image_url']  # 필요한 필드 추가 가능
+        fields = ['username', 'full_name', 'password', 'phone_number', 'birth_date']  
         extra_kwargs = {'username': {'read_only': True}, 'role': {'read_only': True}}
         
         

@@ -4,5 +4,6 @@ from .models import CctvModel
 class CctvModelSerializer(serializers.ModelSerializer):
     class Meta:
         model = CctvModel
-        fields = ['device_id', 'cctv_name', 'cctv_url', 'start_date', 'status', 'cctv_location', 'connected_project']
+        fields = ['serial_number', 'name', 'stream_url', 'updated_at', 'status', 'location', 'project']
         
+    # 추후 request 입력에 맞춰 수정
