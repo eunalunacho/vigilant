@@ -76,7 +76,7 @@ ROOT_URLCONF = 'backend.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, '../frontend/build')],
+        'DIRS': [os.path.join(BASE_DIR, 'frontend', 'build')],   # 도커 아닐 땐 os.path.join(BASE_DIR, '..', 'frontend', 'build')
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -92,7 +92,8 @@ TEMPLATES = [
 
 # Static files 설정
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, '..', 'frontend', 'build', 'static'),
+    os.path.join(BASE_DIR, 'frontend', 'build', 'static'),
+    # os.path.join(BASE_DIR, '..', 'frontend', 'build', 'static') # 도커 아닐 때 
 ]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
