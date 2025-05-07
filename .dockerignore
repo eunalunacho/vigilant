@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+
+# 테스트 
+*.log
+coverage/
+htmlcov/
+*.pyc
+node_modules
+__pycache__
+
+# 에디터
+.vscode/
+.idea/
+
+# 빌드 아웃풋
+build/
+dist/
+
+# 기타
+.env.*
+*.egg-info
