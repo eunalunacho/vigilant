@@ -78,7 +78,7 @@ const SignUpProvider = ({ children }) => {
       formData.role
     ) {
       try {
-        const response = await axiosInstance.post('/users/register/', {
+        const response = await axiosInstance.post('api/users/register/', {
           full_name: formData.full_name,
           birth_date: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
           phone_number: formData.phone_number,
