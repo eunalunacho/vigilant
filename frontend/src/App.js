@@ -4,7 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ProjectProvider } from './context/ProjectContext';
 import { DeviceProvider } from './context/DeviceContext';
 import { EditProfileProvider } from './context/EditProfileContext';
-import { UserInfoProvider } from './context/UserInfoContext';    
+import { UserInfoProvider } from './context/UserInfoContext';
 import { CCTVProvider } from './context/CCTVContext';
 import GlobalStyles from './styles/GlobalStyles';
 
@@ -17,7 +17,7 @@ import About from './pages/About';
 import ManagerProject from './pages/ManagerProject';
 import UserDevice from './pages/UserDevice';
 import CreateProject from './pages/CreateProject';
-import CreateSection from './pages/CreateSection'; 
+import CreateSection from './pages/CreateSection';
 import EditProfile from './pages/EditProfile';
 import WorkerInfo from './pages/WorkerInfo';
 import FieldMap from './pages/FieldMap';
@@ -53,7 +53,6 @@ const App = () => {
                 <Route path="/CCTVMonitor/:project_name" element={<CCTVMonitor />} />
                 <Route path="/Workers/:project_name" element={<Workers/>} />
                 <Route path="/Settings/:project_name" element={<Settings/>} />
-
               </Routes>
           </CCTVProvider>
           </DeviceProvider>
