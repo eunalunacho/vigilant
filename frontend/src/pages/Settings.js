@@ -5,7 +5,6 @@ import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
 import NavigationButton from '../components/common/NavigationButton';
 import SectionContainer from '../components/layout/SectionContainer';
-import SideBarContainer from '../components/layout/SideBarContainer'; // Fixed import spelling
 import FieldMapContainer from '../components/layout/FieldMapContainer';
 
 const Settings = () => {
