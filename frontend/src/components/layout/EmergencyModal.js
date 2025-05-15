@@ -1,26 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import Modal from 'react-modal';
+import ReactModal from 'react-modal';
 import styled from 'styled-components';
 import { GoogleMap, LoadScript, MarkerF } from '@react-google-maps/api';
 
-// WebSocket 서버 주소
-const FIRE_SOCKET_URL = 'wss://your-fire-alert-websocket.com';
-const ACCIDENT_SOCKET_URL = 'wss://your-accident-alert-websocket.com';
+import ButtonContainer from './ButtonContainer';
 
-// Styled Components
-const ModalContainer = styled.div`
-  width: 375px;
-  height: 300px;
-  padding: 15px;
-  background: white;
-  border-radius: 6px;
-  outline: 1px solid rgba(0, 0, 0, 0.10);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 9px;
-`;
+// WebSocket 서버 주소
+// const FIRE_SOCKET_URL = 'wss://your-fire-alert-websocket.com';
+// const ACCIDENT_SOCKET_URL = 'wss://your-accident-alert-websocket.com';
 
 const Title = styled.h2`
   color: ${({ alertType }) => (alertType === 'fire' ? '#A92525' : '#E06923')}; // 동적 색상 변경
@@ -29,7 +16,7 @@ const Title = styled.h2`
 `;
 
 const MapContainer = styled.div`
-  width: 100%;
+  width: 375px;
   height: 180px;
   border-radius: 6px;
 `;
@@ -46,8 +33,6 @@ const PrimaryButton = styled.button`
   cursor: pointer;
 `;
 
-Modal.setAppElement('#root');
-
 const EmergencyModal = ({ isOpen, closeModal }) => {
   const [markerPosition, setMarkerPosition] = useState({ lat: 37.541574, lng: 127.079204 });
   const [alertType, setAlertType] = useState(null); // 'fire' 또는 'accident'
@@ -55,33 +40,55 @@ const EmergencyModal = ({ isOpen, closeModal }) => {
   useEffect(() => {
     if (!isOpen) return;
 
-    const fireSocket = new WebSocket(FIRE_SOCKET_URL);
-    const accidentSocket = new WebSocket(ACCIDENT_SOCKET_URL);
+    // const fireSocket = new WebSocket(FIRE_SOCKET_URL);
+    // const accidentSocket = new WebSocket(ACCIDENT_SOCKET_URL);
 
-    fireSocket.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.fire_detected) {
-        setMarkerPosition(data.coordinates);
-        setAlertType('fire');
-      }
-    };
+    // fireSocket.onmessage = (event) => {
+    //   const data = JSON.parse(event.data);
+    //   if (data.fire_detected) {
+    //     setMarkerPosition(data.coordinates);
+    //     setAlertType('fire');
+    //   }
+    // };
 
-    accidentSocket.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.accident_reported) {
-        setMarkerPosition(data.coordinates);
-        setAlertType('accident');
-      }
-    };
+    // accidentSocket.onmessage = (event) => {
+    //   const data = JSON.parse(event.data);
+    //   if (data.accident_reported) {
+    //     setMarkerPosition(data.coordinates);
+    //     setAlertType('accident');
+    //   }
+    // };
+
+    // 테스트용 수동 트리거 추가
+    setTimeout(() => {
+      // 화재 알림 테스트
+      setMarkerPosition({ lat: 37.541574, lng: 127.079204 });
+      setAlertType('fire');
+    }, 1000);
 
     return () => {
-      fireSocket.close();
-      accidentSocket.close();
+      // fireSocket.close();
+      // accidentSocket.close();
     };
   }, [isOpen]);
 
   return (
-    <Modal isOpen={isOpen} onRequestClose={closeModal} style={ModalContainer}>
+    <ReactModal isOpen={isOpen} 
+      onRequestClose={closeModal} 
+      style={{
+        overlay: { backgroundColor: 'rgba(0,0,0,0.3)',},
+        content: {
+          position: 'fixed',
+          bottom: '20px',
+          right: '20px',
+          top: 'auto',
+          left: 'auto',
+          width: '375px',
+          height: '300px',
+          margin: 'auto',
+          padding: '5px 20px',
+        }
+      }}>
       <Title alertType={alertType}>{alertType === 'fire' ? '🔥 Fire Alert!' : '🚨 Accident Reported!'}</Title>
 
       {/* Google Map */}
@@ -92,11 +99,15 @@ const EmergencyModal = ({ isOpen, closeModal }) => {
           </GoogleMap>
         </LoadScript>
       </MapContainer>
+      <div style={{ height: '15px' }}></div>
 
-      <PrimaryButton alertType={alertType} onClick={closeModal}>
-        {alertType === 'fire' ? 'Fire Details' : 'Accident Details'}
-      </PrimaryButton>
-    </Modal>
+      <ButtonContainer rightAlign={true}>
+        <PrimaryButton alertType={alertType} onClick={closeModal}>
+          {alertType === 'fire' ? 'Fire Details' : 'Accident Details'}
+        </PrimaryButton>
+      </ButtonContainer>
+
+    </ReactModal>
   );
 };
 

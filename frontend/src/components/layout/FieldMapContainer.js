@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, InfoWindowF } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useLocation } from 'react-router-dom';
 import { GoogleMap, LoadScript, MarkerF, Polygon } from '@react-google-maps/api';
 import { ProjectContext } from '../../context/ProjectContext';
@@ -18,7 +18,7 @@ const FieldMapContainer = () => {
   const [currentPosition, setCurrentPosition] = useState(null);
   const [map, setMap] = useState(null);
   const location = useLocation();
-  const [selectedWorker, setSelectedWorker] = useState({});
+  const [setSelectedWorker] = useState({});
 
   const { fieldData, workers } = useContext(ProjectContext);
   const { cctvs } = useContext(CCTVContext);

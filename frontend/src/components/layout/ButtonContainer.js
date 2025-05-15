@@ -6,14 +6,14 @@ const ButtonGroup = styled.div`
   flex-direction: row; 
   align-items: flex-start;
   gap: 8px; 
-  width: ${({ width }) => width || '100%'}; /* width 속성을 전달받아 적용 */
-  justify-content: center;
+  width: ${({ width }) => width || '100%'};
+  justify-content: ${({ rightAlign }) => (rightAlign ? 'flex-end' : 'center')};
 `;
 
-const ButtonContainer = ({ children, width }) => {
+const ButtonContainer = ({ children, width, rightAlign = false }) => {
   return (
-    <ButtonGroup width={width}>
-        {children}
+    <ButtonGroup width={width} rightAlign={rightAlign}>
+      {children}
     </ButtonGroup>
   );
 };
