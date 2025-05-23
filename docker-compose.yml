@@ -2,6 +2,7 @@ services:
   db:
     image: postgres:14
     container_name: db
+    restart: always
     env_file:
       - .env
     volumes:
@@ -19,10 +20,8 @@ services:
   frontend:
     container_name: frontend
     build: ./frontend
-    # volumes:
-      # - ./frontend:/app
-    ports:
-      - "3000:3000"
+    volumes:
+    - ./frontend/build:/app/build
     depends_on:
       - backend
     networks:
@@ -36,11 +35,11 @@ services:
       container_name: backend
       env_file:
         - .env
-      command: >
-        sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+      # command: >
+      #   sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+      command: gunicorn backend.wsgi:application --bind 0.0.0.0:8000
       volumes:
-        # - ./backend:/usr/src/app
-        - ./frontend/build:/usr/src/app/frontend/build
+        - static_volume:/usr/src/app/staticfiles
       environment:
         - DEBUG=${DEBUG}
         - DJANGO_SECRET_KEY=${SECRET_KEY}
@@ -55,9 +54,24 @@ services:
       networks:
         - backend-network
 
+  nginx:
+    build: ./nginx
+    container_name: nginx
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./nginx/certs:/etc/ssl/certs:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - static_volume:/staticfiles:ro
+    depends_on:
+      - backend
+    networks:
+      - backend-network
 
 volumes:
   postgres_data:  
+  static_volume:
 
 networks:
   backend-network:
