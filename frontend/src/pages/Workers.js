@@ -27,7 +27,7 @@ const Workers = () => {
   const { workers, activityTrend, accidentTrend, accidentCount} = useContext(ProjectContext)
   
   const [showAll, setShowAll] = useState(false); 
-  const [isEmergencyOpen, setIsEmergencyOpen] = useState(true); 
+  const [isEmergencyOpen, setIsEmergencyOpen] = useState(false); 
 
   const project_name = location.pathname.split('/')[2]
   const Workers = Array.isArray(workers) ? workers : [];

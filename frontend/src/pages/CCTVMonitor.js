@@ -15,7 +15,7 @@ import EmergencyModal from '../components/layout/EmergencyModal';
 
 
 const CCTVMonitor = () => {
-  const [isEmergencyOpen, setIsEmergencyOpen] = useState(true); 
+  const [isEmergencyOpen, setIsEmergencyOpen] = useState(false); 
   const location = useLocation();
 
   const { cctvs } = useContext(CCTVContext)

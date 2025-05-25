@@ -31,6 +31,7 @@ const FieldMap = () => {
         <SectionContainer padding="0% 0%" gap="0px 0px">
           <FieldMapContainer />
           <ModalPositioner>
+            <EmergencyModal isOpen={isEmergencyOpen} closeModal={() => setIsEmergencyOpen(false)}/>
             <button 
               onClick={() => setIsEmergencyOpen(true)}
               style={{
@@ -43,12 +44,11 @@ const FieldMap = () => {
                 color: 'white',
                 border: 'none',
                 borderRadius: '4px',
-                cursor: 'pointer'
+                cursor: 'pointer',
               }}
             >
               테스트 알림
             </button>
-            <EmergencyModal isOpen={isEmergencyOpen} closeModal={() => setIsEmergencyOpen(false)}/>
           </ModalPositioner>
         </SectionContainer>
       </SectionContainer>

@@ -87,6 +87,7 @@ const EmergencyModal = ({ isOpen, closeModal }) => {
           height: '300px',
           margin: 'auto',
           padding: '5px 20px',
+          zIndex: 1000,
         }
       }}>
       <Title alertType={alertType}>{alertType === 'fire' ? '🔥 Fire Alert!' : '🚨 Accident Reported!'}</Title>
