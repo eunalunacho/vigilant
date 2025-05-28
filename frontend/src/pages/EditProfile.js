@@ -6,18 +6,12 @@ import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
 import FormContainer from '../components/layout/FormContainer';
-import DropdownContainer from '../components/layout/DropdownContainer';
 
 import Form from '../components/common/Form';
 import Input from '../components/common/Input';
 import Error from '../components/common/Error';
-import Dropdown from '../components/common/Dropdown';
 import NavigationButton from '../components/common/NavigationButton';
 import Button from '../components/common/Button';
-
-const years = Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i); 
-const months = Array.from({ length: 12 }, (_, i) => i + 1); 
-const days = Array.from({ length: 31 }, (_, i) => i + 1);
 
 const EditProfile = () => {
   const { user } = useContext(UserInfoContext);
@@ -43,19 +37,10 @@ const EditProfile = () => {
       <FormContainer flexDirection="row" title="Edit Profile" lowPadding="true">
         <Form onSubmit={handleSubmit}>
 
-          <Input label="Name" id="full_name" type="name" value={formData.full_name} onChange={handleChange} required placeholder="Enter your name"></Input>
-          <Error visible={errors.full_name}>Name is required.</Error>
-
-          <DropdownContainer label="Date of Birth">
-            <Dropdown label="year" id="birth_year" options={years} value={formData.birth_year} onChange={handleDateChange} required placeholder="Year"></Dropdown>
-            <Dropdown label="month" id="birth_month" options={months} value={formData.birth_month} onChange={handleDateChange} required placeholder="Month"></Dropdown>
-            <Dropdown label="day" id="birth_day" options={days} value={formData.birth_day} onChange={handleDateChange} required placeholder="Day"></Dropdown>
-          </DropdownContainer>
-
-          <Input label="Phone Number" id="phone_number" type="tel" value={formData.phone_number} onChange={handleChange} required placeholder="Enter your phone number"></Input>
+          <Input label="Phone Number" id="phone_number" type="tel" value={formData.phone_number} onChange={handleChange} required placeholder={user.phone_number}></Input>
           <Error visible={errors.phone_number}>Phone number is required.</Error>
 
-          <Input label="ID" id="username" type="text" value={formData.username} onChange={handleChange} required placeholder="Enter your ID"></Input>
+          <Input label="ID" id="username" type="text" value={formData.username} onChange={handleChange} required placeholder={user.username}></Input>
           <Error visible={errors.username}>ID is required.</Error>
 
           <Input label="Password" type="password" id="password" value={formData.password} onChange={handlePasswordChange} required placeholder="Enter password"></Input>

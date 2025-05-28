@@ -68,7 +68,7 @@ class LoginSerializer(serializers.Serializer):
 class LoginInfoSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
         model = UserModel
-        fields = ['full_name', 'role', 'profile_image']
+        fields = ['full_name', 'role', 'profile_image', 'phone_number', 'username']
 
     
     

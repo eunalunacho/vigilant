@@ -8,6 +8,7 @@ from django.middleware.csrf import get_token
 from django.contrib.auth import login
 from django.contrib.auth import logout
 from rest_framework.permissions import IsAuthenticated, AllowAny
+from django.contrib.auth import get_user_model
 
 
 class RegisterView(APIView):
