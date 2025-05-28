@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { axiosInstance } from '../../utils/api';
 import ReactModal from 'react-modal';
 

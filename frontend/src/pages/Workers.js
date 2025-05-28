@@ -17,6 +17,9 @@ import LineGraph from '../components/common/LineGraph';
 import BarGraph from '../components/common/BarGraph';
 import Button from '../components/common/Button';
 import WorkerComponent from '../components/common/WorkerComponent';
+import ModalPositioner from '../components/layout/ModalPositioner';
+import EmergencyModal from '../components/layout/EmergencyModal';
+
 
 const Workers = () => {
   const location = useLocation();
@@ -24,6 +27,7 @@ const Workers = () => {
   const { workers, activityTrend, accidentTrend, accidentCount} = useContext(ProjectContext)
   
   const [showAll, setShowAll] = useState(false); 
+  const [isEmergencyOpen, setIsEmergencyOpen] = useState(false); 
 
   const project_name = location.pathname.split('/')[2]
   const Workers = Array.isArray(workers) ? workers : [];
@@ -70,6 +74,26 @@ const Workers = () => {
             <Button primary width='160px' label={showAll ? 'See Less' : 'See All'} onClick={() => setShowAll(!showAll)}> </Button> 
           )}
         </ButtonContainer>
+        <ModalPositioner>
+            <button 
+              onClick={() => setIsEmergencyOpen(true)}
+              style={{
+                position: 'absolute',
+                bottom: '100%',
+                right: 0,
+                marginBottom: '10px',
+                padding: '8px 16px',
+                background: '#f44336',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer'
+              }}
+            >
+              테스트 알림
+            </button>
+            <EmergencyModal isOpen={isEmergencyOpen} closeModal={() => setIsEmergencyOpen(false)}/>
+          </ModalPositioner>
       </SectionContainer>
     </BaseContainer>
   );
