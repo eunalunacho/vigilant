@@ -27,6 +27,8 @@ const UserInfoProvider = ({ children }) => {
     full_name: '',
     role: '',
     image_url: '',
+    username: '',
+    phone_number: '',  
   });
 
   const [errors, setErrors] = useState({
@@ -54,9 +56,11 @@ const UserInfoProvider = ({ children }) => {
     try {
       const response = await axiosInstance.get('/api/users/');
       setUser({
-        full_name: response.data.full_name,
-        role: response.data.role,
-        image_url: response.data.image_url,
+        full_name: response.data.full_name ?? '',
+        role: response.data.role ?? '',
+        image_url: response.data.image_url ?? '',
+        username: response.data.username ?? '',
+        phone_number: response.data.phone_number ?? '',
       });
     } catch (error) {
       console.error('Error fetching user info:', error.message);
@@ -64,6 +68,8 @@ const UserInfoProvider = ({ children }) => {
         full_name: 'Jane Doe',
         role: 'manager',
         image_url: '',
+        username: 'janedoe',
+        phone_number: '010-0000-0000',
       });
     }
   };    

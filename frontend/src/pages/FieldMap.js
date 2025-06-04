@@ -23,7 +23,6 @@ const FieldMap = () => {
         <NavigationButton label="Map" path={`/FieldMap/${project_name}/`} />
         <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}/`} />
         <NavigationButton label="Workers" path={`/Workers/${project_name}/`} />
-        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}/`} />
         <NavigationButton label="Settings" path={`/Settings/${project_name}/`} />
       </TopBar>
       <SectionContainer flexDirection="row" padding="0% 0%" gap="0px 0px">

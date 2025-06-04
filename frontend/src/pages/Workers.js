@@ -5,7 +5,7 @@ import { ProjectContext } from '../context/ProjectContext';
 
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
-import TwoColumnContainer from '../components/layout/TwoColumnContainer';
+import ColumnContainer from '../components/layout/ColumnContainer';
 import SectionContainer from '../components/layout/SectionContainer';
 import GraphContainer from '../components/layout/GraphContainer';
 import ButtonContainer from '../components/layout/ButtonContainer';
@@ -40,11 +40,10 @@ const Workers = () => {
         <NavigationButton label="Map" path={`/FieldMap/${project_name}/`} />
         <NavigationButton label="CCTV" path={`/CCTVMonitor/${project_name}/`} />
         <NavigationButton label="Workers" path={`/Workers/${project_name}/`} />
-        <NavigationButton label="Create Section" path={`/CreateSection/${project_name}/`} />
         <NavigationButton label="Settings" path={`/Settings/${project_name}/`} />
       </TopBar>
       <SectionContainer flexDirection='column'>
-        <TwoColumnContainer>
+        <ColumnContainer>
           <TwoColumnItem>
             <GraphContainer name="Worker's Active Trend" description="Show all workers total activity based on steps data">
               <LineGraph data={activityTrend} xdataKey="date" ydataKey="steps" fontSize={12}/>
@@ -55,15 +54,15 @@ const Workers = () => {
               <BarGraph data={accidentTrend} xdataKey="date" ydataKey="accidents" fontSize={12}/>
             </GraphContainer>
           </TwoColumnItem>
-        </TwoColumnContainer>
-        <TwoColumnContainer>
+        </ColumnContainer>
+        <ColumnContainer>
           <TwoColumnItem>
             <Section name="Fire Detection Count" description={accidentCount.fire_count} />
           </TwoColumnItem>
           <TwoColumnItem>
             <Section name="Fall Count" description={accidentCount.fall_count} />
           </TwoColumnItem>
-        </TwoColumnContainer>
+        </ColumnContainer>
       </SectionContainer >
       <SectionContainer flexDirection='column' title="Workers">
         {Array.isArray(displayedWorkers) && displayedWorkers.map((worker, index) => (

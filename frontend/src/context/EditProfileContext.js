@@ -5,11 +5,7 @@ const EditProfileContext = createContext();
 
 const EditProfileProvider = ({ children }) => {
   const [formData, setFormData] = useState({
-    full_name: '',
     phone_number: '',
-    birth_year: '',
-    birth_month: '',
-    birth_day: '',
     username: '',
     password: '',
     confirm_password: '',
@@ -56,10 +52,6 @@ const EditProfileProvider = ({ children }) => {
     e.preventDefault();
     const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     if (
-      formData.full_name &&
-      formData.birth_year &&
-      formData.birth_month &&
-      formData.birth_day &&
       formData.phone_number &&
       formData.username &&
       passwordPattern.test(formData.password) &&
@@ -67,8 +59,6 @@ const EditProfileProvider = ({ children }) => {
     ) {
       try {
         const response = await axiosInstance.put('/api/users/edit/', {
-          full_name: formData.full_name,
-          birth_date: `${formData.birth_year}-${formData.birth_month}-${formData.birth_day}`,
           phone_number: formData.phone_number,
           username: formData.username,
           password: formData.password,

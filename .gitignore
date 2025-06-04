@@ -440,3 +440,6 @@ gradle-app.setting
 frontend/data/
 
 # End of https://www.toptal.com/developers/gitignore/api/reactnative
+
+*.pem
+*.cem
