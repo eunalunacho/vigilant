@@ -19,5 +19,5 @@ class AccidentModel(models.Model):
     longitude = models.FloatField(null=True, blank=True)
     occurred_at = models.DateTimeField(default=timezone.now, verbose_name="Occured Date")
     description = models.TextField(verbose_name="Accident Description")
-    # section = 
+    
     
