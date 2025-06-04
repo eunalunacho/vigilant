@@ -1,20 +1,19 @@
-# pull official base image
-FROM node:20-alpine as build
+# # react
+# FROM node:20-alpine as build
 
-# set work directory
-WORKDIR /app
+# # set work directory
+# WORKDIR /app
 
-# install dependencies
-COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
+# # install dependencies
+# COPY package.json yarn.lock ./
+# RUN yarn install --frozen-lockfile
 
-# build
-COPY . .
-# ENV NODE_ENV=production
-# RUN yarn build --mode production
-RUN yarn build 
+# # build
+# COPY . .
+# # ENV NODE_ENV=production
+# # RUN yarn build --mode production
+# RUN yarn build 
 
-
-FROM nginx:stable-alpine 
-
-COPY --from=build /app/build /usr/share/nginx/html
+# # nginx
+# FROM nginx:alpine 
+# COPY --from=build /app/build /usr/share/nginx/html
