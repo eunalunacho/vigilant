@@ -34,10 +34,8 @@ SECRET_KEY = env("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DEBUG", default=False)
 
-if os.environ.get('DJANGO_ALLOWED_HOSTS'):
-    ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS').split(',')
-else:
-    ALLOWED_HOSTS = []
+# ALLOWED_HOSTS를 .env에서 읽어서 리스트로 변환
+ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS", default="127.0.0.1,localhost").split(",")
 
 
 # Application definition
@@ -203,4 +201,4 @@ SESSION_COOKIE_SAMESITE = "None"
 
 CSRF_USE_SESSIONS = True
 SESSION_COOKIE_AGE = 1800
-CSRF_COOKIE_AGE = 3600 
+CSRF_COOKIE_AGE = 3600
