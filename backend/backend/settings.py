@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'rest_framework',
     'corsheaders',
+    'channels',
     'users',
     'projects',
     'fieldstaff',
@@ -98,7 +99,7 @@ STATICFILES_DIRS = [
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 WSGI_APPLICATION = 'backend.wsgi.application'
-
+ASGI_APPLICATION = 'backend.asgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
@@ -174,13 +175,15 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOW_CREDENTIALS = True
 
 CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:8000",
-    "http://localhost:8000",
     "http://localhost:3000",
+    "https://localhost",
+    "https://127.0.0.1",
 ]
 
 # CSRF 보호 설정
 CSRF_TRUSTED_ORIGINS = [
+    "https://localhost",
+    "https://127.0.0.1",
     "http://127.0.0.1:8000",
     "http://localhost:8000",
     "http://localhost:3000",
@@ -190,10 +193,10 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 CSRF_USE_SESSIONS = True
 CSRF_COOKIE_HTTPONLY = True
-CSRF_COOKIE_SECURE = False     # HTTPS에서만 쿠키 전송 (로컬 개발 환경 False)
+CSRF_COOKIE_SECURE = True     # HTTPS에서만 쿠키 전송 (로컬 개발 환경 False)
 CSRF_COOKIE_SAMESITE = "None"
 
-SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_SAMESITE = "None" 
 SESSION_COOKIE_AGE = 1800
 
