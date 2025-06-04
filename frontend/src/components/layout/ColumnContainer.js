@@ -8,8 +8,8 @@ const StyledContainer = styled.div`
   gap: 20px; // Section 간의 간격을 20px로 설정
 `;
 
-const TwoColumnContainer = ({ children }) => {
+const ColumnContainer = ({ children }) => {
   return <StyledContainer>{children}</StyledContainer>;
 };
 
-export default TwoColumnContainer;
+export default ColumnContainer;

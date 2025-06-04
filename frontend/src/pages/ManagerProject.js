@@ -9,8 +9,7 @@ import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
 import SectionContainer from '../components/layout/SectionContainer';
 import ButtonContainer from '../components/layout/ButtonContainer';
-import TwoColumnContainer from '../components/layout/TwoColumnContainer';
-import ThreeColumnContainer from '../components/layout/ThreeColumnContainer';
+import ColumnContainer from '../components/layout/ColumnContainer';
 
 import NavigationButton from '../components/common/NavigationButton';
 import Section from '../components/common/Section';
@@ -48,13 +47,13 @@ const ManagerProject = () => {
       </TopBar>
       <UserInfo/>
       <SectionContainer title="Projects">
-        <TwoColumnContainer>
+        <ColumnContainer>
           {displayedProjects.map((project, index) => (
             <TwoColumnItem key={index}>
               <Section name={project.project_name} description={project.project_description} onClick={() => handleProjectClick(project)}/>
             </TwoColumnItem>
           ))}
-        </TwoColumnContainer>
+        </ColumnContainer>
         <ButtonContainer>
           <Button label='Create Project' width='160px' onClick={() => navigateTo('/CreateProject/')}>Create Project</Button>
           {projects.length > 4 && ( 
@@ -63,7 +62,7 @@ const ManagerProject = () => {
         </ButtonContainer>
       </SectionContainer>
       <SectionContainer title="Overview">
-        <ThreeColumnContainer>
+        <ColumnContainer>
           <ThreeColumnItem>
             <Section name="Total Projects" description={totalProjects} />
           </ThreeColumnItem>
@@ -73,7 +72,7 @@ const ManagerProject = () => {
           <ThreeColumnItem>
             <Section name="Ongoing Projects" description={ongoingProjects} />
           </ThreeColumnItem>
-        </ThreeColumnContainer>
+        </ColumnContainer>
       </SectionContainer>
     </BaseContainer>
   );

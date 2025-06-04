@@ -7,7 +7,7 @@ import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
 import SectionContainer from '../components/layout/SectionContainer';
 import ButtonContainer from '../components/layout/ButtonContainer';
-import TwoColumnContainer from '../components/layout/TwoColumnContainer';
+import ColumnContainer from '../components/layout/ColumnContainer';
 import TwoColumnItem from '../components/common/TwoColumnItem';
 import NavigationButton from '../components/common/NavigationButton';
 import Section from '../components/common/Section';
@@ -43,13 +43,13 @@ const UserDevice = () => {
         </SectionContainer>
       )}
       <SectionContainer flexDirection='column' title="Connectable Devices">
-        <TwoColumnContainer>
+        <ColumnContainer>
           {displayedDevices.map((devices, index) => (
             <TwoColumnItem key={index}>
               <Section name={devices.device_name} description={`Battery: ${devices.battery}`} buttonLabel='Connection' primary buttonWidth='160px'/>
             </TwoColumnItem>
           ))}
-        </TwoColumnContainer>
+        </ColumnContainer>
         <ButtonContainer>
           {devices.length > 4 && (
             <Button primary width="160px" label={showAll ? 'See Less' : 'See All'} onClick={() => setShowAll(!showAll)}> </Button>

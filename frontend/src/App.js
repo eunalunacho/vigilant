@@ -17,13 +17,16 @@ import About from './pages/About';
 import ManagerProject from './pages/ManagerProject';
 import UserDevice from './pages/UserDevice';
 import CreateProject from './pages/CreateProject';
-import CreateSection from './pages/CreateSection';
 import EditProfile from './pages/EditProfile';
 import WorkerInfo from './pages/WorkerInfo';
 import FieldMap from './pages/FieldMap';
 import CCTVMonitor from './pages/CCTVMonitor';
 import Workers from './pages/Workers';
 import Settings from './pages/Settings';
+import SectionSetting from './pages/SectionSetting';
+import ProjectSetting from './pages/ProjectSetting';
+import CCTVSetting from './pages/CCTVSetting';
+import WorkerSetting from './pages/WorkerSetting';
 
 const App = () => {
   return (
@@ -49,10 +52,13 @@ const App = () => {
 
                 {/* 동적 라우트: project/{project_name} */}
                 <Route path="/FieldMap/:project_name" element={<FieldMap />} />
-                <Route path="/CreateSection/:project_name" element={<CreateSection />} />
                 <Route path="/CCTVMonitor/:project_name" element={<CCTVMonitor />} />
                 <Route path="/Workers/:project_name" element={<Workers/>} />
                 <Route path="/Settings/:project_name" element={<Settings/>} />
+                <Route path="/Settings/SectionSetting/:project_name" element={<SectionSetting />} />
+                <Route path="/Settings/ProjectSetting/:project_name" element={<ProjectSetting />} />
+                <Route path="/Settings/CCTVSetting/:project_name" element={<CCTVSetting />} />
+                <Route path="/Settings/WorkerSetting/:project_name" element={<WorkerSetting />} />
               </Routes>
           </CCTVProvider>
           </DeviceProvider>

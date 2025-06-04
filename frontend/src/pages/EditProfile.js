@@ -15,7 +15,7 @@ import Button from '../components/common/Button';
 
 const EditProfile = () => {
   const { user } = useContext(UserInfoContext);
-  const { formData, errors, handleChange, handleDateChange, handlePasswordChange, handleconfirm_passwordChange, handleSubmit, } = useContext(EditProfileContext);
+  const { formData, errors, handleChange, handlePasswordChange, handleconfirm_passwordChange, handleSubmit, } = useContext(EditProfileContext);
 
   return (
     <BaseContainer>

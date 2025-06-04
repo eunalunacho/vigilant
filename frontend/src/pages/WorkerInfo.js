@@ -4,7 +4,7 @@ import { UserInfoContext } from '../context/UserInfoContext';
 import TopBar from '../components/layout/TopBar';
 import BaseContainer from '../components/layout/BaseContainer';
 import UserInfo from '../components/layout/UserInfo';
-import TwoColumnContainer from '../components/layout/TwoColumnContainer';
+import ColumnContainer from '../components/layout/ColumnContainer';
 import SectionContainer from '../components/layout/SectionContainer';
 import GraphContainer from '../components/layout/GraphContainer';
 
@@ -34,14 +34,14 @@ const WorkerInfo = () => {
       </TopBar> 
       <UserInfo/>
       <SectionContainer flexDirection='column'>
-        <TwoColumnContainer>
+        <ColumnContainer>
           <TwoColumnItem>
             <Section name="Number of Steps" description={stepsData.steps} />
           </TwoColumnItem>
           <TwoColumnItem>
             <Section name="Heart Rate" description={heartRateData.heart_rate} />
           </TwoColumnItem>
-        </TwoColumnContainer>
+        </ColumnContainer>
         <GraphContainer name="Active Trend" description="Show your activity based on steps data from the device">
           <LineGraph data={stepsSequenceData} xdataKey="date" ydataKey="steps" />
         </GraphContainer>

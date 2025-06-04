@@ -105,7 +105,8 @@ const MapPolyComponent = ({ id, value, onChange }) => {
   useEffect(() => {
     if (
       location.pathname.startsWith('/CreateProject/') ||
-      location.pathname.startsWith('/CreateSection/')
+      location.pathname.startsWith('/Settings/SectionSetting/') ||
+      location.pathname.startsWith('/Settings/ProjectSetting/') 
     ) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
