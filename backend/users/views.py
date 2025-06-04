@@ -98,8 +98,8 @@ class GetCSRFTokenView(APIView):
         response.set_cookie(
             key='csrftoken',
             value=csrf_token,
-            httponly=True,  
-            secure=False,   # 개발 환경에서는 False, 배포 시 True
+            httponly=False,  
+            secure=True,   # 개발 환경에서는 False, 배포 시 True
             samesite='None'  
         )
         return response
