@@ -6,9 +6,9 @@ WORKDIR /usr/src/app
 
 # .pyc 파일 생성 x
 ENV PYTHONDONTWRITEBYTECODE 1
-
 # 로그 바로 출력
 ENV PYTHONUNBUFFERED 1
+
 RUN apk update && apk add --no-cache \
     build-base \
     postgresql-dev \
@@ -29,8 +29,9 @@ EXPOSE 8000
 COPY . .
 
 # 배포
+#
 
-RUN mkdir -p /usr/src/app/staticfiles  
 # 정적 파일 수집
+RUN mkdir -p /usr/src/app/staticfiles  
 RUN python manage.py collectstatic --noinput  
 
