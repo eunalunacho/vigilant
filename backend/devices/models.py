@@ -32,21 +32,10 @@ class DeviceModel(models.Model):
 #     lng = models.FloatField()          # 경도
 #     alt = models.FloatField()          # 고도 (m)
 
-#     # 가속도 센서 (x, y, z)
-#     accel_x = models.FloatField()
-#     accel_y = models.FloatField()
-#     accel_z = models.FloatField()
-
-#     # 자이로 센서 (x, y, z)
-#     gyro_x = models.FloatField()
-#     gyro_y = models.FloatField()
-#     gyro_z = models.FloatField()
-
 #     # 센서 데이터
 #     temperature = models.FloatField(help_text="온도 (℃)")
 #     accelMag = models.FloatField(help_text="가속도 벡터 크기")
 #     gyroMag = models.FloatField(help_text="자이로 벡터 크기")
-#     filteredY = models.FloatField(help_text="필터링된 Y축 가속도")
 
 #     # 생체 및 상태 정보
 #     bpm = models.IntegerField(default=0, help_text="심박수")

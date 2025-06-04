@@ -16,18 +16,6 @@ services:
     networks:
       - backend-network
 
-  # frontend:
-  #   container_name: frontend
-  #   build: 
-  #     context: ./frontend
-  #     dockerfile: Dockerfile
-  #   # volumes:
-  #   # - react_build:/app/build
-  #   env_file:
-  #     - ./frontend/.env
-  #   networks:
-  #     - backend-network
-
   backend:
       build: ./backend
       container_name: backend
@@ -62,20 +50,17 @@ services:
       - "443:443"
       - "80:80"
     volumes:
-      # - react_build:/usr/share/nginx/html:ro
       - ./nginx/certs:/etc/ssl/certs:ro
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - static_volume:/staticfiles:ro
     depends_on:
       - backend
-      # - frontend
     networks:
       - backend-network
 
 volumes:
   postgres_data:  
   static_volume:
-  # react_build:
 
 networks:
   backend-network:
