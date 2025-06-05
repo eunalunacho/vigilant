@@ -1,11 +1,13 @@
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import AllowAny #url 테스트
 from .serializers import CctvModelSerializer
 from .models import CctvModel
 
 
 class GetCctvView(APIView):
+    permission_classes = [AllowAny]  #url 테스트
 
     def get(self, request):
         cctv = CctvModel.objects.all()
@@ -25,7 +27,8 @@ class GetCctvView(APIView):
 
 
 class CreateCctvView(APIView):
-    
+    permission_classes = [AllowAny]  #url 테스트
+
     def post(self, request):
         serializer = CctvModelSerializer(data=request.data)
         if serializer.is_valid():

@@ -70,13 +70,14 @@ const CCTVProvider = ({ children }) => {
     ) {
       try {
         const response = await axiosInstance.post('/api/cctvs/create/', {
-          cctv_name: cctvData.cctv_name,
-          cctv_url: cctvData.cctv_url,
-          cctv_location: cctvData.cctv_location,
+          serial_number: Date.now().toString(), // 임시 고유값
+          name: cctvData.cctv_name,
+          stream_url: cctvData.cctv_url,
+          location: cctvData.cctv_location,
         });
         setMessage(response.data.message);
       } catch (error) {
-        setMessage(error.response.data.error);
+        setMessage(error.response?.data?.error || "등록 실패");
       }
     } else {
       setMessage('Please fill out all fields correctly.');
@@ -92,7 +93,8 @@ const CCTVProvider = ({ children }) => {
         cctvs,
         message,
         handleChange,
-        handleSubmitCCTV
+        handleSubmitCCTV,
+        fetchCCTVData
       }}
     >
       {children}
