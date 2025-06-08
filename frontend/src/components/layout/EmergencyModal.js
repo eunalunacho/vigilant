@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import ReactModal from 'react-modal';
 import styled from 'styled-components';
 import { GoogleMap, LoadScript, MarkerF } from '@react-google-maps/api';
 
 import ButtonContainer from './ButtonContainer';
-
-// WebSocket 서버 주소
-// const FIRE_SOCKET_URL = 'wss://your-fire-alert-websocket.com';
-// const ACCIDENT_SOCKET_URL = 'wss://your-accident-alert-websocket.com';
 
 const Title = styled.h2`
   color: ${({ alertType }) => (alertType === 'fire' ? '#A92525' : '#E06923')}; // 동적 색상 변경
@@ -36,39 +32,38 @@ const PrimaryButton = styled.button`
 const EmergencyModal = ({ isOpen, closeModal }) => {
   const [markerPosition, setMarkerPosition] = useState({ lat: 37.541574, lng: 127.079204 });
   const [alertType, setAlertType] = useState(null); // 'fire' 또는 'accident'
+  const wsRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    // const fireSocket = new WebSocket(FIRE_SOCKET_URL);
-    // const accidentSocket = new WebSocket(ACCIDENT_SOCKET_URL);
+    wsRef.current = new WebSocket('wss://localhost/ws/warning/');
+    wsRef.current.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        // type: "fire", "fall", "report"
+        if (data.type && data.location) {
+          if (data.type === 'fire') {
+            setAlertType('fire');
+          } else if (data.type === 'fall' || data.type === 'report') {
+            setAlertType('accident');
+          }
+          setMarkerPosition({
+            lat: Array.isArray(data.location) ? data.location[0] : 37.541574,
+            lng: Array.isArray(data.location) ? data.location[1] : 127.079204,
+          });
+        }
+      } catch (e) {
+        console.error('WebSocket message parse error:', e);
+      }
+    };
 
-    // fireSocket.onmessage = (event) => {
-    //   const data = JSON.parse(event.data);
-    //   if (data.fire_detected) {
-    //     setMarkerPosition(data.coordinates);
-    //     setAlertType('fire');
-    //   }
-    // };
-
-    // accidentSocket.onmessage = (event) => {
-    //   const data = JSON.parse(event.data);
-    //   if (data.accident_reported) {
-    //     setMarkerPosition(data.coordinates);
-    //     setAlertType('accident');
-    //   }
-    // };
-
-    // 테스트용 수동 트리거 추가
-    setTimeout(() => {
-      // 화재 알림 테스트
-      setMarkerPosition({ lat: 37.541574, lng: 127.079204 });
-      setAlertType('fire');
-    }, 1000);
+    wsRef.current.onerror = (e) => {
+      console.error('WebSocket error:', e);
+    };
 
     return () => {
-      // fireSocket.close();
-      // accidentSocket.close();
+      if (wsRef.current) wsRef.current.close();
     };
   }, [isOpen]);
 
