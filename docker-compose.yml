@@ -23,7 +23,7 @@ services:
         - .env
       # command: >
       #   sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
-      command: daphne backend.asgi:application --bind 0.0.0.0 --port 8000
+      # command: daphne backend.asgi:application --bind 0.0.0.0 --port 8000
       volumes:
         - static_volume:/usr/src/app/staticfiles
         - ./media:/usr/src/app/media
