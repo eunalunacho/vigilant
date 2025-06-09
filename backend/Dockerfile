@@ -25,13 +25,15 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 # run
-EXPOSE 8000
 COPY . .
-
-# 배포
-#
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 # 정적 파일 수집
-RUN mkdir -p /usr/src/app/staticfiles  
-RUN python manage.py collectstatic --noinput  
+RUN mkdir -p /usr/src/app/staticfiles
 
+# 포트 노출
+EXPOSE 8000
+
+# ENTRYPOINT 설정
+ENTRYPOINT ["/entrypoint.sh"]
