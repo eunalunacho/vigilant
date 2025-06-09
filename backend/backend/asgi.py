@@ -15,12 +15,16 @@ from django.core.asgi import get_asgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'backend.settings')
 django.setup()
 
-from devices.routing import websocket_urlpatterns
+
+from devices.routing import websocket_urlpatterns as device_ws
+from accidents.routing import websocket_urlpatterns as accident_ws
 
 application = ProtocolTypeRouter({
     "http": get_asgi_application(),
     "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)
+        URLRouter(
+            device_ws + accident_ws
+        )
     ),
 })
 

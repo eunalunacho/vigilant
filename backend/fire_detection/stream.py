@@ -23,3 +23,6 @@ class MjpegStreamer:
                 
     def get_current_frame(self):
         return self.latest_frame.copy() if self.latest_frame is not None else None
+
+# 전역 인스턴스 생성
+streamer = MjpegStreamer("http://192.168.45.53/mjpeg/1") # 실제 IP로 변경 필요 
