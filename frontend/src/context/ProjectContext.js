@@ -215,7 +215,7 @@ const ProjectProvider = ({ children }) => {
       wsRef.current.close();
     }
 
-    wsRef.current = new WebSocket('ws://localhost:8000/ws/workers/');
+    wsRef.current = new WebSocket('ws://localhost:8000/ws/projectworkers/');
 
     wsRef.current.onopen = () => {
       console.log('WebSocket connected');

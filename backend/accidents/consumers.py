@@ -75,6 +75,7 @@ class AlertConsumer(AsyncWebsocketConsumer):
                 }
             }
         )
+
         
         
 class WarningConsumer(AsyncWebsocketConsumer):

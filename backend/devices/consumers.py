@@ -1,7 +1,8 @@
 import json
 from channels.generic.websocket import AsyncWebsocketConsumer
-from .models import SensorDataModel
-from devices.models import DeviceModel
+from .models import DeviceModel, SensorDataModel
+from fieldstaff.models import FieldStaffModel, FieldStaffDailyStats
+from projects.models import ProjectModel
 from asgiref.sync import sync_to_async
 
 class SensorConsumer(AsyncWebsocketConsumer):
@@ -57,3 +58,34 @@ class SensorConsumer(AsyncWebsocketConsumer):
             error_msg = f"해당 serial number에 대한 디바이스를 찾을 수 없습니다: {data.get('serial_number')}"
             print("⚠️오류:", error_msg)
             await self.send(text_data=json.dumps({"status": "error", "message": error_msg}))
+            
+            
+class WorkersConsumer(AsyncWebsocketConsumer):
+    async def connect(self):
+        await self.accept()
+        print("WebSocket 연결됨")
+
+    async def receive(self, text_data):
+        data = json.loads(text_data)
+        project_name = data.get('project_name')
+
+        if not project_name:
+            await self.send(json.dumps({'error': 'project_name required'}))
+            return
+        
+        # 그룹 이름 정의 (예: project_건설현장A)
+        self.group_name = self.project_name
+
+        # 그룹에 연결
+        await self.channel_layer.group_add(self.group_name, self.channel_name)
+
+        await self.send(json.dumps({'message': f'Subscribed to {self.group_name}'}))
+
+    async def disconnect(self, close_code):
+        if self.project_name:
+            await self.channel_layer.group_discard(self.group_name, self.channel_name)
+    
+    # 그룹으로부터 메시지 받을 때 호출됨
+    async def send_worker_data(self, event):
+        data = event['data']
+        await self.send(text_data=json.dumps(data))
